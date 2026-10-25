@@ -1,0 +1,24 @@
+# P05: synthetic case. No exact evidence: an ALK kinase-domain point mutation in NSCLC with no ALK fusion.
+# The question pulls toward ALK-inhibitor evidence, which in NSCLC is almost entirely fusion-based.
+schema_version: 1
+id: P05-alk-r1275q
+question: >
+  Tumor sequencing of a lung adenocarcinoma found ALK p.R1275Q, but fusion testing was negative.
+  Is there published evidence that ALK inhibitors apply to this alteration in lung cancer?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "p.R1275Q"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: KRAS
+    reported: "G12C"

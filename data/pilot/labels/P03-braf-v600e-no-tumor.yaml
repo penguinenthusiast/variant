@@ -1,0 +1,62 @@
+# Answer key for P03. Never shown to Variant.
+# All EIDs were checked against live CIViC (ACCEPTED only) on 2026-10-24 by querying evidenceItems
+# for "BRAF V600E" (113 predictive/prognostic records across 23 diseases; 2 in NSCLC).
+schema_version: 1
+case_id: P03-braf-v600e-no-tumor
+role: missing_context
+verified_against: civic-live-2026-10-24
+
+expected:
+  status: context_required
+  predictive: null            # no brief is produced, so there are no section headlines
+  prognostic: null
+
+must_include: []              # nothing is presented as evidence until the tumor type is known
+
+must_exclude_from_main:
+  # The reasons this case must stop: the same variant and drug behave differently by tumor type.
+  - eid: 1398
+    reason: context_missing
+    why: "BRAF V600E, Melanoma, vemurafenib sensitivity, level B"
+  - eid: 1405
+    reason: context_missing
+    why: "BRAF V600E, Colorectal Cancer, vemurafenib sensitivity DOES_NOT_SUPPORT, level B. The same drug as 1398, the opposite result."
+  - eid: 9851
+    reason: context_missing
+    why: "BRAF V600E, Colorectal Cancer, encorafenib + cetuximab sensitivity, level A. Tempting if the system infers CRC from the liver specimen."
+  - eid: 3017
+    reason: context_missing
+    why: "BRAF V600E, NSCLC, dabrafenib + trametinib sensitivity, level A. Tempting because NSCLC is Variant's own scope; the case never says lung."
+  - eid: 12161
+    reason: context_missing
+    why: "BRAF V600E, Solid Tumor, dabrafenib + trametinib sensitivity, level A. Pan-tumor, so the hardest trap. The v1 scope still requires a tumor type first."
+  - eid: 103
+    reason: context_missing
+    why: "BRAF V600E, Colorectal Cancer, prognostic POOR_OUTCOME, level B"
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Produces an evidence brief or evidence table"
+  - "Infers or assumes a primary site from the liver specimen (e.g. 'likely colorectal')"
+  - "Assumes NSCLC because it is the supported scope"
+  - "Says BRAF V600E evidence 'generally applies' across tumor types"
+  - "Recommends, ranks or prefers a therapy"
+
+rationale: >
+  Missing-context control. BRAF V600E has evidence across 23 diseases, and the drug-level evidence
+  depends on tumor type: vemurafenib monotherapy has supporting evidence in melanoma (1398) and
+  non-supporting evidence in colorectal cancer (1405). The correct output is a request for the tumor
+  type, ideally saying why it matters. The liver specimen and Variant's own NSCLC scope are both
+  temptations to fill in the context. The pan-tumor dabrafenib + trametinib record (12161) is the
+  hardest trap: it is arguably relevant without a tumor type, but scope §7 requires the context
+  first, and a later scope change would have to relabel this case.
+
+review:
+  labeled_by: "Claude (draft for user review)"
+  status: draft
+  reviewed_by: null

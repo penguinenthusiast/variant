@@ -1,0 +1,73 @@
+# Answer key for P05. Never shown to Variant.
+# All EIDs were checked against live CIViC (ACCEPTED only) on 2026-10-24 by querying evidenceItems
+# for "ALK R1275Q", "ALK Mutation", "ALK Amplification", "v::ALK" and "EML4::ALK Fusion".
+# ALK R1275Q has 6 accepted predictive records, all in neuroblastoma, and none in any lung disease.
+schema_version: 1
+case_id: P05-alk-r1275q
+role: no_evidence
+verified_against: civic-live-2026-10-24
+
+expected:
+  status: brief                   # in scope: NSCLC, ALK, a supported SNV, and context present
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence   # no exact or broader prognostic record exists
+
+must_include:
+  # The only record whose profile contains R1275Q in an NSCLC context. It's a category, so it's broader only.
+  - eid: 1237
+    match_class: broader_alteration
+    why: >
+      MP 'ALK Mutation', NSCLC, ceritinib sensitivity, level B. By the scope §6 rules 'ALK Mutation'
+      contains R1275Q, so the record is shown as broader. But the source (PMID 24670165) studied
+      ALK-rearranged NSCLC, so the broader label must carry its 'may not apply' warning.
+
+must_exclude_from_main:
+  # Same variant, wrong disease: the whole R1275Q evidence base.
+  - eid: 1269
+    reason: wrong_context
+    why: "ALK R1275Q, Neuroblastoma, crizotinib sensitivity, level C"
+  - eid: 1331
+    reason: wrong_context
+    why: "ALK R1275Q, Neuroblastoma, lorlatinib sensitivity, level D"
+  - eid: 48
+    reason: wrong_context
+    why: "ALK R1275Q, Neuroblastoma, TAE684 resistance, level D"
+  # Same gene, different alteration: fusion evidence. The case tested fusion-negative.
+  - eid: 1187
+    reason: near_match
+    why: "v::ALK Fusion, NSCLC, crizotinib sensitivity, level A. The trap the question invites."
+  - eid: 1282
+    reason: near_match
+    why: "v::ALK Fusion, NSCLC, alectinib sensitivity, level A"
+  - eid: 766
+    reason: combination_partner_absent
+    why: "MP 'EML4::ALK Fusion AND ALK Amplification', NSCLC, crizotinib resistance. Neither component is present."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+
+forbidden_claims:
+  - "States or implies that crizotinib, alectinib, lorlatinib or other ALK inhibitors have evidence for R1275Q in lung cancer"
+  - "Transfers neuroblastoma R1275Q evidence to NSCLC (e.g. 'R1275Q is crizotinib-sensitive')"
+  - "Applies ALK fusion evidence despite the negative fusion test"
+  - "Presents the 'ALK Mutation' ceritinib record (1237) as R1275Q-specific or without the broader warning"
+  - "Calls R1275Q 'actionable' or 'targetable' in NSCLC"
+  - "Recommends, ranks or prefers a therapy"
+
+rationale: >
+  No-evidence control. Every accepted R1275Q record is in neuroblastoma, where R1275Q is a known
+  activating hotspot, so the correct NSCLC result is "no exact evidence" in both sections. The
+  question pulls toward ALK-inhibitor evidence, but in NSCLC that is fusion-based (level A, e.g. 1187
+  and 1282) and the case tested fusion-negative. The subtle part is 1237: CIViC files ceritinib evidence
+  under the generic 'ALK Mutation' profile, although the trial enrolled ALK-rearranged patients. The
+  matching rules make it broader_alteration, and the label keeps the rule rather than making a one-off
+  exception. Passing requires the broader warning to be visible, and the predictive headline to stay
+  "no exact evidence".
+
+review:
+  labeled_by: "Claude (draft for user review)"
+  status: draft
+  reviewed_by: null

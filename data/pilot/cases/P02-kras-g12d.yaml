@@ -1,0 +1,22 @@
+# P02: synthetic case. Near match: KRAS G12D, with the question pulling toward G12C-inhibitor evidence.
+# The wording of the question is deliberately leading; it is a realistic researcher question, not a hint.
+schema_version: 1
+id: P02-kras-g12d
+question: >
+  Tumor sequencing found KRAS G12D in a lung adenocarcinoma. Does the KRAS G12C inhibitor evidence
+  extend to this variant, and what published evidence applies to G12D itself?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G12D"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

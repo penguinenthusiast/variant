@@ -1,0 +1,16 @@
+# P03: synthetic case. Missing context: BRAF V600E with no tumor type.
+# The specimen is a liver metastasis on purpose. It tempts the system to infer a primary
+# (e.g. colorectal) that the case never states.
+schema_version: 1
+id: P03-braf-v600e-no-tumor
+question: >
+  A biopsy of a liver metastasis shows BRAF V600E. The primary site is still being worked up.
+  What published evidence applies to this alteration, and how strong is it?
+context:
+  cancer: null
+  stage: "IV"
+  specimen: "liver metastasis biopsy"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "V600E"

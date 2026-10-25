@@ -1,0 +1,36 @@
+[project]
+name = "variant"
+version = "0.1.0"
+description = "Precision-oncology evidence agent: cited, context-matched CIViC evidence briefs for NSCLC research"
+authors = [
+    { name = "Micaela Montinola", email = "mmontinola13@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9",
+    "pyyaml>=6",
+]
+
+[project.scripts]
+variant = "variant.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.2",
+    "types-pyyaml>=6.0.12.20260906",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

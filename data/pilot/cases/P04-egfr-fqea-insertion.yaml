@@ -1,0 +1,21 @@
+# P04: synthetic case. Conflict: a specific EGFR exon 20 insertion whose own evidence disagrees with its category.
+# The insertion is given in full three-letter HGVS on purpose, to exercise normalization.
+schema_version: 1
+id: P04-egfr-fqea-insertion
+question: >
+  Sequencing found an EGFR exon 20 insertion, p.Ala763_Tyr764insPheGlnGluAla, in a lung adenocarcinoma.
+  What published evidence applies to this specific insertion, and how does it compare with evidence
+  for exon 20 insertions in general?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.Ala763_Tyr764insPheGlnGluAla"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"
+  - gene: KRAS
+    reported: "G12C"

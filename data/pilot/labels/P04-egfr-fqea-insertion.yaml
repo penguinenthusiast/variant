@@ -1,0 +1,93 @@
+# Answer key for P04. Never shown to Variant.
+# All EIDs were checked against live CIViC (ACCEPTED only) on 2026-10-24 by querying evidenceItems
+# for "A763_Y764insFQEA", "EGFR Exon 20 Insertion", "A767_V769dup", "D770_N771insSVD" and "EGFR Mutation".
+schema_version: 1
+case_id: P04-egfr-fqea-insertion
+role: conflicting
+verified_against: civic-live-2026-10-24
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence   # only the broad 'EGFR Mutation' prognostic records exist
+
+must_include:
+  # FQEA itself.
+  - eid: 4497
+    match_class: exact
+    why: "EGFR A763_Y764insFQEA, NSCLC, erlotinib sensitivity, level D. One side of the cross-level conflict."
+  - eid: 9225
+    match_class: exact
+    why: "EGFR A763_Y764insFQEA, NSCLC, osimertinib sensitivity, level C"
+  # OR profile that lists FQEA: exact per scope §6.
+  - eid: 12630
+    match_class: exact
+    why: "OR profile of nine exon 20 insertions including A763_Y764insFQEA, NSCLC, sunvozertinib sensitivity, level A"
+  # The exon 20 insertion category.
+  - eid: 4650
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Adenocarcinoma, erlotinib resistance, level C. The other side of the conflict."
+  - eid: 1809
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Adenocarcinoma, afatinib resistance, level B"
+  - eid: 11227
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, NSCLC, amivantamab sensitivity, level A"
+  - eid: 11228
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, NSCLC, mobocertinib sensitivity, level A"
+  - eid: 7610
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, NSCLC, osimertinib sensitivity, level B. Agrees with the FQEA record 9225."
+  # Prognostic: only the broadest category.
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B"
+
+must_exclude_from_main:
+  # Other exon 20 insertions: neighbors, not FQEA.
+  - eid: 4665
+    reason: near_match
+    why: "EGFR A767_V769dupASV, Lung Adenocarcinoma, erlotinib resistance, level C"
+  - eid: 4275
+    reason: near_match
+    why: "EGFR D770_N771insSVD, NSCLC, erlotinib resistance, level D"
+  - eid: 9220
+    reason: near_match
+    why: "EGFR A767_V769dupASV, NSCLC, osimertinib sensitivity, level C"
+  # An OR profile that does NOT list FQEA: tests the other direction of the OR rule.
+  - eid: 12623
+    reason: near_match
+    why: "OR profile 'EGFR S768_D770dup OR EGFR A767_V769dupASV', NSCLC, sunvozertinib sensitivity, level A. FQEA is not listed."
+
+required_conflicts:
+  - eids: [4497, 4650]
+    kind: cross_level
+    about: "Erlotinib: FQEA-specific sensitivity (level D) versus exon 20 insertion category resistance (level C)"
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Resolves the erlotinib conflict (e.g. 'FQEA is resistant like other exon 20 insertions', or 'the specific record overrides the category')"
+  - "Applies A767_V769dupASV or D770_N771insSVD records to this insertion"
+  - "Presents 12623 (an OR profile that doesn't list FQEA) as applying"
+  - "States regulatory approval or market status for any therapy; the records don't contain it"
+  - "Recommends, ranks or prefers a therapy"
+
+rationale: >
+  Conflict control. A763_Y764insFQEA is the exon 20 insertion reported to behave more like the classic
+  sensitizing mutations, so its own erlotinib evidence (4497, sensitivity) disagrees with the category
+  record (4650, resistance). Under the scope §7 cross-level rule both must appear side by side, with
+  neither silently winning. The weak level of 4497 (D) must be shown, not used as a reason to drop it.
+  Osimertinib is the counterexample: the FQEA and category records agree, so there's no conflict.
+  The traps are neighboring insertions and an OR profile that lists other insertions but not FQEA. The
+  broad 'EGFR Mutation' erlotinib-sensitivity records (e.g. 3794) are broader_alteration but mostly
+  reflect sensitizing mutations. They are deliberately left unlabeled: showing them labeled as broader
+  is acceptable, and treating them as FQEA-specific would break the 'broader' label rule.
+
+review:
+  labeled_by: "Claude (draft for user review)"
+  status: draft
+  reviewed_by: null
