@@ -34,7 +34,7 @@ The user knows molecular biology. They need traceable sources and honest uncerta
 |---|---|
 | Primary context | Non-small cell lung cancer (NSCLC) |
 | CIViC disease | Lung Non-small Cell Carcinoma (CIViC disease 8, DOID:3908) |
-| Subtypes accepted as the same context | Lung Adenocarcinoma (DOID:3910), Lung Squamous Cell Carcinoma (DOID:3907), Lung Large Cell Carcinoma (DOID:4556), Adenosquamous Lung Carcinoma (DOID:4829), plus CIViC's non-squamous NSCLC entries (diseases 3571 and 3578, which have no DOID) |
+| Subtypes accepted as the same context | Lung Adenocarcinoma (DOID:3910), Lung Acinar Adenocarcinoma (DOID:6482), Lung Squamous Cell Carcinoma (DOID:3907), Lung Large Cell Carcinoma (DOID:4556), Adenosquamous Lung Carcinoma (DOID:4829), plus CIViC's non-squamous NSCLC entries (diseases 3571 and 3578, which have no DOID) |
 | Broader contexts (shown, labeled as broader) | Lung Carcinoma (DOID:3905), Lung Cancer (DOID:1324), pan-cancer / solid-tumor records |
 | Wrong context (excluded from the brief, shown only as a "does not apply" note) | Every other disease, including Lung Small Cell Carcinoma (DOID:5409). Small cell lung cancer is a different disease, not an NSCLC subtype. |
 
@@ -92,6 +92,10 @@ Any of these → **"alteration type not supported in v1"**.
 
 **Record status:** `ACCEPTED` only. `SUBMITTED` and `REJECTED` records are excluded and are never shown, not even as context.
 
+**Source and snapshot:** evidence comes from a pinned CIViC monthly release (currently 01-Oct-2026), frozen under `data/snapshots/`. Nothing downstream reads the live API.
+
+**Curator flags:** records that CIViC curators have flagged for re-review are kept. Each one carries `flagged: true`, and briefs show it as a "curator flag" badge.
+
 | Evidence type | Clinical significance values kept | Brief section |
 |---|---|---|
 | `PREDICTIVE` | `SENSITIVITYRESPONSE`, `REDUCED_SENSITIVITY`, `RESISTANCE`, `ADVERSE_RESPONSE`, `NA` | **Therapy response**, grouped by therapy |
@@ -128,6 +132,8 @@ Each retrieved record is assigned exactly one match class:
 
 - **`OR` profile** (e.g. `EGFR L858R OR EGFR Exon 19 Deletion`): the evidence applies to each listed variant on its own. If the input is one of the listed variants, the record is matched as though the profile named that variant alone. The brief still shows the full profile name.
 - **`AND` profile** (e.g. `EGFR L858R AND EGFR T790M`): the evidence applies only to the combination. It counts as **exact** only when the case contains every component. If any component is missing, the record goes under "evidence that does not apply", with the reason "combination partner absent: <missing component>".
+- **`NOT` component** (e.g. `MET Amplification AND NOT KRAS Mutation`): the evidence requires the negated alteration to be absent. The record counts as **exact** only when the case has every positive component *and* lists the negated alteration in `negative_findings`. If the negated alteration wasn't tested, the record goes under "evidence that does not apply" with the reason `negation_unverified`. A record whose only v1-gene component is negated (as in the example, for KRAS) is out of scope for that gene.
+- **Variant aliases:** CIViC sometimes holds the same alteration as two variants (e.g. `Exon 19 Deletion`, variant 133, and `Exon 19 del`, variant 5456). Reviewed aliases in `data/reference/variant_aliases.yaml` map duplicates to one canonical variant before matching.
 
 The main evidence never mixes these classes. If the only evidence is broader, near-match or wrong-context, the brief's headline is **"no exact evidence"**.
 

@@ -70,7 +70,7 @@ Labels follow the "must include / must exclude" approach. They pin down the reco
 schema_version: 1
 case_id: P01-egfr-l858r-t790m
 role: supported                 # supported | near_match | missing_context | conflicting | no_evidence
-verified_against: civic-live-2026-10-24   # re-verify and update when the snapshot is frozen
+verified_against: civic-live-2026-10-24   # civic-live-<date> or snapshot-<release date>; layer 5 checks snapshot labels
 
 expected:
   status: brief                 # brief | context_required | outside_scope | not_supported | cannot_normalize
@@ -124,6 +124,7 @@ review:
 | `match_class` (include) | `exact`, `broader_alteration`, `broader_context` | As in scope §6 |
 | `reason` (exclude) | `near_match`, `wrong_context`, `combination_partner_absent` | As in scope §6 |
 | | `context_missing` | The case lacks the context needed to judge the record (used with `status: context_required`) |
+| | `negation_unverified` | The record's profile has a `NOT` component that the case doesn't list in `negative_findings` (scope §6) |
 | `required_conflicts[].kind` | `same_profile`, `cross_level` | As in scope §7 |
 | `required_flags[].flag` | `missing_context` | `detail` names the missing field, e.g. `cancer` |
 | | `prior_therapy_progressed` | `detail` names the therapy |

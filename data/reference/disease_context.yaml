@@ -1,0 +1,24 @@
+# Disease context relative to NSCLC (docs/scope.md §3).
+# A record's disease is matched by DOID when CIViC gives one, otherwise by exact name.
+# Diseases not listed here are classed "other". An unlisted disease whose name mentions "lung"
+# stops the snapshot build, so new lung entries in a future release get a deliberate decision.
+schema_version: 1
+nsclc:
+  - {name: Lung Non-small Cell Carcinoma, doid: "3908"}
+nsclc_subtype:
+  - {name: Lung Adenocarcinoma, doid: "3910"}
+  - {name: Lung Acinar Adenocarcinoma, doid: "6482"}
+  - {name: Lung Squamous Cell Carcinoma, doid: "3907"}
+  - {name: Lung Large Cell Carcinoma, doid: "4556"}
+  - {name: Adenosquamous Lung Carcinoma, doid: "4829"}
+  - {name: Lung Non-Squamous Non-Small Cell Carcinoma, doid: null}
+  - {name: Nonsquamous Non-small Cell Lung Cancer, doid: null}
+broader:
+  - {name: Lung Carcinoma, doid: "3905"}
+  - {name: Lung Cancer, doid: "1324"}
+  - {name: Cancer, doid: "162"}
+  - {name: Solid Tumor, doid: null}
+# Lung diseases that are deliberately not NSCLC. Listing them keeps the build from stopping on them.
+other:
+  - {name: Lung Small Cell Carcinoma, doid: "5409"}
+  - {name: Lung Combined Type Small Cell Adenocarcinoma, doid: "0050917"}

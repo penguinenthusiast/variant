@@ -1,0 +1,11 @@
+# Reviewed CIViC variant duplicates (docs/scope.md §6, "Variant aliases").
+# The snapshot build replaces each alias variant ID with its canonical ID before matching.
+# Only add a pair after review; the EDA report lists new candidates.
+schema_version: 1
+aliases:
+  - gene: EGFR
+    alias_id: 5456
+    alias_name: Exon 19 del
+    canonical_id: 133
+    canonical_name: Exon 19 Deletion
+    reviewed: "2026-10-25, approved in Plan 02 (D7)"

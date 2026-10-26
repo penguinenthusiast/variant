@@ -53,6 +53,7 @@ class ExcludeReason(StrEnum):
     WRONG_CONTEXT = "wrong_context"
     COMBINATION_PARTNER_ABSENT = "combination_partner_absent"
     CONTEXT_MISSING = "context_missing"
+    NEGATION_UNVERIFIED = "negation_unverified"
 
 
 class ConflictKind(StrEnum):

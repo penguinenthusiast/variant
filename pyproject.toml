@@ -14,12 +14,18 @@ dependencies = [
 [project.scripts]
 variant = "variant.cli:main"
 
+[project.optional-dependencies]
+eda = [
+    "pandas>=2.2",
+]
+
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pandas>=2.2",
     "pytest>=9.1.1",
     "ruff>=0.17.2",
     "types-pyyaml>=6.0.12.20260906",
@@ -34,3 +40,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# The EDA report embeds its HTML template and SVG markup; wrapping those lines hurts readability.
+"src/variant/eda.py" = ["E501"]

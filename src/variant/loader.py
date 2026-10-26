@@ -4,7 +4,7 @@ Layer 1: the file is readable YAML holding a mapping.
 Layer 2: its structure matches the model (types, required fields, vocabularies).
 Layer 3: rules within the file (model validators in cases.py and labels.py).
 Layer 4: rules across files (ID = filename, unique IDs, every case paired with one label).
-Layer 5 (checks against the CIViC snapshot) arrives with M2.
+Layer 5: labels against a frozen CIViC snapshot (snapshot/check_labels.py), when one is given.
 
 Every problem is collected rather than raised, so one run reports everything that needs fixing.
 """
@@ -75,8 +75,22 @@ def _load[M: BaseModel](path: Path, model: type[M]) -> tuple[M | None, list[Prob
         return None, [Problem(path, _location(err["loc"]), _message(err)) for err in exc.errors()]
 
 
-def validate_dir(root: Path) -> Report:
-    """Validate <root>/cases and <root>/labels, including the cross-file rules (layer 4)."""
+def validate_dir(root: Path, snapshot: Path | None = None) -> Report:
+    """Validate <root>/cases and <root>/labels (layers 1–4), and against a snapshot (layer 5)."""
+    report = _validate_files(root)
+    if snapshot is not None:
+        # Imported here: the snapshot package imports Problem from this module.
+        from variant.snapshot.build import load_dropped, load_evidence
+        from variant.snapshot.check_labels import check_label
+
+        evidence, dropped = load_evidence(snapshot), load_dropped(snapshot)
+        for case_id, label in sorted(report.labels.items()):
+            path = root / "labels" / f"{case_id}.yaml"
+            report.problems.extend(check_label(path, label, evidence, dropped))
+    return report
+
+
+def _validate_files(root: Path) -> Report:
     report = Report()
     for kind, loader, store, id_field in (
         ("cases", load_case, report.cases, "id"),
