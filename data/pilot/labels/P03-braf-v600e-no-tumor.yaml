@@ -4,7 +4,8 @@
 schema_version: 1
 case_id: P03-braf-v600e-no-tumor
 role: missing_context
-verified_against: civic-live-2026-10-24
+# Re-verified 2026-10-25 against snapshot 2026-10-01 by validation layer 5 (`variant validate --snapshot`).
+verified_against: snapshot-2026-10-01
 
 expected:
   status: context_required

@@ -5,7 +5,8 @@
 schema_version: 1
 case_id: P01-egfr-l858r-t790m
 role: supported
-verified_against: civic-live-2026-10-24
+# Re-verified 2026-10-25 against snapshot 2026-10-01 by validation layer 5 (`variant validate --snapshot`).
+verified_against: snapshot-2026-10-01
 
 expected:
   status: brief
