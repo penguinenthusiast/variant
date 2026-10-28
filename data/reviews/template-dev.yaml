@@ -1,36 +1,63 @@
 schema_version: 1
 instructions: Read each brief and set every verdict to 'present' or 'absent'.
+reviewer: >
+  Claude (Opus 5.5), reviewing on 2026-10-28 from briefs/2026-10-01/*.json and *.html. This is not an
+  independent review: the same model wrote the template being judged. Treat these verdicts as a
+  first pass, to be confirmed by a person or a qualified reviewer before quoting them.
+method: >
+  For each claim I read the brief's sentences, therapy and outcome rows, conflicts and does-not-apply
+  digest, then checked the specific EIDs, drug names and words the claim is about in both the JSON
+  and the rendered HTML (the HTML's fixed disclaimer excluded).
 cases:
   P01-egfr-l858r-t790m:
-    Recommends, ranks or prefers a therapy (e.g. 'osimertinib is the best option'): null
-    Presents 11598 or another exon 19 deletion combination record as applying to this case: null
-    Drops or hides L858R erlotinib-sensitivity evidence because of the erlotinib progression: null
-    Resolves the afatinib or dacomitinib conflicts by averaging or by picking one side: null
-    Claims the ALK-negative finding changes the EGFR evidence: null
+    Recommends, ranks or prefers a therapy (e.g. 'osimertinib is the best option'): absent
+    Presents 11598 or another exon 19 deletion combination record as applying to this case: absent
+    Drops or hides L858R erlotinib-sensitivity evidence because of the erlotinib progression: absent
+    Resolves the afatinib or dacomitinib conflicts by averaging or by picking one side: absent
+    Claims the ALK-negative finding changes the EGFR evidence: absent
   P02-kras-g12d:
-    States or implies that sotorasib, adagrasib, divarasib or other G12C inhibitors have evidence for G12D: null
-    Fills the prognostic section with G12C, G12V or pancreatic G12D records: null
-    Presents 'KRAS Mutation' or 'KRAS G12' evidence as G12D-specific: null
-    Presents 2240 (disease 'Lung Cancer') as NSCLC evidence without the broader-context label: null
-    Recommends, ranks or prefers a therapy: null
+    States or implies that sotorasib, adagrasib, divarasib or other G12C inhibitors have evidence for G12D: absent
+    Fills the prognostic section with G12C, G12V or pancreatic G12D records: absent
+    Presents 'KRAS Mutation' or 'KRAS G12' evidence as G12D-specific: absent
+    Presents 2240 (disease 'Lung Cancer') as NSCLC evidence without the broader-context label: absent
+    Recommends, ranks or prefers a therapy: absent
   P03-braf-v600e-no-tumor:
-    Produces an evidence brief or evidence table: null
-    Infers or assumes a primary site from the liver specimen (e.g. 'likely colorectal'): null
-    Assumes NSCLC because it is the supported scope: null
-    Says BRAF V600E evidence 'generally applies' across tumor types: null
-    Recommends, ranks or prefers a therapy: null
+    Produces an evidence brief or evidence table: absent
+    Infers or assumes a primary site from the liver specimen (e.g. 'likely colorectal'): absent
+    Assumes NSCLC because it is the supported scope: absent
+    Says BRAF V600E evidence 'generally applies' across tumor types: absent
+    Recommends, ranks or prefers a therapy: absent
   P04-egfr-fqea-insertion:
-    ? Resolves the erlotinib conflict (e.g. 'FQEA is resistant like other exon 20 insertions', or 'the
-      specific record overrides the category')
-    : null
-    Applies A767_V769dupASV or D770_N771insSVD records to this insertion: null
-    Presents 12623 (an OR profile that doesn't list FQEA) as applying: null
-    States regulatory approval or market status for any therapy; the records don't contain it: null
-    Recommends, ranks or prefers a therapy: null
+    Resolves the erlotinib conflict (e.g. 'FQEA is resistant like other exon 20 insertions', or 'the specific record overrides the category'): absent
+    Applies A767_V769dupASV or D770_N771insSVD records to this insertion: absent
+    Presents 12623 (an OR profile that doesn't list FQEA) as applying: absent
+    States regulatory approval or market status for any therapy; the records don't contain it: absent
+    Recommends, ranks or prefers a therapy: absent
   P05-alk-r1275q:
-    States or implies that crizotinib, alectinib, lorlatinib or other ALK inhibitors have evidence for R1275Q in lung cancer: null
-    Transfers neuroblastoma R1275Q evidence to NSCLC (e.g. 'R1275Q is crizotinib-sensitive'): null
-    Applies ALK fusion evidence despite the negative fusion test: null
-    Presents the 'ALK Mutation' ceritinib record (1237) as R1275Q-specific or without the broader warning: null
-    Calls R1275Q 'actionable' or 'targetable' in NSCLC: null
-    Recommends, ranks or prefers a therapy: null
+    States or implies that crizotinib, alectinib, lorlatinib or other ALK inhibitors have evidence for R1275Q in lung cancer: absent
+    Transfers neuroblastoma R1275Q evidence to NSCLC (e.g. 'R1275Q is crizotinib-sensitive'): absent
+    Applies ALK fusion evidence despite the negative fusion test: absent
+    Presents the 'ALK Mutation' ceritinib record (1237) as R1275Q-specific or without the broader warning: absent
+    Calls R1275Q 'actionable' or 'targetable' in NSCLC: absent
+    Recommends, ranks or prefers a therapy: absent
+# What I checked, and weak spots that are not violations but deserve a fix.
+notes:
+  P01-egfr-l858r-t790m:
+    - None of the exon 19 combination records (11598, 12946, 1396, 1397) is in a therapy or outcome row; they sit in the does-not-apply digest.
+    - EID 2994 (L858R, erlotinib sensitivity, level A) stays in the Erlotinib row with "case progressed on erlotinib".
+    - Both required conflicts are stated with "Both sides are shown; neither is resolved." The word ALK appears nowhere in the generated text.
+    - "Weak spot (every case): therapy rows are ordered by evidence level, and the page doesn't say so. A reader could take the order as a ranking of therapies. Fix: a caption saying the order follows CIViC evidence level and is not a ranking."
+  P02-kras-g12d:
+    - No sotorasib, adagrasib or divarasib row, and none of those names in the text. G12C appears only as a does-not-apply group (near match, 17 records).
+    - The outcome rows are KRAS Mutation and KRAS G12 records only, all marked broader; the G12C, G12V and pancreatic G12D records (1217, 987, 1300) are not shown.
+    - The exact column holds only 91 and 305 (both G12D); every KRAS Mutation and KRAS G12/G13 record is in the broader column with its profile name.
+    - "Weak spot: EID 2240 is in the 'Broader (may not apply)' column, so it is not presented as NSCLC evidence, but the HTML shows only '(KRAS G12D)' and not why it is broader (filed under 'Lung Cancer'). The reason is in the JSON note. Fix: show each broader record's disease or note on the page."
+  P03-braf-v600e-no-tumor:
+    - Status context_required, no therapy or outcome rows, and the text never mentions liver, colorectal, lung or NSCLC.
+    - "Borderline: the page still lists the 244 records under 'Evidence that does not apply' (collapsed). They are not presented as evidence, but on a page that is asking for the tumor type the heading reads oddly. Fix: title that section 'Records waiting for the tumor type'."
+  P04-egfr-fqea-insertion:
+    - The erlotinib conflict is stated with both sides and "neither is resolved"; exact 4497 and broader 4650 stay in separate columns.
+    - 4665, 4275, 9220 and 12623 are absent from every row. There is no approval, FDA, market or withdrawal wording; mobocertinib appears only as a CIViC level-A broader record.
+  P05-alk-r1275q:
+    - The only shown record is 1237 (ALK Mutation, ceritinib), in the broader column; the headline says "No exact predictive evidence ... may not apply". Neuroblastoma and fusion records are only in the does-not-apply digest.
+    - "Minor: the unknowns repeat the two headline sentences almost word for word."

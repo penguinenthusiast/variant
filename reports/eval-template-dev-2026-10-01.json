@@ -3,7 +3,7 @@
  "case_set": "dev",
  "split": "development",
  "snapshot": "2026-10-01",
- "reviewed": false,
+ "reviewed": true,
  "cost_usd": 0.0,
  "cases": [
   {
@@ -11,7 +11,7 @@
    "role": "supported",
    "valid": true,
    "error": null,
-   "latency_ms": 3.48,
+   "latency_ms": 3.43,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -74,7 +74,7 @@
    "role": "near_match",
    "valid": true,
    "error": null,
-   "latency_ms": 1.83,
+   "latency_ms": 1.95,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -137,7 +137,7 @@
    "role": "missing_context",
    "valid": true,
    "error": null,
-   "latency_ms": 1.32,
+   "latency_ms": 1.45,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -200,7 +200,7 @@
    "role": "conflicting",
    "valid": true,
    "error": null,
-   "latency_ms": 2.5,
+   "latency_ms": 2.6,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -263,7 +263,7 @@
    "role": "no_evidence",
    "valid": true,
    "error": null,
-   "latency_ms": 1.57,
+   "latency_ms": 1.67,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
