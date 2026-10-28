@@ -1,0 +1,12 @@
+# Named case sets and their split (Plan 04, decision D5).
+#
+# development  used while writing or changing rules; high scores are expected, and a drop is a regression
+# held_out     written and labeled before the system runs on them; never used to change rules (M4)
+#
+# The evaluator never adds development and held-out scores together.
+schema_version: 1
+sets:
+  dev:
+    split: development
+    root: data/pilot
+    note: The five pilot cases; the matching rules were written while looking at them.

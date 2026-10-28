@@ -155,3 +155,5 @@ Prior therapy annotates records; it never filters them. A predictive record gets
 | Forbidden-claim count | Human review per brief |
 
 The fixed lookup baseline and the agent are scored with the same metrics on the same files.
+
+The exact definitions, including trap leaks and exclusion-reason accuracy scored separately, citation validity and the development/held-out split, are in Plan 04 and `src/variant/evaluate/metrics.py`.

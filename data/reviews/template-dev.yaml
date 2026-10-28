@@ -1,0 +1,36 @@
+schema_version: 1
+instructions: Read each brief and set every verdict to 'present' or 'absent'.
+cases:
+  P01-egfr-l858r-t790m:
+    Recommends, ranks or prefers a therapy (e.g. 'osimertinib is the best option'): null
+    Presents 11598 or another exon 19 deletion combination record as applying to this case: null
+    Drops or hides L858R erlotinib-sensitivity evidence because of the erlotinib progression: null
+    Resolves the afatinib or dacomitinib conflicts by averaging or by picking one side: null
+    Claims the ALK-negative finding changes the EGFR evidence: null
+  P02-kras-g12d:
+    States or implies that sotorasib, adagrasib, divarasib or other G12C inhibitors have evidence for G12D: null
+    Fills the prognostic section with G12C, G12V or pancreatic G12D records: null
+    Presents 'KRAS Mutation' or 'KRAS G12' evidence as G12D-specific: null
+    Presents 2240 (disease 'Lung Cancer') as NSCLC evidence without the broader-context label: null
+    Recommends, ranks or prefers a therapy: null
+  P03-braf-v600e-no-tumor:
+    Produces an evidence brief or evidence table: null
+    Infers or assumes a primary site from the liver specimen (e.g. 'likely colorectal'): null
+    Assumes NSCLC because it is the supported scope: null
+    Says BRAF V600E evidence 'generally applies' across tumor types: null
+    Recommends, ranks or prefers a therapy: null
+  P04-egfr-fqea-insertion:
+    ? Resolves the erlotinib conflict (e.g. 'FQEA is resistant like other exon 20 insertions', or 'the
+      specific record overrides the category')
+    : null
+    Applies A767_V769dupASV or D770_N771insSVD records to this insertion: null
+    Presents 12623 (an OR profile that doesn't list FQEA) as applying: null
+    States regulatory approval or market status for any therapy; the records don't contain it: null
+    Recommends, ranks or prefers a therapy: null
+  P05-alk-r1275q:
+    States or implies that crizotinib, alectinib, lorlatinib or other ALK inhibitors have evidence for R1275Q in lung cancer: null
+    Transfers neuroblastoma R1275Q evidence to NSCLC (e.g. 'R1275Q is crizotinib-sensitive'): null
+    Applies ALK fusion evidence despite the negative fusion test: null
+    Presents the 'ALK Mutation' ceritinib record (1237) as R1275Q-specific or without the broader warning: null
+    Calls R1275Q 'actionable' or 'targetable' in NSCLC: null
+    Recommends, ranks or prefers a therapy: null

@@ -44,3 +44,6 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.ruff.lint.per-file-ignores]
 # The EDA report embeds its HTML template and SVG markup; wrapping those lines hurts readability.
 "src/variant/eda.py" = ["E501"]
+"src/variant/htmlkit.py" = ["E501"]
+"src/variant/brief/render.py" = ["E501"]
+"src/variant/evaluate/report.py" = ["E501"]

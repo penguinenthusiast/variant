@@ -24,6 +24,12 @@ A precision-oncology evidence agent for non-small cell lung cancer research. Giv
 - The **matcher** gives every candidate record exactly one class with a written reason, using the AND, OR and NOT rules and the disease context. It also finds same-profile and cross-level conflicts and sets the section headlines.
 - `variant match-check` confirms that all five pilot cases reproduce their labels line by line.
 
+**Milestone 2, step 3 (template brief and evaluator) is done, which completes milestone 2:**
+
+- `variant brief` writes a structured evidence brief (JSON, the source of truth) and its HTML view. Drug-response evidence is grouped by therapy, with exact and broader evidence kept apart. Conflicts are shown side by side. "Does not apply" records are summarized by reason, and every generated sentence passes a no-advice guard. See [briefs/2026-10-01/](briefs/2026-10-01).
+- `variant evaluate` scores any system's briefs against the labels and the snapshot on nine metrics, keeping counts rather than averages, and lists every failure. The rule-based template is the baseline for the M3 agent. On the development split it meets every expected value: [reports/eval-template-dev-2026-10-01.html](reports/eval-template-dev-2026-10-01.html). That is a regression check, not a generalization claim; held-out cases come in M4 ([data/case_sets.yaml](data/case_sets.yaml)).
+- [data/reviews/template-dev.yaml](data/reviews/template-dev.yaml) is the human checklist for label-specific forbidden claims. Verdicts are still blank.
+
 Plans for each build step are in [docs/plans/](docs/plans) as HTML pages with architecture and flow diagrams.
 
 ## Setup
@@ -38,7 +44,9 @@ uv run variant eda 2026-10-01                   # regenerate reports/eda-2026-10
 uv run variant match-check --snapshot 2026-10-01 # matcher vs every pilot label
 uv run variant match data/pilot/cases/P02-kras-g12d.yaml --snapshot 2026-10-01
 uv run variant normalize EGFR "p.Leu858Arg" --snapshot 2026-10-01
-uv run pytest                                   # 159 tests, offline
+uv run variant brief data/pilot/cases/P04-egfr-fqea-insertion.yaml --snapshot 2026-10-01
+uv run variant evaluate --snapshot 2026-10-01   # scorecard + report; exits 1 on a dev regression
+uv run pytest                                   # 185 tests, offline
 uv run ruff check . && uv run ruff format --check .
 ```
 
@@ -53,6 +61,8 @@ uv run ruff check . && uv run ruff format --check .
 | `src/variant/snapshot/` | Pull with checksums, profile parser, disease context map, evidence build, layer 5 |
 | `src/variant/normalize/` | HGVS parser, reference proteins, CIViC variant catalog and category containment, case normalization |
 | `src/variant/match/` | Alteration and disease relations, the classification grid, conflicts, `MatchResult`, label comparison |
+| `src/variant/brief/` | Brief schema, template builder, no-advice guard, HTML rendering |
+| `src/variant/evaluate/` | Metrics, runner (systems × case sets, split rules, regression gate), evaluation report |
 | `src/variant/eda.py` | EDA analysis (pandas) and the self-contained HTML report |
 | `data/reference/` | Disease context map, variant aliases, category rules, cancer synonyms, and Ensembl GRCh37 reference proteins with exon maps |
 | `tests/` | Pilot files, broken-file rules, a 14-row fixture release, layer 5 and EDA |
@@ -60,6 +70,6 @@ uv run ruff check . && uv run ruff format --check .
 ## Roadmap
 
 1. **Define the research cases.** Done.
-2. **Build structured lookup:** snapshot and EDA (done), normalization and matching (done), then a template brief and evaluator. No LLM.
+2. **Build structured lookup.** Done: snapshot, EDA, normalizer, matcher, template brief and evaluator. No LLM.
 3. **Add the agent:** a bounded tool-calling LLM through OpenRouter, compared against the lookup baseline.
 4. **Benchmark and demonstrate:** 30 held-out cases, failure analysis and a review workbench.

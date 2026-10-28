@@ -7,6 +7,9 @@ variant eda DATE                            write the EDA report
 variant normalize GENE TEXT --snapshot DATE  normalize one alteration
 variant match CASE.yaml --snapshot DATE      classify every candidate record for a case
 variant match-check [ROOT] --snapshot DATE   compare matcher output with every label
+variant brief CASE.yaml --snapshot DATE      write the evidence brief (JSON + HTML)
+variant evaluate --set dev --snapshot DATE   score a system on a case set; exits 1 on a regression
+variant review-sheet --set dev               write the forbidden-claims checklist
 """
 
 import argparse
@@ -66,7 +69,29 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("root", nargs="?", type=Path, default=PILOT)
     check.add_argument("--snapshot", type=_release_date, required=True)
 
+    brief = commands.add_parser("brief", help="write the evidence brief for one case")
+    brief.add_argument("case", type=Path)
+    brief.add_argument("--snapshot", type=_release_date, required=True)
+    brief.add_argument(
+        "--out", type=Path, default=Path("briefs"), help="default: briefs/<snapshot>/"
+    )
+
+    evaluate = commands.add_parser("evaluate", help="score a system on a case set")
+    evaluate.add_argument("--system", default="template")
+    evaluate.add_argument("--set", dest="case_set", default="dev")
+    evaluate.add_argument("--snapshot", type=_release_date, required=True)
+
+    sheet = commands.add_parser("review-sheet", help="write the forbidden-claims checklist")
+    sheet.add_argument("--system", default="template")
+    sheet.add_argument("--set", dest="case_set", default="dev")
+
     args = parser.parse_args(argv)
+    if args.command == "brief":
+        return _brief(args.case, args.snapshot, args.out)
+    if args.command == "evaluate":
+        return _evaluate(args.system, args.case_set, args.snapshot)
+    if args.command == "review-sheet":
+        return _review_sheet(args.system, args.case_set)
     if args.command == "normalize":
         return _normalize(args.gene, args.text, args.snapshot)
     if args.command == "match":
@@ -184,6 +209,83 @@ def _match_check(root: Path, release: date) -> int:
         failures += bool(problems)
     print(f"{len(report.cases) - failures} of {len(report.cases)} cases conform to their labels")
     return 0 if failures == 0 else 1
+
+
+CASE_SETS = Path("data/case_sets.yaml")
+REVIEWS = Path("data/reviews")
+
+
+def _brief(path: Path, release: date, out: Path) -> int:
+    from variant.brief.build import build_brief
+    from variant.brief.render import render_brief
+    from variant.loader import load_case
+    from variant.snapshot.download import read_manifest
+
+    case, problems = load_case(path)
+    if case is None:
+        for problem in problems:
+            print(problem)
+        return 1
+    matcher = _matcher(release)
+    brief = build_brief(
+        case, matcher.match(case), matcher.evidence, read_manifest(_snapshot_dir(release))
+    )
+    folder = out / release.isoformat()
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{case.id}.json").write_text(
+        brief.model_dump_json(indent=1) + "\n", encoding="utf-8"
+    )
+    (folder / f"{case.id}.html").write_text(render_brief(brief), encoding="utf-8")
+    print(f"{brief.status.value}: {brief.title}")
+    print(f"wrote {folder / case.id}.json and .html")
+    return 0
+
+
+def _evaluate(system: str, case_set: str, release: date) -> int:
+    from variant.brief.render import render_brief
+    from variant.evaluate.report import render_report
+    from variant.evaluate.runner import gate, run
+
+    reviews = REVIEWS / f"{system}-{case_set}.yaml"
+    card, briefs = run(system, case_set, _snapshot_dir(release), REFERENCE, CASE_SETS, reviews)
+    stem = f"eval-{system}-{case_set}-{release.isoformat()}"
+    Path("reports").mkdir(exist_ok=True)
+    (Path("reports") / f"{stem}.json").write_text(
+        card.model_dump_json(indent=1) + "\n", encoding="utf-8"
+    )
+    (Path("reports") / f"{stem}.html").write_text(render_report(card), encoding="utf-8")
+    folder = Path("briefs") / release.isoformat()
+    folder.mkdir(parents=True, exist_ok=True)
+    for case_id, brief in briefs.items():
+        (folder / f"{case_id}.json").write_text(
+            brief.model_dump_json(indent=1) + "\n", encoding="utf-8"
+        )
+        (folder / f"{case_id}.html").write_text(render_brief(brief), encoding="utf-8")
+    for name, t in card.totals.items():
+        print(f"{name:<28} {t.hits:>4} / {t.total:<4}")
+    print(f"wrote reports/{stem}.html and {len(briefs)} briefs in {folder}")
+    if card.split == "development" and (problems := gate(card)):
+        print("regression gate failed: " + "; ".join(problems))
+        return 1
+    return 0
+
+
+def _review_sheet(system: str, case_set: str) -> int:
+    import yaml
+
+    from variant.evaluate.runner import review_sheet
+
+    path = REVIEWS / f"{system}-{case_set}.yaml"
+    if path.exists():
+        print(f"{path} already exists; edit it rather than regenerating it")
+        return 1
+    REVIEWS.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        yaml.safe_dump(review_sheet(case_set, CASE_SETS), sort_keys=False, width=100),
+        encoding="utf-8",
+    )
+    print(f"wrote {path}")
+    return 0
 
 
 def _pull(release: date) -> int:
