@@ -135,6 +135,14 @@ Each retrieved record is assigned exactly one match class:
 - **`NOT` component** (e.g. `MET Amplification AND NOT KRAS Mutation`): the evidence requires the negated alteration to be absent. The record counts as **exact** only when the case has every positive component *and* lists the negated alteration in `negative_findings`. If the negated alteration wasn't tested, the record goes under "evidence that does not apply" with the reason `negation_unverified`. A record whose only v1-gene component is negated (as in the example, for KRAS) is out of scope for that gene.
 - **Variant aliases:** CIViC sometimes holds the same alteration as two variants (e.g. `Exon 19 Deletion`, variant 133, and `Exon 19 del`, variant 5456). Reviewed aliases in `data/reference/variant_aliases.yaml` map duplicates to one canonical variant before matching.
 
+**Matching decisions (Plan 03).**
+- **Related subtype:** evidence recorded for a different NSCLC subtype than the case's, or for a subtype when the case gives none, is shown as `broader_context` with a "related subtype" note.
+- **Broader disease:** a category record filed under a broader disease is `broader_alteration` with a "broader disease" note. It never sets an "exact" headline.
+- **AND profiles:** an `AND` profile the case doesn't fully satisfy is `combination_partner_absent`, even when no component is present.
+- **Different alteration types:** a record for the same gene but a different alteration type (amplification, expression, wildtype, a fusion versus a point mutation) is a `near_match`.
+- **Alteration first:** the alteration is judged before the disease, so a sibling variant in another cancer is a near match, not wrong context.
+- **Category membership** comes from `data/reference/variant_categories.yaml`, with exon ranges from `data/reference/proteins/`.
+
 The main evidence never mixes these classes. If the only evidence is broader, near-match or wrong-context, the brief's headline is **"no exact evidence"**.
 
 ## 7. Output: the evidence brief

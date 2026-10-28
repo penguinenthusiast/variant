@@ -136,7 +136,101 @@ def analyze(snapshot: Path, reference: Path, pilot: Path | None = None) -> dict[
         "pilot_eids_in_snapshot": sorted(e for e in pilot_eids if e in evidence),
         "pilot_eids_total": len(pilot_eids),
         "dropped": manifest.get("build", {}).get("dropped", {}),
+        "matcher": _matcher_diagnostics(snapshot, reference, pilot),
+        "categories": _category_coverage(snapshot, reference, evidence),
     }
+
+
+# Matcher outcomes grouped from most to least applicable, drawn with the ordinal context colours.
+OUTCOME_GROUPS = [
+    ("exact", "Exact", ["exact"]),
+    ("broader", "Broader (shown, labeled)", ["broader_alteration", "broader_context"]),
+    (
+        "not_applicable",
+        "Does not apply: alteration",
+        ["near_match", "combination_partner_absent", "negation_unverified"],
+    ),
+    (
+        "elsewhere",
+        "Does not apply: disease or missing context",
+        ["wrong_context", "context_missing"],
+    ),
+]
+OUTCOME_CLASSES = {
+    "exact": "nsclc",
+    "broader": "nsclc_subtype",
+    "not_applicable": "broader",
+    "elsewhere": "other",
+}
+
+
+def _matcher_diagnostics(
+    snapshot: Path, reference: Path, pilot: Path | None
+) -> list[dict[str, Any]]:
+    if pilot is None:
+        return []
+    from variant.match.matcher import Matcher, compare
+
+    matcher, report = Matcher.load(snapshot, reference), validate_dir(pilot)
+    rows = []
+    for case_id in sorted(report.cases):
+        result = matcher.match(report.cases[case_id])
+        counts: dict[str, int] = {}
+        for record in result.records:
+            counts[str(record.outcome)] = counts.get(str(record.outcome), 0) + 1
+        row = {
+            "profile_name": case_id,
+            "status": result.status.value,
+            "counts": counts,
+            "total": len(result.records),
+            "conforms": not compare(result, report.labels[case_id]),
+        }
+        for key, _, members in OUTCOME_GROUPS:
+            row[key] = sum(counts.get(m, 0) for m in members)
+        rows.append(row)
+    return rows
+
+
+def _category_coverage(
+    snapshot: Path, reference: Path, evidence: dict[int, EvidenceRecord]
+) -> list[dict[str, Any]]:
+    from variant.normalize.catalog import load_catalog
+    from variant.normalize.proteins import load_proteins
+
+    catalog = load_catalog(snapshot, reference, load_proteins(reference / "proteins"))
+    used: dict[int, int] = {}
+    for record in evidence.values():
+        for vid in record.variant_ids:
+            used[vid] = used.get(vid, 0) + 1
+    rows = []
+    for vid, allele in catalog.alleles.items():
+        if (
+            vid not in used
+            or allele.form not in ("category", "never")
+            or not allele.genes & set(GENES)
+        ):
+            continue
+        rule = allele.rule
+        if rule is None:
+            summary = "contains no sequence variant"
+        elif len(rule.codons) > 4000:
+            summary = "any sequence change in the gene" + (
+                f", except {', '.join(rule.exclude)}" if rule.exclude else ""
+            )
+        else:
+            lo, hi = min(rule.codons), max(rule.codons)
+            span = (
+                f"codon {lo}"
+                if lo == hi
+                else f"codons {lo}–{hi}"
+                if len(rule.codons) == hi - lo + 1
+                else f"codons {', '.join(map(str, sorted(rule.codons)))}"
+            )
+            summary = f"{', '.join(sorted(k.value for k in rule.kinds))} at {span}"
+            if rule.exclude:
+                summary += f", except {', '.join(rule.exclude)}"
+        rows.append({"name": allele.name, "records": used[vid], "rule": summary})
+    return sorted(rows, key=lambda r: (-r["records"], r["name"]))
 
 
 def _row(r: EvidenceRecord) -> dict[str, Any]:
@@ -351,7 +445,11 @@ def _bars_svg(items: list[tuple[str, int, str]], label: str, scale_to: int | Non
     return "".join(parts) + "</svg>"
 
 
-def _spread_svg(rows: list[dict[str, Any]]) -> str:
+def _spread_svg(
+    rows: list[dict[str, Any]],
+    keys: list[tuple[str, str]] = CONTEXTS,
+    classes: dict[str, str] | None = None,
+) -> str:
     width, label_w, bar_w, row_h = 800, 200, 510, 32
     parts = [
         f'<svg viewBox="0 0 {width} {len(rows) * row_h + 10}" role="img" aria-label="Disease context split per profile">'
@@ -361,13 +459,13 @@ def _spread_svg(rows: list[dict[str, Any]]) -> str:
         parts.append(
             f'<text class="v-lab" x="{label_w - 10}" y="{y + 19}" text-anchor="end">{E(row["profile_name"])}</text>'
         )
-        segments = [(k, title, row[k]) for k, title in CONTEXTS if row[k]]
+        segments = [(k, title, row[k]) for k, title in keys if row[k]]
         for j, (key, title, n) in enumerate(segments):
             w = bar_w * n / total
             gap = 2 if j < len(segments) - 1 else 0
             parts.append(
                 f'<g class="hit"><title>{E(row["profile_name"])} · {title}: {n} of {total} ({n / total:.0%})</title>'
-                f'<rect class="c-{key}" x="{x:.1f}" y="{y + 5}" width="{max(1, w - gap):.1f}" height="20" rx="3"/></g>'
+                f'<rect class="c-{(classes or {}).get(key, key)}" x="{x:.1f}" y="{y + 5}" width="{max(1, w - gap):.1f}" height="20" rx="3"/></g>'
             )
             x += w
         parts.append(
@@ -512,6 +610,18 @@ def render(data: dict[str, Any]) -> str:
 <section class="viz"><h2>Benchmark case candidates</h2>
   <p class="takeaway">Proposals only. None becomes a benchmark case until it's reviewed.</p>
   {_table(["Profile", "Therapy", "Role", "Why"], cand_rows)}
+</section>
+
+<section class="viz"><h2>10 · Matcher diagnostics: pilot case pools by outcome</h2>
+  <div class="chart w-wide">{_spread_svg(data["matcher"], [(k, t) for k, t, _ in OUTCOME_GROUPS], OUTCOME_CLASSES) if data["matcher"] else ""}</div>
+  <div class="legend">{"".join(f'<span><i class="c-{OUTCOME_CLASSES[k]}"></i>{t}</span>' for k, t, _ in OUTCOME_GROUPS)}</div>
+  <p class="takeaway">Every record that shares a gene with a pilot case gets exactly one outcome. {sum(r["conforms"] for r in data["matcher"])} of {len(data["matcher"])} pilot cases conform to their labels (<code>variant match-check</code>).</p>
+  {_table(["Case", "Status", "Outcomes"], [[f"<code>{E(r['profile_name'])}</code>", r["status"], ", ".join(f"{k} {v}" for k, v in sorted(r["counts"].items()))] for r in data["matcher"]])}
+</section>
+
+<section class="viz"><h2>11 · Category rules in use</h2>
+  <p class="takeaway">What each in-scope CIViC category contains, from <code>data/reference/variant_categories.yaml</code>.</p>
+  {_table(["Category", "Records", "Rule"], [[f"<code>{E(c['name'])}</code>", str(c["records"]), E(c["rule"])] for c in data["categories"]])}
 </section>
 
 <section class="viz"><h2>Records dropped as negated-only</h2>

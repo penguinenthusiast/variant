@@ -7,7 +7,7 @@ nsclc:
   - {name: Lung Non-small Cell Carcinoma, doid: "3908"}
 nsclc_subtype:
   - {name: Lung Adenocarcinoma, doid: "3910"}
-  - {name: Lung Acinar Adenocarcinoma, doid: "6482"}
+  - {name: Lung Acinar Adenocarcinoma, doid: "6482", parent: Lung Adenocarcinoma}
   - {name: Lung Squamous Cell Carcinoma, doid: "3907"}
   - {name: Lung Large Cell Carcinoma, doid: "4556"}
   - {name: Adenosquamous Lung Carcinoma, doid: "4829"}

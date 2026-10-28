@@ -1,0 +1,38 @@
+# Case cancer text → disease (Plan 03, decision D6). Matching is case-insensitive on whole phrases
+# after punctuation is removed. Unrecognised text is treated as missing context (the matcher asks).
+schema_version: 1
+diseases:
+  Lung Non-small Cell Carcinoma:
+    - non-small cell lung cancer
+    - non small cell lung cancer
+    - non-small cell lung carcinoma
+    - nsclc
+    - lung non-small cell carcinoma
+  Lung Adenocarcinoma:
+    - lung adenocarcinoma
+    - adenocarcinoma of the lung
+    - pulmonary adenocarcinoma
+    - luad
+    - nsclc adenocarcinoma
+  Lung Squamous Cell Carcinoma:
+    - lung squamous cell carcinoma
+    - squamous cell lung cancer
+    - squamous cell carcinoma of the lung
+    - lusc
+  Lung Large Cell Carcinoma:
+    - large cell lung carcinoma
+    - lung large cell carcinoma
+  Adenosquamous Lung Carcinoma:
+    - adenosquamous lung carcinoma
+    - adenosquamous carcinoma of the lung
+# Recognised cancers that are not NSCLC: the case is outside the v1 scope.
+outside_scope:
+  - small cell lung cancer
+  - sclc
+  - melanoma
+  - colorectal cancer
+  - breast cancer
+  - pancreatic cancer
+  - thyroid cancer
+  - glioma
+  - neuroblastoma

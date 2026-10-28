@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "gene": "KRAS",
+ "assembly": "GRCh37",
+ "transcript": "ENST00000256078.4",
+ "protein": "ENSP00000256078",
+ "chromosome": "12",
+ "strand": -1,
+ "length": 189,
+ "sequence": "MTEYKLVVVGAGGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETCLLDILDTAGQEEYSAMRDQYMRTGEGFLCVFAINNTKSFEDIHHYREQIKRVKDSEDVPMVLVGNKCDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQRVEDAFYTLVREIRQYRLKKISKEEKTPGCVKIKKCIIM",
+ "sequence_sha256": "1d5a9ab11f64cb886d8ffa08a153c412b2d190fcf70e5690cd4b4c7efcdee53a",
+ "exons": [
+  {
+   "exon": 1,
+   "id": "ENSE00002513959",
+   "start": 25403685,
+   "end": 25403737
+  },
+  {
+   "exon": 2,
+   "id": "ENSE00000936617",
+   "start": 25398208,
+   "end": 25398329,
+   "cds_start": 1,
+   "cds_end": 111,
+   "cds_genomic_start": 25398208,
+   "cds_genomic_end": 25398318,
+   "codon_start": 1,
+   "codon_end": 37
+  },
+  {
+   "exon": 3,
+   "id": "ENSE00001719809",
+   "start": 25380168,
+   "end": 25380346,
+   "cds_start": 112,
+   "cds_end": 290,
+   "cds_genomic_start": 25380168,
+   "cds_genomic_end": 25380346,
+   "codon_start": 38,
+   "codon_end": 97
+  },
+  {
+   "exon": 4,
+   "id": "ENSE00001644818",
+   "start": 25378548,
+   "end": 25378707,
+   "cds_start": 291,
+   "cds_end": 450,
+   "cds_genomic_start": 25378548,
+   "cds_genomic_end": 25378707,
+   "codon_start": 97,
+   "codon_end": 150
+  },
+  {
+   "exon": 5,
+   "id": "ENSE00001189807",
+   "start": 25368371,
+   "end": 25368494,
+   "cds_start": 451,
+   "cds_end": 570,
+   "cds_genomic_start": 25368375,
+   "cds_genomic_end": 25368494,
+   "codon_start": 151,
+   "codon_end": 190
+  },
+  {
+   "exon": 6,
+   "id": "ENSE00002477035",
+   "start": 25362365,
+   "end": 25362845
+  }
+ ],
+ "source": "https://grch37.rest.ensembl.org/lookup/id/ENST00000256078?expand=1 and /sequence/id/ENST00000256078?type=protein",
+ "fetched_at": "2026-10-28T13:11:54Z"
+}

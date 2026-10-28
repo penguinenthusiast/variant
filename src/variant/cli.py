@@ -4,6 +4,9 @@ variant validate [ROOT] [--snapshot DATE]   check case and label files (layers 1
 variant snapshot pull DATE                  download a CIViC monthly release
 variant snapshot build DATE                 build the in-scope evidence table
 variant eda DATE                            write the EDA report
+variant normalize GENE TEXT --snapshot DATE  normalize one alteration
+variant match CASE.yaml --snapshot DATE      classify every candidate record for a case
+variant match-check [ROOT] --snapshot DATE   compare matcher output with every label
 """
 
 import argparse
@@ -47,7 +50,29 @@ def main(argv: list[str] | None = None) -> int:
     eda.add_argument("release", type=_release_date)
     eda.add_argument("--out", type=Path, help="default: reports/eda-<date>.html")
 
+    normalize = commands.add_parser("normalize", help="normalize one alteration")
+    normalize.add_argument("gene")
+    normalize.add_argument("text")
+    normalize.add_argument("--snapshot", type=_release_date, required=True)
+
+    match = commands.add_parser("match", help="classify every candidate record for one case")
+    match.add_argument("case", type=Path)
+    match.add_argument("--snapshot", type=_release_date, required=True)
+    match.add_argument(
+        "--all", action="store_true", help="also list near matches and other cancers"
+    )
+
+    check = commands.add_parser("match-check", help="compare matcher output with the labels")
+    check.add_argument("root", nargs="?", type=Path, default=PILOT)
+    check.add_argument("--snapshot", type=_release_date, required=True)
+
     args = parser.parse_args(argv)
+    if args.command == "normalize":
+        return _normalize(args.gene, args.text, args.snapshot)
+    if args.command == "match":
+        return _match(args.case, args.snapshot, args.all)
+    if args.command == "match-check":
+        return _match_check(args.root, args.snapshot)
     if args.command == "validate":
         return _validate(args.root, args.snapshot)
     if args.command == "snapshot":
@@ -89,6 +114,76 @@ def _validate(root: Path, release: date | None) -> int:
 
 def _plural(n: int) -> str:
     return "" if n == 1 else "s"
+
+
+def _matcher(release: date):
+    from variant.match.matcher import Matcher
+
+    return Matcher.load(_snapshot_dir(release), REFERENCE)
+
+
+def _normalize(gene: str, text: str, release: date) -> int:
+    from variant.normalize.case import Stop, normalize_alteration
+
+    m = _matcher(release)
+    result = normalize_alteration(gene, text, m.catalog, m.proteins)
+    if isinstance(result, Stop):
+        print(f"{result.status}: {result.message}")
+        return 1
+    vid = result.allele.variant_id
+    print(f"{result.canonical} (CIViC variant {vid if vid else 'none'})")
+    for name in result.containing:
+        print(f"  contained in: {name}")
+    return 0
+
+
+def _match(path: Path, release: date, show_all: bool) -> int:
+    from variant.loader import load_case
+
+    case, problems = load_case(path)
+    if case is None:
+        for problem in problems:
+            print(problem)
+        return 1
+    result = _matcher(release).match(case)
+    print(f"{case.id}: {result.status}" + (f" ({result.message})" if result.message else ""))
+    if result.predictive:
+        print(f"  predictive: {result.predictive} · prognostic: {result.prognostic}")
+    hidden = {"near_match", "wrong_context"}
+    by_outcome = Counter(str(r.outcome) for r in result.records)
+    for outcome, n in sorted(by_outcome.items()):
+        print(f"\n{outcome} ({n})")
+        if outcome in hidden and not show_all:
+            print("  (use --all to list)")
+            continue
+        for r in result.records:
+            if str(r.outcome) == outcome:
+                notes = f" [{'; '.join(r.notes)}]" if r.notes else ""
+                print(f"  EID {r.eid:<6} {r.profile} · {r.disease} · {r.reason}{notes}")
+    for c in result.conflicts:
+        print(f"\nconflict ({c.kind}): {c.therapy}: EIDs {c.eids}")
+    for f in result.flags:
+        print(f"flag: {f.flag}" + (f" ({f.detail})" if f.detail else ""))
+    return 0
+
+
+def _match_check(root: Path, release: date) -> int:
+    from variant.match.matcher import compare
+
+    report = validate_dir(root)
+    if not report.ok:
+        for problem in report.problems:
+            print(problem)
+        return 1
+    matcher, failures = _matcher(release), 0
+    for case_id in sorted(report.cases):
+        problems = compare(matcher.match(report.cases[case_id]), report.labels[case_id])
+        print(f"{case_id}: {'conforms' if not problems else f'{len(problems)} difference(s)'}")
+        for problem in problems:
+            print(f"  {problem}")
+        failures += bool(problems)
+    print(f"{len(report.cases) - failures} of {len(report.cases)} cases conform to their labels")
+    return 0 if failures == 0 else 1
 
 
 def _pull(release: date) -> int:

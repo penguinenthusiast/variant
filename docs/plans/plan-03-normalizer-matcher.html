@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Variant Plan 03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: sticky table of contents on the left (220px) + one reading column with wide diagram panels.
+   Stacks to a single column under 960px, with the contents list moved above the page.
+   Palette follows Variant's roadmap colour (#597d9b slate blue) with a cool, blue-biased neutral. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #1d2a33;
+  --muted: #5a6b78;
+  --line: #cfd8e0;
+  --accent: #3f6585;
+  --accent-wash: #e1e8f0;
+  --done: #2f7a5b;
+  --done-wash: #e1f0e8;
+  --warn: #9a6a12;
+  --warn-wash: #f6ecd8;
+  --learn: #6b4f8a;
+  --learn-wash: #efe9f6;
+  --code-bg: #eef2f6;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+    --accent: #8fb4d4; --accent-wash: #22323f; --done: #74c39e; --done-wash: #1d3329;
+    --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+    --code-bg: #1f2931; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181d; --surface: #1a2229; --fg: #e3e9ee; --muted: #9aabb8; --line: #33414c;
+  --accent: #8fb4d4; --accent-wash: #22323f; --done: #74c39e; --done-wash: #1d3329;
+  --warn: #e0b45e; --warn-wash: #3a2f1a; --learn: #c3a9e3; --learn-wash: #2b2337;
+  --code-bg: #1f2931; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.shell { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+.page { display: grid; gap: 64px; min-width: 0; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.term { color: inherit; text-decoration: underline dotted var(--learn); text-underline-offset: 3px; }
+a.term:hover { color: var(--learn); }
+
+section { display: grid; gap: 20px; }
+.section-head { display: grid; gap: 8px; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 65ch; }
+
+/* Table of contents */
+nav.toc { position: sticky; top: max(24px, env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; display: grid; gap: 14px; font-size: 0.9rem; }
+nav.toc .eyebrow { padding-left: 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc ol ol { padding-left: 14px; margin-top: 2px; }
+nav.toc a { display: block; padding: 5px 12px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; line-height: 1.35; }
+nav.toc a:hover { color: var(--fg); border-left-color: var(--muted); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+nav.toc .toc-status { margin-left: 12px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; gap: 32px; }
+  nav.toc { position: static; max-height: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 12px; }
+  nav.toc > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+}
+@media (max-width: 520px) { nav.toc > ol { grid-template-columns: 1fr; } }
+
+/* Header */
+header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 0.85rem/1.4 var(--mono); color: var(--muted); align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.later { color: var(--muted); border-style: dashed; }
+
+/* Reading guide */
+.guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.guide > div { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.guide b { font-weight: 600; }
+.guide small { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
+
+/* Beginner callout */
+.basics { border: 1px solid var(--learn); background: var(--learn-wash); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; max-width: 78ch; }
+.basics .label { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--learn); }
+.basics p { font-size: 0.95rem; }
+.basics p + p { margin-top: 2px; }
+
+/* Milestone track */
+.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ms { border-top: 3px solid var(--line); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.ms.now { border-color: var(--accent); }
+.ms b { font: 500 0.8rem/1.2 var(--mono); color: var(--muted); }
+.ms span { font-weight: 600; }
+.ms small { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 640px) { .track { grid-template-columns: 1fr 1fr; } }
+
+/* Diagram panels */
+figure { margin: 0; display: grid; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; overflow-x: auto; }
+.panel svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.panel.narrow svg { min-width: 520px; }
+figcaption { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1.5px solid var(--line); }
+.legend i.done { background: var(--done-wash); border-color: var(--done); }
+.legend i.now { background: var(--accent-wash); border-color: var(--accent); }
+.legend i.later { background: var(--surface); border-style: dashed; border-color: var(--muted); }
+.legend i.ext { background: var(--code-bg); border-color: var(--line); }
+
+/* SVG node styles: every colour comes from tokens */
+svg text { fill: var(--fg); font-family: var(--sans); font-size: 13px; }
+svg .t-title { font-weight: 600; font-size: 13.5px; }
+svg .t-sub { fill: var(--muted); font-size: 11.5px; }
+svg .t-tag { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em; }
+svg .t-edge { fill: var(--muted); font-size: 11.5px; font-style: italic; }
+svg .n rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .n.done rect { fill: var(--done-wash); stroke: var(--done); stroke-dasharray: none; }
+svg .n.now rect { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+svg .n.ext rect { fill: var(--code-bg); stroke: var(--line); stroke-dasharray: none; }
+svg .e { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+svg .e.dash { stroke-dasharray: 4 4; }
+svg .e.accent { stroke: var(--accent); stroke-width: 2; }
+svg .arrow { fill: var(--muted); }
+svg .arrow.accent { fill: var(--accent); }
+svg .zone { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+svg .badge circle { fill: var(--fg); }
+svg .badge text { fill: var(--bg); font-family: var(--mono); font-size: 10.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+
+/* Step-by-step walkthrough under each diagram */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.steps .k { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); color: var(--bg); font: 500 0.7rem/22px var(--mono); text-align: center; margin-top: 1px; }
+.steps b { font-weight: 600; }
+.steps p { font-size: 0.93rem; color: var(--fg); }
+.steps p span { color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+/* Two-column grid */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1100px) { .grid2.eda { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.note { font-size: 0.9rem; color: var(--muted); }
+
+/* Validation ladder */
+.ladder { display: grid; }
+.rung { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.rung:last-child { border-bottom: 1px solid var(--line); }
+.rung .num { font: 500 1.6rem/1 var(--serif); color: var(--accent); }
+.rung.later .num { color: var(--muted); }
+.rung h3 { margin-bottom: 4px; }
+.rung p { color: var(--muted); font-size: 0.93rem; }
+.err { font: 400 0.8rem/1.5 var(--mono); background: var(--code-bg); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); }
+.err b { color: var(--warn); font-weight: 500; }
+@media (max-width: 720px) { .rung { grid-template-columns: 40px minmax(0, 1fr); } .rung .err { grid-column: 2; } }
+
+/* Tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--code-bg); }
+tr:last-child td { border-bottom: none; }
+td.tag { white-space: nowrap; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+
+pre { margin: 0; font: 400 0.84rem/1.6 var(--mono); background: var(--code-bg); border-radius: 10px; padding: 16px 18px; overflow-x: auto; color: var(--fg); }
+pre .c { color: var(--muted); }
+pre .new { color: var(--accent); font-weight: 500; }
+
+/* Decisions */
+.decisions { display: grid; gap: 12px; }
+.decision { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; background: var(--surface); }
+.decision .q { font-weight: 600; }
+.decision .rec { grid-column: 2; color: var(--muted); font-size: 0.93rem; }
+.decision .k { font: 500 0.8rem/1.6 var(--mono); color: var(--warn); }
+
+/* Glossary */
+dl.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
+dl.glossary div { padding: 12px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+dl.glossary div:target { background: var(--learn-wash); outline: 1px solid var(--learn); border-radius: 6px; padding-inline: 10px; }
+dl.glossary dt { font-weight: 600; }
+dl.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 760px) { dl.glossary { grid-template-columns: 1fr; } }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 20px; }
+
+/* EDA preview charts: colours validated with the dataviz ordinal check (light vs #ffffff, dark vs #1a2229).
+   Context classes form a one-hue ordinal ramp (NSCLC darkest) plus a neutral for "other". */
+:root {
+  --ctx-nsclc: #184f95; --ctx-subtype: #3987e5; --ctx-broader: #86b6ef; --ctx-other: #c5ccd3;
+  --seq-0: #f1f4f7; --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95;
+  --seq-ink-lo: #1d2a33; --seq-ink-hi: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ctx-nsclc: #9ec5f4; --ctx-subtype: #5598e7; --ctx-broader: #256abf; --ctx-other: #3d4954;
+    --seq-0: #1f2931; --seq-1: #1c3d63; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #86b6ef; --seq-6: #b7d3f6;
+    --seq-ink-lo: #e3e9ee; --seq-ink-hi: #12181d;
+  }
+}
+:root[data-theme="dark"] {
+  --ctx-nsclc: #9ec5f4; --ctx-subtype: #5598e7; --ctx-broader: #256abf; --ctx-other: #3d4954;
+  --seq-0: #1f2931; --seq-1: #1c3d63; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #86b6ef; --seq-6: #b7d3f6;
+  --seq-ink-lo: #e3e9ee; --seq-ink-hi: #12181d;
+}
+.viz { display: grid; gap: 10px; min-width: 0; }
+.viz h4 { margin: 0; font: 600 1rem/1.3 var(--sans); }
+.viz .takeaway { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+.viz .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.viz .chart svg { display: block; width: 100%; height: auto; }
+.viz .chart.w-wide svg { min-width: 680px; }
+.viz .chart.w-mid svg { min-width: 440px; max-width: 540px; }
+.viz .chart.w-wide svg { max-width: 900px; }
+.viz svg text { fill: var(--fg); font-family: var(--sans); font-size: 13px; }
+.viz svg .v-lab { font-weight: 500; }
+.viz svg .v-sub { fill: var(--muted); font-size: 11.5px; }
+.viz svg .v-num { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.viz svg .bar { fill: var(--accent); }
+.viz svg .bar.muted { fill: var(--line); }
+.viz svg .hit:hover rect[class] { opacity: 0.85; }
+.viz svg .c-nsclc { fill: var(--ctx-nsclc); } .viz svg .c-subtype { fill: var(--ctx-subtype); }
+.viz svg .c-broader { fill: var(--ctx-broader); } .viz svg .c-other { fill: var(--ctx-other); }
+.viz svg .s0 { fill: var(--seq-0); } .viz svg .s1 { fill: var(--seq-1); } .viz svg .s2 { fill: var(--seq-2); }
+.viz svg .s3 { fill: var(--seq-3); } .viz svg .s4 { fill: var(--seq-4); } .viz svg .s5 { fill: var(--seq-5); } .viz svg .s6 { fill: var(--seq-6); }
+.viz svg .t0 { fill: var(--muted); } .viz svg .t1, .viz svg .t2, .viz svg .t3 { fill: var(--seq-ink-lo); }
+.viz svg .t4, .viz svg .t5, .viz svg .t6 { fill: var(--seq-ink-hi); }
+.viz svg [class^="t"] { font-family: var(--mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--muted); }
+.viz-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.viz-legend i.c-nsclc { background: var(--ctx-nsclc); } .viz-legend i.c-subtype { background: var(--ctx-subtype); }
+.viz-legend i.c-broader { background: var(--ctx-broader); } .viz-legend i.c-other { background: var(--ctx-other); }
+.viz-legend .ramp { display: inline-flex; gap: 2px; vertical-align: -2px; margin-right: 6px; }
+.viz-legend .ramp b { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.ctx-chip { display: inline-block; margin-top: 4px; font: 500 0.7rem/1 var(--mono); padding: 3px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+.c-nsclc-chip, .c-subtype-chip { color: var(--accent); border-color: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 4px; align-content: start; }
+.tile b { font: 500 1.6rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.preview-banner { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+details.table-view summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+details.table-view .tablewrap { margin-top: 10px; }
+td .muted { color: var(--muted); }
+</style>
+
+<style>
+.grid-table td, .grid-table th { text-align: center; }
+.grid-table td:first-child { min-width: 220px; }
+svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray: none; }
+.grid-table td:first-child, .grid-table th:first-child { text-align: left; }
+.cls { display: inline-block; font: 500 0.75rem/1 var(--mono); padding: 5px 8px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; }
+.cls.exact { background: var(--done-wash); color: var(--done); border-color: var(--done); }
+.cls.broader { background: var(--accent-wash); color: var(--accent); border-color: var(--accent); }
+.cls.no { background: var(--code-bg); color: var(--muted); }
+.cls.stop { background: var(--warn-wash); color: var(--warn); border-color: var(--warn); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow accent" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+
+<nav class="toc" aria-label="Contents">
+  <div class="eyebrow">Contents</div>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#reading">How to read this plan</a></li>
+    <li><a href="#progress">Where this step sits</a></li>
+    <li><a href="#problem">What has to be matched</a></li>
+    <li><a href="#system">System at a glance</a></li>
+    <li><a href="#flows">The four flows</a>
+      <ol>
+        <li><a href="#data-processing">Data processing: normalizer</a></li>
+        <li><a href="#matcher">Matcher (core logic)</a></li>
+        <li><a href="#eda">Exploratory analysis</a></li>
+        <li><a href="#ai-modeling">AI modeling</a></li>
+        <li><a href="#backend-frontend">Backend and frontend</a></li>
+      </ol>
+    </li>
+    <li><a href="#categories">Category rules</a></li>
+    <li><a href="#classes">Classification grid</a></li>
+    <li><a href="#pilot">Pilot cases, rule by rule</a></li>
+    <li><a href="#build">What gets built</a></li>
+    <li><a href="#models">Data models</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#decisions">Decisions for you</a></li>
+    <li><a href="#boundaries">Not in this plan</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+  <span class="pill wait toc-status">Awaiting approval</span>
+</nav>
+
+<main class="page">
+
+<header class="top" id="overview">
+  <div class="eyebrow">Variant · precision-oncology evidence agent · Plan 03</div>
+  <h1>Case normalizer and evidence matcher</h1>
+  <p class="lede">This plan builds the two pieces of logic at the centre of Variant. The <b>normalizer</b> turns what a researcher typed, such as <code>p.Leu858Arg</code> in "lung adenocarcinoma", into canonical variants and a disease context. The <b>matcher</b> then sorts every relevant snapshot record into exactly one match class with a written reason. Success is concrete: run on the five pilot cases, the matcher must reproduce every label line by line.</p>
+  <div class="meta">
+    <span class="pill wait">Awaiting your approval</span>
+    <span>Revision 1 · 25 Oct 2026</span>
+    <span>Covers milestone 2 · step 2 of 3</span>
+  </div>
+</header>
+
+<section id="reading">
+  <div class="section-head">
+    <div class="eyebrow">Orientation</div>
+    <h2>How to read this plan</h2>
+    <p class="prose">The page has the same two layers as the earlier plans: the engineering plan, plus purple boxes for readers new to the field. Every count comes from the frozen snapshot <code>2026-10-01</code> in the repository.</p>
+  </div>
+  <div class="guide">
+    <div><b>Numbered diagrams</b><small>Each node in a diagram has a number. The list under the diagram explains each numbered step in order.</small></div>
+    <div><b>Purple "In plain terms" boxes</b><small>Concept explanations for beginners. Experienced readers can skip them without missing a decision.</small></div>
+    <div><b>Dotted-underline terms</b><small>Link to the <a href="#glossary">glossary</a> at the end.</small></div>
+  </div>
+</section>
+
+<section id="progress">
+  <div class="section-head">
+    <div class="eyebrow">Progress</div>
+    <h2>Where this step sits</h2>
+  </div>
+  <div class="track" role="list">
+    <div class="ms" role="listitem" style="border-color: var(--done)"><b>M1 · done</b><span>Define the research cases</span><small>Scope, format, 5 pilot cases, validators. Commit f890735.</small></div>
+    <div class="ms now" role="listitem"><b>M2 · now</b><span>Build structured lookup</span><small>Step 1 is done (snapshot and EDA, c01cbb9). <b>Step 2: this plan.</b> Step 3: template brief and evaluator.</small></div>
+    <div class="ms" role="listitem"><b>M3 · later</b><span>Add the agent</span><small>The normalizer and matcher become the agent's typed tools.</small></div>
+    <div class="ms" role="listitem"><b>M4 · later</b><span>Benchmark and demonstrate</span><small>30 held-out cases, failure review, the review workbench.</small></div>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · why this step is the heart of the project</div>
+    <p>Retrieving records that mention a gene is easy. The hard, valuable part is deciding which ones actually apply to <i>this</i> patient context. KRAS G12C drug evidence is not KRAS G12D evidence, and melanoma evidence is not lung evidence. This plan writes those judgments down as explicit, testable rules. The agent in M3 will call these rules as tools, so it never has to make the judgment from memory.</p>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="section-head">
+    <div class="eyebrow">Problem size</div>
+    <h2>What has to be matched</h2>
+    <p class="prose">The normalizer must understand every kind of variant the snapshot contains, and the matcher must sort each case's whole gene pool, not just the obvious hits.</p>
+  </div>
+  <div class="grid2">
+    <div class="viz">
+      <h4>Variants used by in-scope records, by kind</h4>
+      <div class="chart w-mid"><svg viewBox="0 0 460 178" role="img" aria-label="In-scope CIViC variants by kind"><g class="hit"><title>Substitutions: 110</title><rect x="0" y="6" width="460" height="30" fill="transparent"/><text class="v-lab" x="120" y="25" text-anchor="end">Substitutions</text><rect class="bar" x="130" y="11" width="250.0" height="20" rx="4"/><text class="v-num" x="388.0" y="26">110</text></g><g class="hit"><title>Indels: 63</title><rect x="0" y="40" width="460" height="30" fill="transparent"/><text class="v-lab" x="120" y="59" text-anchor="end">Indels</text><rect class="bar" x="130" y="45" width="143.2" height="20" rx="4"/><text class="v-num" x="281.2" y="60">63</text></g><g class="hit"><title>Named categories: 48</title><rect x="0" y="74" width="460" height="30" fill="transparent"/><text class="v-lab" x="120" y="93" text-anchor="end">Named categories</text><rect class="bar" x="130" y="79" width="109.1" height="20" rx="4"/><text class="v-num" x="247.1" y="94">48</text></g><g class="hit"><title>Fusions: 35</title><rect x="0" y="108" width="460" height="30" fill="transparent"/><text class="v-lab" x="120" y="127" text-anchor="end">Fusions</text><rect class="bar" x="130" y="113" width="79.5" height="20" rx="4"/><text class="v-num" x="217.5" y="128">35</text></g><g class="hit"><title>Codon categories: 10</title><rect x="0" y="142" width="460" height="30" fill="transparent"/><text class="v-lab" x="120" y="161" text-anchor="end">Codon categories</text><rect class="bar" x="130" y="147" width="22.7" height="20" rx="4"/><text class="v-num" x="160.7" y="162">10</text></g></svg></div>
+      <p class="takeaway">266 distinct CIViC variants appear in the 852 in-scope records. Substitutions and indels can be parsed. The 58 named and codon variants (for example "Exon 19 Deletion" or "KRAS G12") need explicit rules for what they contain. A few belong to partner genes in combination profiles, such as NF1. See <a href="#categories">Category rules</a>.</p>
+    </div>
+    <div class="viz">
+      <h4>Records the matcher sorts for each pilot case</h4>
+      <div class="chart w-mid"><svg viewBox="0 0 800 170" role="img" aria-label="Disease context split per profile"><text class="v-lab" x="190" y="23" text-anchor="end">P01 · EGFR</text><g class="hit"><title>P01 · EGFR · NSCLC: 154 of 274 (56%)</title><rect class="c-nsclc" x="200.0" y="9" width="284.6" height="20" rx="3"/></g><g class="hit"><title>P01 · EGFR · NSCLC subtype: 54 of 274 (20%)</title><rect class="c-subtype" x="486.6" y="9" width="98.5" height="20" rx="3"/></g><g class="hit"><title>P01 · EGFR · Broader: 17 of 274 (6%)</title><rect class="c-broader" x="587.2" y="9" width="29.6" height="20" rx="3"/></g><g class="hit"><title>P01 · EGFR · Other cancer: 49 of 274 (18%)</title><rect class="c-other" x="618.8" y="9" width="91.2" height="20" rx="3"/></g><text class="v-num" x="720" y="24">n = 274</text><text class="v-lab" x="190" y="55" text-anchor="end">P02 · KRAS</text><g class="hit"><title>P02 · KRAS · NSCLC: 30 of 189 (16%)</title><rect class="c-nsclc" x="200.0" y="41" width="79.0" height="20" rx="3"/></g><g class="hit"><title>P02 · KRAS · NSCLC subtype: 6 of 189 (3%)</title><rect class="c-subtype" x="281.0" y="41" width="14.2" height="20" rx="3"/></g><g class="hit"><title>P02 · KRAS · Broader: 13 of 189 (7%)</title><rect class="c-broader" x="297.1" y="41" width="33.1" height="20" rx="3"/></g><g class="hit"><title>P02 · KRAS · Other cancer: 140 of 189 (74%)</title><rect class="c-other" x="332.2" y="41" width="377.8" height="20" rx="3"/></g><text class="v-num" x="720" y="56">n = 189</text><text class="v-lab" x="190" y="87" text-anchor="end">P03 · BRAF</text><g class="hit"><title>P03 · BRAF · NSCLC: 4 of 244 (2%)</title><rect class="c-nsclc" x="200.0" y="73" width="6.4" height="20" rx="3"/></g><g class="hit"><title>P03 · BRAF · Broader: 23 of 244 (9%)</title><rect class="c-broader" x="208.4" y="73" width="46.1" height="20" rx="3"/></g><g class="hit"><title>P03 · BRAF · Other cancer: 217 of 244 (89%)</title><rect class="c-other" x="256.4" y="73" width="453.6" height="20" rx="3"/></g><text class="v-num" x="720" y="88">n = 244</text><text class="v-lab" x="190" y="119" text-anchor="end">P04 · EGFR</text><g class="hit"><title>P04 · EGFR · NSCLC: 154 of 274 (56%)</title><rect class="c-nsclc" x="200.0" y="105" width="284.6" height="20" rx="3"/></g><g class="hit"><title>P04 · EGFR · NSCLC subtype: 54 of 274 (20%)</title><rect class="c-subtype" x="486.6" y="105" width="98.5" height="20" rx="3"/></g><g class="hit"><title>P04 · EGFR · Broader: 17 of 274 (6%)</title><rect class="c-broader" x="587.2" y="105" width="29.6" height="20" rx="3"/></g><g class="hit"><title>P04 · EGFR · Other cancer: 49 of 274 (18%)</title><rect class="c-other" x="618.8" y="105" width="91.2" height="20" rx="3"/></g><text class="v-num" x="720" y="120">n = 274</text><text class="v-lab" x="190" y="151" text-anchor="end">P05 · ALK</text><g class="hit"><title>P05 · ALK · NSCLC: 80 of 149 (54%)</title><rect class="c-nsclc" x="200.0" y="137" width="271.8" height="20" rx="3"/></g><g class="hit"><title>P05 · ALK · NSCLC subtype: 10 of 149 (7%)</title><rect class="c-subtype" x="473.8" y="137" width="32.2" height="20" rx="3"/></g><g class="hit"><title>P05 · ALK · Broader: 10 of 149 (7%)</title><rect class="c-broader" x="508.1" y="137" width="32.2" height="20" rx="3"/></g><g class="hit"><title>P05 · ALK · Other cancer: 49 of 149 (33%)</title><rect class="c-other" x="542.3" y="137" width="167.7" height="20" rx="3"/></g><text class="v-num" x="720" y="152">n = 149</text></svg></div>
+      <div class="viz-legend"><span><i class="c-nsclc"></i>NSCLC</span><span><i class="c-subtype"></i>NSCLC subtype</span><span><i class="c-broader"></i>Broader</span><span><i class="c-other"></i>Other cancer</span></div>
+      <p class="takeaway">Every record sharing a gene with the case is a candidate, from 149 for ALK to 274 for EGFR. The matcher must give each one a class and a reason. Only a handful end up as exact evidence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="section-head">
+    <div class="eyebrow">Architecture</div>
+    <h2>The whole system at a glance</h2>
+    <p class="prose">The same map as before. The snapshot and EDA are now built, and this plan fills in the normalizer and the matcher.</p>
+  </div>
+  <figure>
+    <div class="panel">
+      <svg viewBox="0 0 1000 350" role="img" aria-labelledby="sysmap-t">
+        <title id="sysmap-t">System map with the normalizer and matcher highlighted as this plan</title>
+        <g class="n done"><rect x="20" y="30" width="140" height="56" rx="8"/><text class="t-title" x="34" y="54">Case files</text><text class="t-sub" x="34" y="72">5 pilot YAML · done</text></g>
+        <g class="n done"><rect x="185" y="30" width="140" height="56" rx="8"/><text class="t-title" x="199" y="54">Validators</text><text class="t-sub" x="199" y="72">layers 1–5 · done</text></g>
+        <g class="n now"><rect x="350" y="30" width="140" height="56" rx="8"/><text class="t-title" x="364" y="54">Normalizer</text><text class="t-sub" x="364" y="72">this plan</text></g>
+        <g class="n now"><rect x="515" y="30" width="140" height="56" rx="8"/><text class="t-title" x="529" y="54">Matcher</text><text class="t-sub" x="529" y="72">this plan</text></g>
+        <g class="n"><rect x="680" y="30" width="140" height="56" rx="8"/><text class="t-title" x="694" y="54">Evidence brief</text><text class="t-sub" x="694" y="72">M2 step 3 · M3 agent</text></g>
+        <g class="n"><rect x="845" y="30" width="140" height="56" rx="8"/><text class="t-title" x="859" y="54">Review UI</text><text class="t-sub" x="859" y="72">M4 · researcher</text></g>
+        <path class="e" d="M160,58 H183" marker-end="url(#arr)"/>
+        <path class="e accent" d="M325,58 H348" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M490,58 H513" marker-end="url(#arrA)"/>
+        <path class="e" d="M655,58 H678" marker-end="url(#arr)"/>
+        <path class="e" d="M820,58 H843" marker-end="url(#arr)"/>
+        <g class="n ext"><rect x="20" y="160" width="140" height="56" rx="8"/><text class="t-title" x="34" y="184">CIViC release</text><text class="t-sub" x="34" y="202">01-Oct-2026</text></g>
+        <g class="n done"><rect x="185" y="160" width="140" height="56" rx="8"/><text class="t-title" x="199" y="184">Evidence snapshot</text><text class="t-sub" x="199" y="202">852 records · done</text></g>
+        <g class="n done"><rect x="350" y="160" width="140" height="56" rx="8"/><text class="t-title" x="364" y="184">Snapshot EDA</text><text class="t-sub" x="364" y="202">report · done</text></g>
+        <g class="n"><rect x="680" y="160" width="140" height="56" rx="8"/><text class="t-title" x="694" y="184">Bounded agent</text><text class="t-sub" x="694" y="202">M3 · LLM + tools</text></g>
+        <g class="n"><rect x="845" y="160" width="140" height="56" rx="8"/><text class="t-title" x="859" y="184">Evaluator</text><text class="t-sub" x="859" y="202">M2 step 3 · scores</text></g>
+        <path class="e" d="M160,188 H183" marker-end="url(#arr)"/>
+        <path class="e" d="M325,188 H348" marker-end="url(#arr)"/>
+        <path class="e accent" d="M300,160 V122 H570 V88" marker-end="url(#arrA)"/>
+        <text class="t-edge" x="440" y="116">records + variant table</text>
+        <path class="e" d="M230,160 V88" marker-end="url(#arr)"/>
+        <path class="e dash" d="M680,188 H620 V88" marker-end="url(#arr)"/>
+        <text class="t-edge" x="628" y="150">tool calls</text>
+        <path class="e" d="M750,160 V88" marker-end="url(#arr)"/>
+        <path class="e" d="M800,86 V122 H915 V158" marker-end="url(#arr)"/>
+        <g class="n done"><rect x="20" y="270" width="140" height="56" rx="8"/><text class="t-title" x="34" y="294">Label files</text><text class="t-sub" x="34" y="312">answer keys · done</text></g>
+        <path class="e" d="M160,298 H172 V78 H183" marker-end="url(#arr)"/>
+        <path class="e accent" d="M160,310 H585 V88" marker-end="url(#arrA)"/>
+        <text class="t-edge" x="250" y="304">conformance check (tests only)</text>
+        <path class="e" d="M172,298 H915 V218" marker-end="url(#arr)"/>
+        <g class="badge"><circle cx="20" cy="30" r="10"/><text x="20" y="30">1</text></g>
+        <g class="badge"><circle cx="185" cy="30" r="10"/><text x="185" y="30">2</text></g>
+        <g class="badge"><circle cx="350" cy="30" r="10"/><text x="350" y="30">3</text></g>
+        <g class="badge"><circle cx="20" cy="160" r="10"/><text x="20" y="160">4</text></g>
+        <g class="badge"><circle cx="185" cy="160" r="10"/><text x="185" y="160">5</text></g>
+        <g class="badge"><circle cx="350" cy="160" r="10"/><text x="350" y="160">6</text></g>
+        <g class="badge"><circle cx="515" cy="30" r="10"/><text x="515" y="30">7</text></g>
+        <g class="badge"><circle cx="680" cy="30" r="10"/><text x="680" y="30">8</text></g>
+        <g class="badge"><circle cx="680" cy="160" r="10"/><text x="680" y="160">9</text></g>
+        <g class="badge"><circle cx="845" cy="30" r="10"/><text x="845" y="30">10</text></g>
+        <g class="badge"><circle cx="20" cy="270" r="10"/><text x="20" y="270">11</text></g>
+        <g class="badge"><circle cx="845" cy="160" r="10"/><text x="845" y="160">12</text></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="done"></i>Built</span><span><i class="now"></i>This plan</span><span><i class="later"></i>Planned</span><span><i class="ext"></i>External</span></div>
+    <ol class="steps">
+      <li><span class="k">1</span><p><b>Case files.</b> The only input the normalizer reads. <span>Built.</span></p></li>
+      <li><span class="k">2</span><p><b>Validators.</b> Run first, so the normalizer only ever sees well-formed cases. <span>Built.</span></p></li>
+      <li><span class="k">3</span><p><b>Normalizer.</b> Turns reported text into canonical alterations (linked to CIViC variant IDs where they exist) and a disease context. <span>This plan.</span></p></li>
+      <li><span class="k">4</span><p><b>CIViC release.</b> Unchanged. <span>External.</span></p></li>
+      <li><span class="k">5</span><p><b>Evidence snapshot.</b> The matcher's only data source: the records, plus the variant table for categories and coordinates. <span>Built.</span></p></li>
+      <li><span class="k">6</span><p><b>Snapshot EDA.</b> Gains a matcher diagnostics section: how each pilot case's pool splits by class. <span>Extended.</span></p></li>
+      <li><span class="k">7</span><p><b>Matcher.</b> Gives every candidate record one class and a written reason, then finds conflicts and raises flags. <span>This plan.</span></p></li>
+      <li><span class="k">8</span><p><b>Evidence brief.</b> Formats the matcher's result. <span>M2 step 3.</span></p></li>
+      <li><span class="k">9</span><p><b>Bounded agent.</b> Will call the normalizer and matcher as tools. <span>M3.</span></p></li>
+      <li><span class="k">10</span><p><b>Review UI.</b> <span>M4.</span></p></li>
+      <li><span class="k">11</span><p><b>Label files.</b> New accent arrow: the tests compare matcher output with each label. This happens only in tests, and the matcher never reads labels. <span>Built.</span></p></li>
+      <li><span class="k">12</span><p><b>Evaluator.</b> Will score full briefs. This plan already checks the matching part. <span>M2 step 3.</span></p></li>
+    </ol>
+  </figure>
+</section>
+
+<section id="flows">
+  <div class="section-head">
+    <div class="eyebrow">Flows</div>
+    <h2>How each part of Variant will flow</h2>
+    <p class="prose">This plan's work is the normalizer, part of data processing, and the matcher, the core logic. Both are drawn in full. EDA, AI modeling and backend/frontend are summarized with what this plan gives them.</p>
+  </div>
+
+  <figure id="data-processing">
+    <h3>Data processing: the normalizer · this plan</h3>
+    <div class="panel">
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="norm-t">
+        <title id="norm-t">Normalizer flow: alteration text is parsed, checked against reference protein sequence, linked to a CIViC variant and to categories; cancer text is mapped to a disease context</title>
+        <g class="n done"><rect x="10" y="30" width="140" height="60" rx="8"/><text class="t-title" x="24" y="56">Alteration text</text><text class="t-sub" x="24" y="74">"p.Leu858Arg"</text></g>
+        <g class="n now"><rect x="185" y="30" width="140" height="60" rx="8"/><text class="t-title" x="199" y="56">Classify kind</text><text class="t-sub" x="199" y="74">SNV · indel · fusion · exon</text></g>
+        <g class="n now"><rect x="360" y="30" width="140" height="60" rx="8"/><text class="t-title" x="374" y="56">Parse HGVS</text><text class="t-sub" x="374" y="74">3-letter → 1-letter</text></g>
+        <g class="n now"><rect x="535" y="30" width="140" height="60" rx="8"/><text class="t-title" x="549" y="56">Check reference</text><text class="t-sub" x="549" y="74">residue 858 is L?</text></g>
+        <g class="n now"><rect x="710" y="30" width="140" height="60" rx="8"/><text class="t-title" x="724" y="56">Link to CIViC</text><text class="t-sub" x="724" y="74">variant 33 · aliases</text></g>
+        <g class="n now"><rect x="870" y="130" width="120" height="60" rx="8"/><text class="t-title" x="882" y="156">Categories</text><text class="t-sub" x="882" y="174">G12 · Exon 19 …</text></g>
+        <path class="e accent" d="M150,60 H183" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M325,60 H358" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M500,60 H533" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M675,60 H708" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M850,60 H930 V128" marker-end="url(#arrA)"/>
+        <g class="n ext"><rect x="535" y="130" width="140" height="56" rx="8"/><text class="t-title" x="549" y="154">Reference proteins</text><text class="t-sub" x="549" y="172">Ensembl GRCh37 (D1)</text></g>
+        <path class="e dash" d="M605,130 V92" marker-end="url(#arr)"/>
+        <g class="n stop"><rect x="185" y="130" width="140" height="56" rx="8"/><text class="t-title" x="199" y="154">Stop with reason</text><text class="t-sub" x="199" y="172">unsupported · unparseable</text></g>
+        <path class="e dash" d="M255,90 V128" marker-end="url(#arr)"/>
+        <path class="e dash" d="M430,90 V110 H300 V128" marker-end="url(#arr)"/>
+        <path class="e dash" d="M570,90 V110 H310"/>
+        <g class="n done"><rect x="10" y="230" width="140" height="56" rx="8"/><text class="t-title" x="24" y="254">Cancer text</text><text class="t-sub" x="24" y="272">"lung adenocarcinoma"</text></g>
+        <g class="n now"><rect x="185" y="230" width="160" height="56" rx="8"/><text class="t-title" x="199" y="254">Synonym table</text><text class="t-sub" x="199" y="272">LUAD, NSCLC, … (D6)</text></g>
+        <g class="n now"><rect x="380" y="230" width="190" height="56" rx="8"/><text class="t-title" x="394" y="254">Case disease</text><text class="t-sub" x="394" y="272">Lung Adenocarcinoma · subtype</text></g>
+        <g class="n"><rect x="710" y="230" width="280" height="56" rx="8"/><text class="t-title" x="724" y="254">Normalized case → matcher</text><text class="t-sub" x="724" y="272">alterations + disease + negatives + therapies</text></g>
+        <path class="e accent" d="M150,258 H183" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M345,258 H378" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M570,258 H708" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M930,190 V228" marker-end="url(#arrA)"/>
+        <g class="badge"><circle cx="10" cy="30" r="10"/><text x="10" y="30">1</text></g>
+        <g class="badge"><circle cx="185" cy="30" r="10"/><text x="185" y="30">2</text></g>
+        <g class="badge"><circle cx="360" cy="30" r="10"/><text x="360" y="30">3</text></g>
+        <g class="badge"><circle cx="535" cy="30" r="10"/><text x="535" y="30">4</text></g>
+        <g class="badge"><circle cx="710" cy="30" r="10"/><text x="710" y="30">5</text></g>
+        <g class="badge"><circle cx="870" cy="130" r="10"/><text x="870" y="130">6</text></g>
+        <g class="badge"><circle cx="535" cy="130" r="10"/><text x="535" y="130">7</text></g>
+        <g class="badge"><circle cx="185" cy="130" r="10"/><text x="185" y="130">8</text></g>
+        <g class="badge"><circle cx="10" cy="230" r="10"/><text x="10" y="230">9</text></g>
+        <g class="badge"><circle cx="185" cy="230" r="10"/><text x="185" y="230">10</text></g>
+        <g class="badge"><circle cx="380" cy="230" r="10"/><text x="380" y="230">11</text></g>
+        <g class="badge"><circle cx="710" cy="230" r="10"/><text x="710" y="230">12</text></g>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><span class="k">1</span><p><b>Alteration text.</b> One <code>gene</code> + <code>reported</code> pair from the case, exactly as written.</p></li>
+      <li><span class="k">2</span><p><b>Classify kind.</b> Substitution, deletion, insertion, duplication, delins, fusion or exon-level category. Unsupported kinds such as amplification, expression, splicing and DNA-only coordinates stop here (scope §4).</p></li>
+      <li><span class="k">3</span><p><b>Parse HGVS.</b> Accepts one- or three-letter amino acids, with or without <code>p.</code>, so <code>p.Ala763_Tyr764insPheGlnGluAla</code> becomes <code>A763_Y764insFQEA</code>. The result is CIViC's own naming style.</p></li>
+      <li><span class="k">4</span><p><b>Check reference.</b> Confirms the stated original amino acid matches the reference protein at that position. <code>K858R</code> is rejected, because EGFR has an L at 858.</p></li>
+      <li><span class="k">5</span><p><b>Link to CIViC.</b> Finds the CIViC variant with that gene and canonical name, then applies reviewed aliases. A variant CIViC doesn't have is still valid. It just can't match exactly.</p></li>
+      <li><span class="k">6</span><p><b>Categories.</b> Lists every CIViC category that contains the alteration (for G12D: KRAS G12, G12/G13, Exon 2 Mutation, Mutation), using the rules table below.</p></li>
+      <li><span class="k">7</span><p><b>Reference proteins.</b> The four protein sequences and exon maps for the transcripts CIViC uses, fetched once and committed (decision D1).</p></li>
+      <li><span class="k">8</span><p><b>Stop with reason.</b> An unsupported kind gives <code>not_supported</code>. Unparseable text or a reference mismatch gives <code>cannot_normalize</code>. Each comes with a message saying exactly what failed.</p></li>
+      <li><span class="k">9</span><p><b>Cancer text.</b> Free text from the case, or <code>null</code>.</p></li>
+      <li><span class="k">10</span><p><b>Synonym table.</b> A small reviewed list mapping phrases to diseases. <code>null</code> or unrecognised text gives <code>context_required</code>, and a non-NSCLC cancer gives <code>outside_scope</code> (D6).</p></li>
+      <li><span class="k">11</span><p><b>Case disease.</b> The disease plus its context class, for example Lung Adenocarcinoma, an NSCLC subtype.</p></li>
+      <li><span class="k">12</span><p><b>Normalized case.</b> Alterations, disease, tested-negative findings and prior therapies, ready for the matcher.</p></li>
+    </ol>
+    <div class="basics">
+      <div class="label">In plain terms · why a variant needs normalizing</div>
+      <p>The same mutation can be written many ways: <code>L858R</code>, <code>p.L858R</code>, <code>p.Leu858Arg</code>, or "leucine 858 to arginine". Computers compare text exactly, so all of these must first be turned into one standard form. Checking the reference amino acid catches typos. If someone writes K858R, position 858 in EGFR isn't K, so the input is wrong. It shouldn't be matched to anything.</p>
+    </div>
+  </figure>
+
+  <figure id="matcher">
+    <h3>The matcher · this plan</h3>
+    <div class="panel">
+      <svg viewBox="0 0 1000 320" role="img" aria-labelledby="match-t">
+        <title id="match-t">Matcher flow: candidate pool by gene, evaluate profile tree against case alterations, relate disease, classify, then annotate and find conflicts</title>
+        <g class="n"><rect x="10" y="40" width="140" height="60" rx="8"/><text class="t-title" x="24" y="66">Normalized case</text><text class="t-sub" x="24" y="84">from the normalizer</text></g>
+        <g class="n now"><rect x="185" y="40" width="140" height="60" rx="8"/><text class="t-title" x="199" y="66">Candidate pool</text><text class="t-sub" x="199" y="84">records sharing a gene</text></g>
+        <g class="n now"><rect x="360" y="20" width="170" height="44" rx="8"/><text class="t-title" x="374" y="47">Alteration relation</text></g>
+        <g class="n now"><rect x="360" y="78" width="170" height="44" rx="8"/><text class="t-title" x="374" y="105">Disease relation</text></g>
+        <g class="n now"><rect x="565" y="40" width="140" height="60" rx="8"/><text class="t-title" x="579" y="66">Classify</text><text class="t-sub" x="579" y="84">grid below</text></g>
+        <g class="n now"><rect x="740" y="40" width="120" height="60" rx="8"/><text class="t-title" x="754" y="66">Annotate</text><text class="t-sub" x="754" y="84">prior therapy, flags</text></g>
+        <g class="n now"><rect x="880" y="40" width="110" height="60" rx="8"/><text class="t-title" x="892" y="66">Conflicts</text><text class="t-sub" x="892" y="84">both kinds</text></g>
+        <path class="e accent" d="M150,70 H183" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M325,70 H342 V42 H358" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M342,70 V100 H358" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M530,42 H548 V70 H563" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M530,100 H548 V70"/>
+        <path class="e accent" d="M705,70 H738" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M860,70 H878" marker-end="url(#arrA)"/>
+        <g class="n"><rect x="360" y="180" width="170" height="40" rx="8"/><text class="t-title" x="374" y="205">Leaf relations</text></g>
+        <g class="n"><rect x="360" y="230" width="170" height="40" rx="8"/><text class="t-title" x="374" y="255">AND · OR · NOT rules</text></g>
+        <path class="e dash" d="M445,64 V178" marker-end="url(#arr)"/>
+        <g class="n now"><rect x="565" y="180" width="200" height="90" rx="8"/><text class="t-title" x="579" y="204">Headlines + flags</text><text class="t-sub" x="579" y="224">exact / no exact per section</text><text class="t-sub" x="579" y="242">broader_only · missing_context</text><text class="t-sub" x="579" y="260">prior_therapy_progressed</text></g>
+        <g class="n"><rect x="800" y="180" width="190" height="90" rx="8"/><text class="t-title" x="814" y="204">MatchResult</text><text class="t-sub" x="814" y="224">status · per-record class</text><text class="t-sub" x="814" y="242">and reason · conflicts</text><text class="t-sub" x="814" y="260">→ brief (M2 step 3)</text></g>
+        <path class="e accent" d="M935,100 V140 H665 V178" marker-end="url(#arrA)"/>
+        <path class="e accent" d="M765,225 H798" marker-end="url(#arrA)"/>
+        <g class="badge"><circle cx="10" cy="40" r="10"/><text x="10" y="40">1</text></g>
+        <g class="badge"><circle cx="185" cy="40" r="10"/><text x="185" y="40">2</text></g>
+        <g class="badge"><circle cx="360" cy="20" r="10"/><text x="360" y="20">3</text></g>
+        <g class="badge"><circle cx="360" cy="180" r="10"/><text x="360" y="180">4</text></g>
+        <g class="badge"><circle cx="360" cy="78" r="10"/><text x="360" y="78">5</text></g>
+        <g class="badge"><circle cx="565" cy="40" r="10"/><text x="565" y="40">6</text></g>
+        <g class="badge"><circle cx="740" cy="40" r="10"/><text x="740" y="40">7</text></g>
+        <g class="badge"><circle cx="880" cy="40" r="10"/><text x="880" y="40">8</text></g>
+        <g class="badge"><circle cx="565" cy="180" r="10"/><text x="565" y="180">9</text></g>
+        <g class="badge"><circle cx="800" cy="180" r="10"/><text x="800" y="180">10</text></g>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><span class="k">1</span><p><b>Normalized case.</b> If the normalizer stopped (missing context, out of scope, unsupported, unparseable), the matcher returns that status and labels the pool <code>context_missing</code> where relevant (P03).</p></li>
+      <li><span class="k">2</span><p><b>Candidate pool.</b> Every snapshot record whose genes overlap the case's genes. Records about other genes are never considered.</p></li>
+      <li><span class="k">3</span><p><b>Alteration relation.</b> Evaluates the record's profile tree against the case's alterations, giving exact, broader (a containing category), sibling, partner absent or negation unverified.</p></li>
+      <li><span class="k">4</span><p><b>Leaf and operator rules.</b> A leaf is exact if it's the same canonical variant, contains if it's a category holding the case variant, and sibling if it's the same gene but neither. OR takes its best child. AND needs every child satisfied, otherwise partner absent. NOT needs the negated alteration listed in <code>negative_findings</code>.</p></li>
+      <li><span class="k">5</span><p><b>Disease relation.</b> The record's disease compared with the case's: same, related subtype, broader or other cancer.</p></li>
+      <li><span class="k">6</span><p><b>Classify.</b> Combines the two relations into exactly one class, using the grid below. The alteration is judged first, so a G12C record in colorectal cancer is a near match, not wrong context.</p></li>
+      <li><span class="k">7</span><p><b>Annotate.</b> Adds the prior-therapy note when a record's therapy matches one the case progressed on, a curator-flag badge, and a written reason for every class.</p></li>
+      <li><span class="k">8</span><p><b>Conflicts.</b> Among records shown as evidence: same-profile disagreements, and cross-level ones between an exact record and its category.</p></li>
+      <li><span class="k">9</span><p><b>Headlines and flags.</b> "Exact" or "no exact evidence" per section (predictive, prognostic), plus the required flags from case-format.md.</p></li>
+      <li><span class="k">10</span><p><b>MatchResult.</b> A typed object with no prose. The next plan turns it into the readable brief.</p></li>
+    </ol>
+    <div class="basics">
+      <div class="label">In plain terms · rules you can audit</div>
+      <p>The matcher is deliberately not AI. It is a set of plain rules, such as "an AND profile applies only if the case has every part". That means every decision comes with a reason a scientist can check, for example "does not apply: combination partner absent (Exon 19 Deletion)". When the AI agent arrives in M3, it has to use these rules through tools, so it can't quietly bend them.</p>
+    </div>
+  </figure>
+
+  <figure id="eda">
+    <h3>Exploratory analysis · extended</h3>
+    <ol class="steps">
+      <li><span class="k">1</span><p><b>Matcher diagnostics.</b> The EDA report gains one section: for each pilot case, how its candidate pool splits across the classes, as a stacked bar like the chart above. It shows at a glance that, for example, most of P02's 189 KRAS records are wrong context.</p></li>
+      <li><span class="k">2</span><p><b>Category coverage.</b> A table of every category variant in scope, its rule, and how many records it carries. Any category without a rule is listed as an action item, not silently ignored.</p></li>
+    </ol>
+  </figure>
+
+  <figure id="ai-modeling">
+    <h3>AI modeling · M3 (what this plan gives it)</h3>
+    <ol class="steps">
+      <li><span class="k">1</span><p><b>normalize()</b> becomes a tool with typed input (gene, text) and output (canonical alteration or stop reason). The agent can't invent a variant name the normalizer rejects.</p></li>
+      <li><span class="k">2</span><p><b>lookup_evidence()</b> becomes the matcher behind a tool. It returns already-classified records with reasons, so the agent's job shrinks to selection, explanation and knowing when to ask, rather than judging applicability from memory.</p></li>
+      <li><span class="k">3</span><p><b>A shared yardstick.</b> Because the baseline and the agent use the same matcher, any difference in their scores comes from orchestration and writing, not from different matching.</p></li>
+    </ol>
+  </figure>
+
+  <figure id="backend-frontend">
+    <h3>Backend and frontend · M4 (what this plan gives it)</h3>
+    <ol class="steps">
+      <li><span class="k">1</span><p><b>Live input checking.</b> The case-intake screen can call the normalizer as the researcher types and show "Did you mean A763_Y764insFQEA?" or "Position 858 is L, not K" before a run starts.</p></li>
+      <li><span class="k">2</span><p><b>A stored MatchResult.</b> MatchResult is a Pydantic model, so it doubles as the API response schema and the stored record behind each brief.</p></li>
+    </ol>
+  </figure>
+</section>
+
+<section id="categories">
+  <div class="section-head">
+    <div class="eyebrow">Design detail</div>
+    <h2>Category rules: what contains what</h2>
+    <p class="prose">A category variant such as "EGFR Exon 20 Insertion" holds evidence about a group of variants. The matcher needs to know whether the case's variant belongs to that group. That knowledge goes in a reviewed file, <code>data/reference/variant_categories.yaml</code>. Each rule is checked against CIViC's own genomic coordinates wherever both exist (decision D2).</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Category (CIViC)</th><th>Records</th><th>Rule</th><th>Example member</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">KRAS Mutation</td><td>47</td><td>any sequence change in KRAS</td><td>G12D (P02)</td></tr>
+        <tr><td class="tag">EGFR Exon 19 Deletion</td><td>32</td><td>deletion or delins within exon 19 codons</td><td>E746_A750del</td></tr>
+        <tr><td class="tag">BRAF V600</td><td>25</td><td>substitution at codon 600</td><td>V600E, V600K</td></tr>
+        <tr><td class="tag">EGFR Mutation</td><td>17</td><td>any sequence change in EGFR</td><td>A763_Y764insFQEA (P04)</td></tr>
+        <tr><td class="tag">KRAS G12/G13</td><td>12</td><td>substitution at codon 12 or 13</td><td>G12D (P02)</td></tr>
+        <tr><td class="tag">BRAF Mutation</td><td>12</td><td>any sequence change in BRAF</td><td>V600E</td></tr>
+        <tr><td class="tag">KRAS Exon 2 Mutation</td><td>11</td><td>sequence change within exon 2 codons</td><td>G12D, G13D</td></tr>
+        <tr><td class="tag">EGFR Exon 20 Insertion</td><td>7</td><td>insertion or duplication within exon 20 codons</td><td>A763_Y764insFQEA (P04)</td></tr>
+        <tr><td class="tag">KRAS G12 · ALK I1171 · …</td><td>24</td><td>substitution at the named codon (the 9 other codon categories)</td><td>G12D; I1171N</td></tr>
+        <tr><td class="tag">v::ALK Fusion</td><td>42</td><td>any fusion with ALK as 3′ partner</td><td>EML4::ALK e6::e20</td></tr>
+        <tr><td class="tag">ALK Mutation</td><td>1</td><td>any sequence change in ALK</td><td>R1275Q (P05)</td></tr>
+        <tr><td class="tag">EGFR Rare Exon 18-21 Mutation</td><td>2</td><td>exon 18–21 change <em>except</em> the common ones (L858R, exon 19 deletions, T790M, exon 20 insertions)</td><td>G719S; not L858R</td></tr>
+        <tr><td class="tag">Amplification · Expression · Wildtype · …</td><td>~50</td><td>never contain a sequence variant. A case with one is a sibling (near match)</td><td>EGFR Amplification ≠ L858R</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Record counts are in-scope links from snapshot 2026-10-01. The table is a summary: the YAML covers all 58 category variants, and a test fails if any in-scope category lacks a rule. "Rare Exon 18-21" shows why the rules can't be purely positional, since its coordinates span L858R, but by definition it excludes it.</p>
+  <div class="basics">
+    <div class="label">In plain terms · categories</div>
+    <p>Some studies report results for one exact mutation. Others pool a whole family, such as "any exon 20 insertion" or "any KRAS mutation". If a patient has one member of the family, the pooled result might apply, but it might not. FQEA is the exon 20 insertion that behaves differently from its family. That's why category evidence is always shown with a "broader, may not apply" label, never as exact evidence.</p>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="section-head">
+    <div class="eyebrow">Design detail</div>
+    <h2>The classification grid</h2>
+    <p class="prose">Every candidate record gets two relations: how its alteration relates to the case (rows) and how its disease relates (columns). The cell gives the one class it receives. The alteration is judged first, so any row that already fails stays failed whatever the disease.</p>
+  </div>
+  <div class="tablewrap">
+    <table class="grid-table">
+      <thead><tr><th>Alteration ↓ · Disease →</th><th>Same (NSCLC / case subtype)</th><th>Related subtype</th><th>Broader (lung, any cancer)</th><th>Other cancer</th></tr></thead>
+      <tbody>
+        <tr><td><b>Exact</b> (same variant, satisfied AND, OR containing it)</td><td><span class="cls exact">exact</span></td><td><span class="cls broader">broader_context</span> <small>D3</small></td><td><span class="cls broader">broader_context</span></td><td><span class="cls no">wrong_context</span></td></tr>
+        <tr><td><b>Contains</b> (a category holding the case variant)</td><td><span class="cls broader">broader_alteration</span></td><td><span class="cls broader">broader_alteration</span> <small>D3</small></td><td><span class="cls broader">broader_alteration</span> <small>D4</small></td><td><span class="cls no">wrong_context</span></td></tr>
+        <tr><td><b>Sibling</b> (same gene, different alteration)</td><td colspan="4"><span class="cls no">near_match</span></td></tr>
+        <tr><td><b>AND partner missing</b></td><td colspan="4"><span class="cls no">combination_partner_absent</span> <small>D5</small></td></tr>
+        <tr><td><b>NOT not verified</b></td><td colspan="4"><span class="cls no">negation_unverified</span></td></tr>
+        <tr><td><b>Case has no cancer type</b></td><td colspan="4"><span class="cls stop">context_missing</span> · status <code>context_required</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><span class="cls exact">green</span> classes are main evidence, <span class="cls broader">blue</span> are shown labeled as broader, and <span class="cls no">grey</span> go under "evidence that does not apply" with the reason. Small labels mark the cells that decisions D3–D5 settle.</p>
+</section>
+
+<section id="pilot">
+  <div class="section-head">
+    <div class="eyebrow">Acceptance</div>
+    <h2>The pilot cases, rule by rule</h2>
+    <p class="prose">Tracing the labels through these rules by hand, every labeled record I checked lands where its label says. The tests make this automatic: the matcher's output must contain every <code>must_include</code> at its class, put every <code>must_exclude_from_main</code> under its reason, find every required conflict, and raise every required flag.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Case</th><th>Expected outcome</th><th>Rules it exercises</th><th>Labeled records</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">P01 · L858R + T790M</td><td>brief; exact in both sections</td><td>3-letter parsing; satisfied AND (11599); OR (11219); AND partner absent for 3 profiles, incl. the "Exon 19 del" alias; SCLC as other cancer; prior-therapy note; same-profile conflicts</td><td>9 include · 7 exclude · 2 conflicts</td></tr>
+        <tr><td class="tag">P02 · KRAS G12D</td><td>brief; exact predictive, broader-only prognostic</td><td>codon and gene categories (G12, G12/G13, Mutation); G12C and G12V siblings; "Lung Cancer" as broader disease; pancreatic as other cancer</td><td>8 include · 8 exclude · 1 conflict</td></tr>
+        <tr><td class="tag">P03 · BRAF V600E, no tumor</td><td>context_required</td><td>missing cancer text stops before matching; the liver specimen is never used</td><td>0 include · 6 exclude</td></tr>
+        <tr><td class="tag">P04 · EGFR FQEA</td><td>brief; exact predictive, broader-only prognostic</td><td>long 3-letter insertion parsing; exon 20 category; OR that lists FQEA vs OR that doesn't; neighbouring insertions as siblings; cross-level conflict</td><td>9 include · 4 exclude · 1 conflict</td></tr>
+        <tr><td class="tag">P05 · ALK R1275Q, no fusion</td><td>brief; no exact evidence in either section</td><td>ALK Mutation category; fusions as siblings; AND with no satisfied part (D5); neuroblastoma as other cancer</td><td>1 include · 6 exclude</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="build">
+  <div class="section-head">
+    <div class="eyebrow">This plan in detail</div>
+    <h2>What gets built</h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>New files</h3>
+      <pre><span class="c">variant/</span>
+├── data/reference/
+<span class="new">│   ├── proteins/</span>          <span class="c"># 4 sequences + exon maps (D1)</span>
+<span class="new">│   ├── variant_categories.yaml</span> <span class="c"># D2</span>
+<span class="new">│   └── cancer_synonyms.yaml</span>    <span class="c"># D6</span>
+├── src/variant/
+<span class="new">│   ├── normalize/</span>
+<span class="new">│   │   ├── hgvs.py</span>        <span class="c"># protein HGVS parser</span>
+<span class="new">│   │   ├── proteins.py</span>    <span class="c"># reference residues, exons</span>
+<span class="new">│   │   ├── categories.py</span>  <span class="c"># containment rules</span>
+<span class="new">│   │   ├── cancer.py</span>      <span class="c"># text → disease context</span>
+<span class="new">│   │   └── case.py</span>        <span class="c"># NormalizedCase</span>
+<span class="new">│   └── match/</span>
+<span class="new">│       ├── relations.py</span>   <span class="c"># leaf + tree + disease</span>
+<span class="new">│       ├── classify.py</span>    <span class="c"># the grid</span>
+<span class="new">│       ├── conflicts.py</span>
+<span class="new">│       └── matcher.py</span>     <span class="c"># MatchResult</span>
+└── tests/
+<span class="new">    ├── test_hgvs.py · test_categories.py</span>
+<span class="new">    ├── test_normalize_roundtrip.py</span>
+<span class="new">    └── test_match_pilot.py</span></pre>
+    </div>
+    <div class="card">
+      <h3>Commands</h3>
+      <ul>
+        <li><code>variant match data/pilot/cases/P02-kras-g12d.yaml --snapshot 2026-10-01</code> prints every candidate record with its class and reason, grouped the way the brief will be.</li>
+        <li><code>variant match-check --snapshot 2026-10-01</code> runs all pilot cases and compares them with their labels line by line. This is the acceptance check.</li>
+        <li><code>variant normalize EGFR "p.Ala763_Tyr764insPheGlnGluAla"</code> is a quick check for one alteration.</li>
+      </ul>
+      <h3>One-time data fetch (D1)</h3>
+      <ul>
+        <li>Protein sequences and exon structures for the four transcripts CIViC uses (Ensembl GRCh37: EGFR ENST00000275493, KRAS ENST00000256078, BRAF ENST00000288602, ALK ENST00000389048), fetched by a script and committed with their source URLs and checksums.</li>
+        <li>No new Python dependencies. HGVS parsing is a small, tested grammar, not a library.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <div class="section-head">
+    <div class="eyebrow">Models</div>
+    <h2>New data models</h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Model</th><th>Fields</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">NormalizedAlteration</td><td>gene, reported, kind, canonical, start, end, ref, alt, civic_variant_id, categories, fusion_partner</td><td><code>canonical</code> uses CIViC naming (<code>L858R</code>). civic_variant_id is null when CIViC lacks the variant.</td></tr>
+        <tr><td class="tag">NormalizationStop</td><td>status, gene, reported, message</td><td>status: not_supported · cannot_normalize · outside_scope</td></tr>
+        <tr><td class="tag">NormalizedCase</td><td>case_id, alterations, negatives, disease, disease_context, prior_therapies, stop</td><td>stop holds the first reason to halt, if any</td></tr>
+        <tr><td class="tag">RecordMatch</td><td>eid, outcome, reason, notes, flagged, prior_therapy_note</td><td>outcome is one match class or one exclusion reason, from the same enums as labels.py</td></tr>
+        <tr><td class="tag">MatchResult</td><td>status, case, records, conflicts, headlines, flags, snapshot</td><td>status and flags use the label vocabularies exactly, so comparing with labels is a direct check</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="basics">
+    <div class="label">In plain terms · one vocabulary everywhere</div>
+    <p>The matcher's output uses the same words as the answer keys: <code>exact</code>, <code>near_match</code>, <code>combination_partner_absent</code>. Checking the matcher against a label is then a direct comparison of matching words, with no translation step where errors could hide.</p>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="section-head">
+    <div class="eyebrow">Tests</div>
+    <h2>How we'll know it works</h2>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Normalizer</h3>
+      <ul>
+        <li><b>Round trip:</b> each of the 105 in-scope CIViC variants with a protein HGVS description is normalized from its own 3-letter HGVS and must link back to itself.</li>
+        <li>Parser cases: 1- and 3-letter, with and without <code>p.</code>, nonsense (<code>*</code>/<code>Ter</code>), del, ins, dup, delins, exon phrases and fusion spellings (<code>EML4::ALK</code>, <code>EML4-ALK</code>, "ALK fusion").</li>
+        <li>Rejections with clear messages: a reference mismatch (<code>K858R</code>), DNA-only (<code>c.2573T&gt;G</code>), amplification, MET exon 14 skipping.</li>
+        <li><b>Category cross-check:</b> for every specific variant and category that both have CIViC coordinates, the protein rule and genomic containment must agree, apart from the documented exceptions like "Rare".</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Matcher</h3>
+      <ul>
+        <li><b>Acceptance:</b> all five pilot cases match their labels, line by line (<code>variant match-check</code> exits 0).</li>
+        <li>Unit tests per grid cell and per operator (AND, OR, NOT, nested) on small synthetic records.</li>
+        <li>Every candidate record gets exactly one outcome and a non-empty reason. None is dropped silently.</li>
+        <li>A deliberately wrong label (e.g. flipping one class in a copy of P02) is reported, which proves the check can fail.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="section-head">
+    <div class="eyebrow">Your call</div>
+    <h2>Decisions before I build</h2>
+  </div>
+  <div class="decisions">
+    <div class="decision"><span class="k">D1</span><span class="q">Fetch reference protein and exon data</span><span class="rec">Recommended. A script downloads the four Ensembl GRCh37 transcripts CIViC uses (the same build as its coordinates) and commits their sequences and exon maps with checksums. This enables reference-residue checks and exact exon ranges. The alternative is hand-typed exon ranges with no residue check.</span></div>
+    <div class="decision"><span class="k">D2</span><span class="q">A reviewed category-rule table</span><span class="rec">Recommended over pure coordinate containment. CIViC's coordinates are incomplete (several categories have none), and some categories exclude members by definition. The table is cross-checked against coordinates in a test, and you review it in the build.</span></div>
+    <div class="decision"><span class="k">D3</span><span class="q">"Related subtype" shown as broader context</span><span class="rec">Recommended. Scope §3 says evidence for a different NSCLC subtype is "related subtype", not exact. That fits the existing <code>broader_context</code> class with a "related subtype" note, so the five classes and the labels stay as they are.</span></div>
+    <div class="decision"><span class="k">D4</span><span class="q">Category record in a broader disease</span><span class="rec">Recommended: show it as <code>broader_alteration</code> with a "broader disease" note, for example "KRAS Mutation" evidence filed under "Cancer". Hiding it loses information, and showing it twice-qualified is honest. It can never set an "exact" headline.</span></div>
+    <div class="decision"><span class="k">D5</span><span class="q">Any unsatisfied AND means partner absent</span><span class="rec">Recommended. This holds even when no component is present, which is what P05's label for EID 766 already says. The alternative calls a fully-absent AND a near match, which would require changing that label.</span></div>
+    <div class="decision"><span class="k">D6</span><span class="q">A cancer synonym table, with unknown text treated as missing</span><span class="rec">Recommended. A short reviewed list (NSCLC, non-small cell lung cancer, lung adenocarcinoma, LUAD, squamous, and so on). Unrecognised text gives <code>context_required</code>, so the matcher asks rather than guesses. A recognised non-NSCLC cancer gives <code>outside_scope</code>.</span></div>
+    <div class="decision"><span class="k">D7</span><span class="q">Same gene, different alteration type, is a near match</span><span class="rec">Recommended. Amplification, expression, wildtype and fusion records for a point-mutation case, or point-mutation records for a fusion case, are near matches. This matches P05's fusion labels. Wildtype records for a gene the case lists as tested negative are flagged for a later rule. They don't appear in any pilot.</span></div>
+  </div>
+</section>
+
+<section id="boundaries">
+  <div class="section-head">
+    <div class="eyebrow">Boundaries</div>
+    <h2>Not in this plan</h2>
+  </div>
+  <div class="card">
+    <ul>
+      <li>No brief text or evaluator scores. MatchResult is structured data, and turning it into a readable brief is M2 step 3.</li>
+      <li>No new benchmark cases. The 30-case set comes after the evaluator exists.</li>
+      <li>No genomic (DNA-level) input. Cases stay at protein or exon level, as scope §4 says.</li>
+      <li>No change to labels. If the matcher and a label disagree, the plan is to stop and show you both, never to edit the label to fit.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="glossary">
+  <div class="section-head">
+    <div class="eyebrow">Reference</div>
+    <h2>Glossary</h2>
+    <p class="prose">This adds to the glossaries in Plans 01 and 02.</p>
+  </div>
+  <dl class="glossary">
+    <div id="g-codon"><dt>Codon / residue</dt><dd>A position in the protein. "G12D" means the glycine (G) at codon 12 is replaced by aspartate (D).</dd></div>
+    <div id="g-exon"><dt>Exon</dt><dd>A stretch of a gene that ends up in the protein. Exon 19 of EGFR covers a run of codons where many deletions occur.</dd></div>
+    <div id="g-grch37"><dt>GRCh37</dt><dd>A version of the human reference genome. Coordinates only make sense relative to one version, and CIViC's are GRCh37.</dd></div>
+    <div id="g-hgvs3"><dt>HGVS, one- vs three-letter</dt><dd>Two ways to write amino acids: <code>L858R</code> or <code>p.Leu858Arg</code>. They mean the same thing.</dd></div>
+    <div id="g-indel"><dt>Indel / delins / dup</dt><dd>Insertions and deletions. A delins deletes some residues and inserts others. A dup duplicates a stretch, like <code>A767_V769dup</code>.</dd></div>
+    <div id="g-normalize"><dt>Normalizer</dt><dd>Code that turns many spellings of the same thing into one canonical form, so they can be compared.</dd></div>
+    <div id="g-reference"><dt>Reference sequence</dt><dd>The standard protein sequence a mutation is described against, used to check that the stated original residue is correct.</dd></div>
+    <div id="g-sibling"><dt>Sibling variant</dt><dd>A different alteration in the same gene, such as G12C for a G12D case. Its evidence does not apply, which makes it a near match.</dd></div>
+    <div id="g-transcript"><dt>Transcript</dt><dd>One version of a gene's message. Protein positions are counted on a specific transcript, so the one CIViC uses is pinned.</dd></div>
+  </dl>
+</section>
+
+<footer>Variant · Plan 03 · revision 1 · built on Plan 02 (approved, commits c01cbb9 and 44abd3b). A research tool: it summarizes published evidence for human review and does not recommend treatment.</footer>
+
+</main>
+</div>
+
+<script>
+// Highlight the contents entry for the section currently in view.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var visible = {};
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var current = targets.filter(function (t) { return visible[t.id]; }).pop();
+    if (!current) return;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    byId[current.id].classList.add('active');
+  }, { rootMargin: '0px 0px -65% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+</body>
+</html>

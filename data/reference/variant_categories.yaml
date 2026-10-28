@@ -1,0 +1,84 @@
+# What each in-scope CIViC category variant contains (Plan 03, decision D2).
+#
+# Specific protein changes (L858R, E746_A750del, ...) and fusions are understood by code. Every other
+# in-scope EGFR/KRAS/BRAF/ALK variant needs one entry here; a test fails if one is missing.
+#
+# rule:
+#   codon       substitutions (incl. nonsense) at the listed codons
+#   region      changes of the listed kinds within a codon range (exon ranges from data/reference/proteins)
+#   gene_any    any protein sequence change in the gene (substitution, nonsense, frameshift, indel)
+#   specific    a single change CIViC writes in non-HGVS form; given here as start/end/kind/alt
+#   never       contains no sequence variant (copy number, expression, wildtype, structural, UTR SNP);
+#               a case with a sequence change in the gene is a sibling (near match), decision D7
+# exclude:      canonical changes or region shorthands (exon19_deletion, exon20_insertion) the category
+#               does not cover even though its rule would; "review" marks a reading to confirm.
+schema_version: 1
+sequence_kinds: &seq [substitution, nonsense, frameshift, deletion, duplication, insertion, delins]
+
+categories:
+  # ---- EGFR (ENST00000275493; exon 18 = codons 688-728, 19 = 729-761, 20 = 762-823, 21 = 824-875)
+  - {id: 442, gene: EGFR, name: Mutation, rule: gene_any}
+  - {id: 133, gene: EGFR, name: Exon 19 Deletion, rule: region, codons: [729, 761], kinds: [deletion, delins], net: shorter}
+  - {id: 726, gene: EGFR, name: Exon 20 Insertion, rule: region, codons: [762, 823], kinds: [insertion, duplication, delins], net: longer}
+  - {id: 718, gene: EGFR, name: G719, rule: codon, codons: [719]}
+  - {id: 720, gene: EGFR, name: S720, rule: codon, codons: [720]}
+  - {id: 1866, gene: EGFR, name: L861, rule: codon, codons: [861]}
+  - id: 1863
+    gene: EGFR
+    name: Rare Exon 18-21 Mutation
+    rule: region
+    codons: [688, 875]
+    kinds: *seq
+    exclude: [L858R, T790M, exon19_deletion, exon20_insertion]
+    review: "Read as 'uncommon' EGFR mutations: excludes the classic sensitizers L858R and exon 19 deletions, plus T790M and exon 20 insertions."
+  - id: 2334
+    gene: EGFR
+    name: Rare Mutation
+    rule: gene_any
+    exclude: [L858R, T790M, exon19_deletion, exon20_insertion]
+    review: "Same reading as Rare Exon 18-21 Mutation, without the exon limit."
+  - {id: 1003, gene: EGFR, name: E746_T751>I, rule: specific, start: 746, end: 751, kind: delins, alt: I}
+  - {id: 1668, gene: EGFR, name: P772_V774insPHV, rule: specific, start: 772, end: 774, kind: insertion, alt: PHV}
+  - {id: 190, gene: EGFR, name: Amplification, rule: never}
+  - {id: 191, gene: EGFR, name: Copy Number Variation, rule: never}
+  - {id: 193, gene: EGFR, name: Overexpression, rule: never}
+  - {id: 354, gene: EGFR, name: Expression, rule: never}
+  - {id: 375, gene: EGFR, name: Exon 18 Overexpression, rule: never}
+  - {id: 252, gene: EGFR, name: Exon 4 Deletion, rule: never}
+  - {id: 312, gene: EGFR, name: VIII, rule: never}
+  - {id: 1516, gene: EGFR, name: EGFRVIII, rule: never}
+  - {id: 390, gene: EGFR, name: Y1092 PHOSPHORYLATION, rule: never}
+  - {id: 1765, gene: EGFR, name: Gain-of-function, rule: never}
+  - {id: 2174, gene: EGFR, name: Wildtype, rule: never}
+
+  # ---- KRAS (ENST00000256078; exon 2 = codons 1-37)
+  - {id: 336, gene: KRAS, name: Mutation, rule: gene_any}
+  - {id: 75, gene: KRAS, name: Exon 2 Mutation, rule: region, codons: [1, 37], kinds: *seq}
+  - {id: 77, gene: KRAS, name: G12/G13, rule: codon, codons: [12, 13]}
+  - {id: 76, gene: KRAS, name: G12, rule: codon, codons: [12]}
+  - {id: 80, gene: KRAS, name: G13, rule: codon, codons: [13]}
+  - {id: 203, gene: KRAS, name: Q61, rule: codon, codons: [61]}
+  - {id: 2979, gene: KRAS, name: A146, rule: codon, codons: [146]}
+  - {id: 592, gene: KRAS, name: Amplification, rule: never}
+  - {id: 254, gene: KRAS, name: RS61764370, rule: never}
+  - {id: 3200, gene: KRAS, name: Wildtype, rule: never}
+
+  # ---- BRAF (ENST00000288602; exon 15 = codons 581-620)
+  - {id: 399, gene: BRAF, name: Mutation, rule: gene_any}
+  - {id: 17, gene: BRAF, name: V600, rule: codon, codons: [600]}
+  - {id: 2822, gene: BRAF, name: G469, rule: codon, codons: [469]}
+  - {id: 2650, gene: BRAF, name: Exon 15 Mutation, rule: region, codons: [581, 620], kinds: *seq}
+  - {id: 2408, gene: BRAF, name: Non-V600, rule: gene_any, exclude_codons: [600]}
+  - {id: 2820, gene: BRAF, name: V600_K601>E, rule: specific, start: 600, end: 601, kind: delins, alt: E}
+  - {id: 1269, gene: BRAF, name: Amplification, rule: never}
+  - {id: 426, gene: BRAF, name: Wildtype, rule: never}
+  - {id: 2225, gene: BRAF, name: intron 9 rearrangement, rule: never}
+  - {id: 2226, gene: BRAF, name: intron 10 rearrangement, rule: never}
+
+  # ---- ALK (ENST00000389048)
+  - {id: 512, gene: ALK, name: Mutation, rule: gene_any}
+  - {id: 527, gene: ALK, name: I1171, rule: codon, codons: [1171]}
+  - {id: 4301, gene: ALK, name: Amplification, rule: never}
+  - {id: 839, gene: ALK, name: Alternative Transcript (ATI), rule: never}
+  - {id: 550, gene: ALK, name: Exon 4-11 Deletion, rule: never}
+  - {id: 5171, gene: ALK, name: Exon 2-18 Deletion, rule: never}

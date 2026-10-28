@@ -342,10 +342,12 @@ def make_snapshot(root: Path, files: dict[str, str] | None = None) -> Path:
 
 
 def make_reference(root: Path) -> Path:
-    """The real disease map plus a fixture alias (13 'Exon 19 del' → 12 'Exon 19 Deletion')."""
+    """The real reference files, with a fixture alias (13 'Exon 19 del' → 12 'Exon 19 Deletion')."""
     reference = root / "reference"
     reference.mkdir(parents=True)
-    shutil.copy(REAL_REFERENCE / "disease_context.yaml", reference)
+    for name in ("disease_context.yaml", "variant_categories.yaml", "cancer_synonyms.yaml"):
+        shutil.copy(REAL_REFERENCE / name, reference)
+    shutil.copytree(REAL_REFERENCE / "proteins", reference / "proteins")
     (reference / "variant_aliases.yaml").write_text(
         "schema_version: 1\naliases:\n  - {gene: EGFR, alias_id: 13, alias_name: Exon 19 del, "
         "canonical_id: 12, canonical_name: Exon 19 Deletion, reviewed: fixture}\n"
