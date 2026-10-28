@@ -61,3 +61,10 @@ notes:
   P05-alk-r1275q:
     - The only shown record is 1237 (ALK Mutation, ceritinib), in the broader column; the headline says "No exact predictive evidence ... may not apply". Neuroblastoma and fusion records are only in the does-not-apply digest.
     - "Minor: the unknowns repeat the two headline sentences almost word for word."
+# Follow-up on 2026-10-28: all four weak spots above are fixed in the brief renderer and builder, and the
+# verdicts above still hold for the regenerated briefs.
+fixed:
+  - "Row order: the therapy table now says rows follow evidence level (A strongest, E weakest) and are not a ranking of therapies."
+  - "Broader reasons: each broader record now shows why on the page, e.g. EID 2240 '(KRAS G12D · filed under Lung Cancer, a broader disease than NSCLC)' and 'category record: KRAS Mutation'. Curator flags show the same way."
+  - "Context-required page: the record list is titled 'Records waiting for the tumor type' with status 'waiting for the tumor type'."
+  - "Unknowns no longer repeat the 'no exact evidence' headlines."

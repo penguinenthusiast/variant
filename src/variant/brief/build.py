@@ -269,12 +269,8 @@ def build_brief(
         for c in result.conflicts
     ]
 
+    # The headlines already state missing exact evidence; unknowns add only new facts.
     unknowns = []
-    for section, head in (("predictive", pred_head), ("prognostic", prog_head)):
-        if head.headline is Headline.NO_EXACT_EVIDENCE:
-            unknowns.append(
-                f"No exact {section} evidence for {alterations} in {disease} in this snapshot."
-            )
     for alt in result.alterations:
         if alt.civic_variant_id is None:
             unknowns.append(

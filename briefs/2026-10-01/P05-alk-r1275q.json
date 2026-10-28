@@ -550,10 +550,7 @@
    "in_case_context": false
   }
  ],
- "unknowns": [
-  "No exact predictive evidence for ALK R1275Q in Lung Adenocarcinoma in this snapshot.",
-  "No exact prognostic evidence for ALK R1275Q in Lung Adenocarcinoma in this snapshot."
- ],
+ "unknowns": [],
  "flags": [
   {
    "flag": "broader_only",
@@ -1310,9 +1307,7 @@
  "text": [
   "ALK R1275Q in Lung Adenocarcinoma",
   "No exact predictive evidence for this case. 1 broader record (level B) may not apply: EID 1237.",
-  "No prognostic evidence applies to this case in the snapshot.",
-  "No exact predictive evidence for ALK R1275Q in Lung Adenocarcinoma in this snapshot.",
-  "No exact prognostic evidence for ALK R1275Q in Lung Adenocarcinoma in this snapshot."
+  "No prognostic evidence applies to this case in the snapshot."
  ],
  "provenance": {
   "snapshot": "2026-10-01",

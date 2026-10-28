@@ -1600,9 +1600,7 @@
    "in_case_context": false
   }
  ],
- "unknowns": [
-  "No exact prognostic evidence for EGFR A763_Y764insFQEA in Lung Adenocarcinoma in this snapshot."
- ],
+ "unknowns": [],
  "flags": [
   {
    "flag": "broader_only",
@@ -2985,8 +2983,7 @@
   "EGFR A763_Y764insFQEA in Lung Adenocarcinoma",
   "Exact predictive evidence: 3 records (levels A, C, D): EID 12630, 9225, 4497. 21 broader records are shown separately.",
   "No exact prognostic evidence for this case. 2 broader records (level B) may not apply: EID 1701, 3792.",
-  "Variant-specific and category evidence disagree on Erlotinib: response in EID 4497 (EGFR A763_Y764insFQEA, level D); resistance or no response in EID 4650 (EGFR Exon 20 Insertion, level C). Both sides are shown; neither is resolved.",
-  "No exact prognostic evidence for EGFR A763_Y764insFQEA in Lung Adenocarcinoma in this snapshot."
+  "Variant-specific and category evidence disagree on Erlotinib: response in EID 4497 (EGFR A763_Y764insFQEA, level D); resistance or no response in EID 4650 (EGFR Exon 20 Insertion, level C). Both sides are shown; neither is resolved."
  ],
  "provenance": {
   "snapshot": "2026-10-01",

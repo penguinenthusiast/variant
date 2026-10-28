@@ -1177,9 +1177,7 @@
    "in_case_context": false
   }
  ],
- "unknowns": [
-  "No exact prognostic evidence for KRAS G12D in Lung Adenocarcinoma in this snapshot."
- ],
+ "unknowns": [],
  "flags": [
   {
    "flag": "broader_only",
@@ -2138,8 +2136,7 @@
   "Exact predictive evidence: 2 records (levels C, D): EID 91, 305. 26 broader records are shown separately.",
   "No exact prognostic evidence for this case. 4 broader records (level B) may not apply: EID 1700, 337, 378, 3715.",
   "Records disagree on Docetaxel, Selumetinib: response in EID 999 (KRAS Mutation, level B); resistance or no response in EID 2998 (KRAS Mutation, level A). Both sides are shown; neither is resolved.",
-  "Records disagree on Trametinib: response in EID 1220 (KRAS Mutation, level B); resistance or no response in EID 4867 (KRAS Mutation, level B). Both sides are shown; neither is resolved.",
-  "No exact prognostic evidence for KRAS G12D in Lung Adenocarcinoma in this snapshot."
+  "Records disagree on Trametinib: response in EID 1220 (KRAS Mutation, level B); resistance or no response in EID 4867 (KRAS Mutation, level B). Both sides are shown; neither is resolved."
  ],
  "provenance": {
   "snapshot": "2026-10-01",

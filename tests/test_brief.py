@@ -111,3 +111,26 @@ def test_html_is_complete_and_links_every_shown_eid(briefs):
     for entry in brief.shown_entries():
         assert f"https://civicdb.org/links/evidence_items/{entry.eid}" in page
     assert "does not recommend or rank treatments" in page  # disclaimer, outside the checked text
+
+
+def test_therapy_table_explains_its_order(briefs):
+    page = render_brief(briefs["P02-kras-g12d"][0])
+    assert "It is not a ranking of therapies" in page
+
+
+def test_broader_records_say_why_on_the_page(briefs):
+    page = render_brief(briefs["P02-kras-g12d"][0])
+    # 2240 is exact G12D evidence filed under the broader disease "Lung Cancer"
+    assert "(KRAS G12D · filed under Lung Cancer, a broader disease than NSCLC)" in page
+    assert "category record: KRAS Mutation" in page
+
+
+def test_context_required_page_lists_records_as_pending(briefs):
+    page = render_brief(briefs["P03-braf-v600e-no-tumor"][0])
+    assert "Records waiting for the tumor type · 244 records" in page
+    assert "Evidence that does not apply" not in page
+
+
+def test_unknowns_do_not_repeat_the_headlines(briefs):
+    brief, _ = briefs["P05-alk-r1275q"]
+    assert not any(u.startswith("No exact") for u in brief.unknowns)

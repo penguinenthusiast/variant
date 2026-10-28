@@ -16,7 +16,7 @@ _REASON = {
     "combination_partner_absent": "combination partner absent",
     "negation_unverified": "NOT condition unverified",
     "wrong_context": "other cancer",
-    "context_missing": "cannot judge without the tumor type",
+    "context_missing": "waiting for the tumor type",
 }
 _EXTRA_CSS = """<style>
 :root { --done: #2f7a5b; --warn: #9a6a12; --warn-wash: #f6ecd8; }
@@ -40,13 +40,26 @@ def _link(eid: int) -> str:
     return f'<a href="{CIVIC}{eid}">{eid}</a>'
 
 
+def _why(entry: EvidenceEntry) -> list[str]:
+    """Why a record is shown with a qualification, in words a reader can check on the page."""
+    reasons = []
+    if entry.match_class.value == "broader_alteration":
+        reasons.append(f"category record: {entry.profile}")
+    elif entry.match_class.value != "exact":
+        reasons.append(entry.profile)
+    if any(n.startswith("broader disease") for n in entry.notes):
+        reasons.append(f"filed under {entry.disease}, a broader disease than NSCLC")
+    elif any(n.startswith("related subtype") for n in entry.notes):
+        reasons.append(f"filed under {entry.disease}, a different NSCLC subtype")
+    if any(n.startswith("curator flag") for n in entry.notes):
+        reasons.append("curator flag: CIViC marks it for re-review")
+    return reasons
+
+
 def _entry_html(entry: EvidenceEntry) -> str:
     text = E(describe(entry)).replace(f"EID {entry.eid}", f"EID {_link(entry.eid)}")
-    extra = (
-        ""
-        if entry.match_class.value == "exact"
-        else f' <span class="muted">({E(entry.profile)})</span>'
-    )
+    why = _why(entry)
+    extra = f' <span class="muted">({E(" · ".join(why))})</span>' if why else ""
     return f'<span class="ev">{text}{extra}</span>'
 
 
@@ -110,6 +123,10 @@ def render_brief(brief: Brief) -> str:
         ]
         parts.append(
             f"<section><h2>Therapy response · {len(brief.therapy_rows)} therapies</h2>"
+            + '<p class="note">Row order follows the evidence each row holds: rows with exact evidence '
+            "first, then by CIViC evidence level (A strongest, E weakest). It is not a ranking of "
+            "therapies. Exact and broader records stay in separate columns, and each broader record "
+            "says why it may not apply.</p>"
             + (
                 table(["Therapy", "Exact", "Broader (may not apply)", "Best level", "Notes"], rows)
                 if rows
@@ -155,14 +172,29 @@ def render_brief(brief: Brief) -> str:
         ]
         top = [g for g in brief.not_applicable if g.in_case_context][:5] or brief.not_applicable[:5]
         lead = "; ".join(f"{g.profile} ({g.count})" for g in top)
-        parts.append(
-            f"<section><h2>Evidence that does not apply · {total} records</h2>"
-            f'<p class="note">Largest groups: {E(lead)}. Every record and its reason is in the JSON.</p>'
-            f"<details><summary>Show all {len(brief.not_applicable)} groups</summary>"
-            + table(
-                ["Why it does not apply", "Profile", "Records", "Same disease context", "EIDs"],
-                digest,
+        if brief.status.value == "context_required":
+            # Nothing has been judged yet, so these records are pending, not rejected.
+            heading = f"Records waiting for the tumor type · {total} records"
+            intro = (
+                "These records mention the case's genes. Whether any applies depends on the tumor "
+                f"type, so none is shown as evidence yet. Largest groups: {lead}."
             )
+            columns = ["Status", "Profile", "Records", "Same disease context", "EIDs"]
+        else:
+            heading = f"Evidence that does not apply · {total} records"
+            intro = f"Largest groups: {lead}. Every record and its reason is in the JSON."
+            columns = [
+                "Why it does not apply",
+                "Profile",
+                "Records",
+                "Same disease context",
+                "EIDs",
+            ]
+        parts.append(
+            f"<section><h2>{E(heading)}</h2>"
+            f'<p class="note">{E(intro)}</p>'
+            f"<details><summary>Show all {len(brief.not_applicable)} groups</summary>"
+            + table(columns, digest)
             + "</details></section>"
         )
     files = ", ".join(f"{E(n)} {E(h[:12])}…" for n, h in brief.provenance.evidence_sha256.items())
