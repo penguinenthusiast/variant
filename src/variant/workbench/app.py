@@ -23,6 +23,7 @@ from variant.cases import CaseFile
 from variant.match.matcher import Matcher
 from variant.snapshot.download import read_manifest
 from variant.workbench.api import build_router
+from variant.workbench.explainer import build_explainer
 from variant.workbench.guard import Guard, Limits, Refused
 from variant.workbench.scene import build_home
 from variant.workbench.store import Store
@@ -120,6 +121,7 @@ def create_app(
             client_factory is not None,
             guard,
             budget,
+            build_explainer(repo, matcher, manifest),
         )
     )
 

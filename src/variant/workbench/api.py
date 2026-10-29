@@ -18,6 +18,7 @@ from pydantic import BaseModel, ValidationError
 from variant.cases import CaseFile
 from variant.match.matcher import Matcher
 from variant.workbench.explain import build_map
+from variant.workbench.explainer import Explainer
 from variant.workbench.guard import COOKIE, Guard, Refused
 from variant.workbench.store import ReviewNoteMissing, Store
 from variant.workbench.views import (
@@ -123,6 +124,7 @@ def build_router(
     agent_ready: bool,
     guard: Guard | None = None,
     budget: Callable[[], tuple[float, float]] | None = None,
+    explainer: Explainer | None = None,
 ) -> APIRouter:
     api = APIRouter(prefix="/api")
     guard = guard or Guard()
@@ -221,6 +223,13 @@ def build_router(
     @api.get("/home")
     def get_home() -> Home:
         return home
+
+    @api.get("/explainer")
+    def get_explainer() -> Explainer:
+        """The facts behind the How it works and Architecture pages (Plan 08, D8)."""
+        if explainer is None:
+            raise HTTPException(404, detail="No explainer data")
+        return explainer
 
     @api.post("/read")
     def read(body: ReadIn) -> Reading:

@@ -340,3 +340,23 @@ def test_spent_budget_turns_the_agent_off_with_a_reason(tmp_path):
     assert meta["agent"] is False and meta["spent_usd"] == 10.0 and "budget" in meta["agent_note"]
     refused = client.post("/api/cases", json={**CASE, "system": "agent"})
     assert refused.status_code == 400 and "budget" in refused.json()["detail"]
+
+
+def test_explainer_states_the_matchers_facts(api):
+    x = api.get("/api/explainer").json()
+    assert x["canonical"] == "EGFR S768I" and x["counts"] == {
+        "exact": 5,
+        "broader": 20,
+        "set_aside": 249,
+    }
+    assert [r["eid"] for r in x["exact"]] == [11229, 1394, 1395, 2906, 4273]
+    assert x["conflict"] == {
+        "therapy": "Erlotinib",
+        "response": [1394],
+        "resistance": [4273],
+        "no_support": [2906],
+    }
+    assert "".join(r["aa"] for r in x["window"]) == "YVMAIVDNP"
+    assert x["snapshot"]["in_scope"] == 852 and x["snapshot"]["dropped"] == 4088
+    assert len(x["metrics_good"]) == 7 and x["metrics_zero"] == ["trap_leaks", "forbidden_claims"]
+    assert x["trace"][0]["ok"] is False and x["trace"][2]["detail"] == "“S768I” → EGFR S768I"
