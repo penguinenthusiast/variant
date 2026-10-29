@@ -7,6 +7,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "openai>=1.50",
     "pydantic>=2.9",
     "pyyaml>=6",
 ]
@@ -47,3 +48,6 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 "src/variant/htmlkit.py" = ["E501"]
 "src/variant/brief/render.py" = ["E501"]
 "src/variant/evaluate/report.py" = ["E501"]
+"src/variant/evaluate/compare.py" = ["E501"]
+"tests/fake_llm.py" = ["E501"]
+"scripts/make_dev_sets.py" = ["E501"]

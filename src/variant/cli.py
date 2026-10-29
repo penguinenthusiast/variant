@@ -10,6 +10,10 @@ variant match-check [ROOT] --snapshot DATE   compare matcher output with every l
 variant brief CASE.yaml --snapshot DATE      write the evidence brief (JSON + HTML)
 variant evaluate --set dev --snapshot DATE   score a system on a case set; exits 1 on a regression
 variant review-sheet --set dev               write the forbidden-claims checklist
+variant agent smoke --model ID --snapshot DATE         check one model on one case (paid)
+variant agent run CASE.yaml --model ID --snapshot DATE run one case and write its trace (paid)
+variant compare --snapshot DATE                        compare every scored system
+Agent commands need OPENROUTER_API_KEY: run them as `uv run --env-file .env variant ...`.
 """
 
 import argparse
@@ -80,6 +84,25 @@ def main(argv: list[str] | None = None) -> int:
     evaluate.add_argument("--system", default="template")
     evaluate.add_argument("--set", dest="case_set", default="dev")
     evaluate.add_argument("--snapshot", type=_release_date, required=True)
+    evaluate.add_argument(
+        "--runs", type=int, default=3, help="runs per case for agents (default 3)"
+    )
+
+    agent = commands.add_parser("agent", help="run the bounded agent (needs an OpenRouter key)")
+    agent_commands = agent.add_subparsers(dest="action", required=True)
+    smoke = agent_commands.add_parser(
+        "smoke", help="one model, one case: tool calls and a valid answer"
+    )
+    smoke.add_argument("--model", required=True)
+    smoke.add_argument("--case", type=Path, default=PILOT / "cases" / "P02-kras-g12d.yaml")
+    smoke.add_argument("--snapshot", type=_release_date, required=True)
+    one = agent_commands.add_parser("run", help="run one case and write its trace")
+    one.add_argument("case", type=Path)
+    one.add_argument("--model", required=True)
+    one.add_argument("--snapshot", type=_release_date, required=True)
+
+    compare = commands.add_parser("compare", help="compare every scored system")
+    compare.add_argument("--snapshot", type=_release_date, required=True)
 
     sheet = commands.add_parser("review-sheet", help="write the forbidden-claims checklist")
     sheet.add_argument("--system", default="template")
@@ -89,7 +112,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "brief":
         return _brief(args.case, args.snapshot, args.out)
     if args.command == "evaluate":
-        return _evaluate(args.system, args.case_set, args.snapshot)
+        return _evaluate(args.system, args.case_set, args.snapshot, args.runs)
+    if args.command == "agent":
+        return _agent(args.action, args.case, args.model, args.snapshot)
+    if args.command == "compare":
+        return _compare(args.snapshot)
     if args.command == "review-sheet":
         return _review_sheet(args.system, args.case_set)
     if args.command == "normalize":
@@ -241,20 +268,55 @@ def _brief(path: Path, release: date, out: Path) -> int:
     return 0
 
 
-def _evaluate(system: str, case_set: str, release: date) -> int:
+RUNS = Path("runs")
+
+
+def _safe(system: str) -> str:
+    return system.replace(":", "-").replace("/", "__")
+
+
+def _llm_client():
+    from variant.agent.client import CachedClient, Ledger, OpenRouterClient
+
+    return CachedClient(OpenRouterClient(), RUNS / "cache", Ledger.load(RUNS / "ledger.json"))
+
+
+def _evaluate(system: str, case_set: str, release: date, runs: int = 3) -> int:
     from variant.brief.render import render_brief
     from variant.evaluate.report import render_report
     from variant.evaluate.runner import gate, run
 
-    reviews = REVIEWS / f"{system}-{case_set}.yaml"
-    card, briefs = run(system, case_set, _snapshot_dir(release), REFERENCE, CASE_SETS, reviews)
-    stem = f"eval-{system}-{case_set}-{release.isoformat()}"
+    reviews = REVIEWS / f"{_safe(system)}-{case_set}.yaml"
+    client, traces = None, None
+    if system.startswith("agent:"):
+        from variant.agent.client import MissingKey
+
+        try:
+            client = _llm_client()
+        except MissingKey as exc:
+            print(exc)
+            return 1
+        traces = RUNS / "traces" / _safe(system)
+    card, briefs = run(
+        system,
+        case_set,
+        _snapshot_dir(release),
+        REFERENCE,
+        CASE_SETS,
+        reviews,
+        runs=runs,
+        client=client,
+        traces=traces,
+    )
+    stem = f"eval-{_safe(system)}-{case_set}-{release.isoformat()}"
     Path("reports").mkdir(exist_ok=True)
     (Path("reports") / f"{stem}.json").write_text(
         card.model_dump_json(indent=1) + "\n", encoding="utf-8"
     )
     (Path("reports") / f"{stem}.html").write_text(render_report(card), encoding="utf-8")
     folder = Path("briefs") / release.isoformat()
+    if system != "template" or case_set != "dev":
+        folder = folder / _safe(system) / case_set
     folder.mkdir(parents=True, exist_ok=True)
     for case_id, brief in briefs.items():
         (folder / f"{case_id}.json").write_text(
@@ -264,9 +326,76 @@ def _evaluate(system: str, case_set: str, release: date) -> int:
     for name, t in card.totals.items():
         print(f"{name:<28} {t.hits:>4} / {t.total:<4}")
     print(f"wrote reports/{stem}.html and {len(briefs)} briefs in {folder}")
-    if card.split == "development" and (problems := gate(card)):
+    if system.startswith("agent:"):
+        print(
+            f"cost ${card.cost_usd:.4f} · "
+            f"valid {sum(c.valid for c in card.cases)}/{len(card.cases)} runs"
+        )
+        return 0
+    # The regression gate guards the template on the pilot set; on the messy and adversarial sets
+    # the template is expected to fall short (that is what the agent is measured against).
+    if case_set == "dev" and (problems := gate(card)):
         print("regression gate failed: " + "; ".join(problems))
         return 1
+    return 0
+
+
+def _agent(action: str, case_path: Path, model: str, release: date) -> int:
+    from variant.agent.client import MissingKey
+    from variant.agent.loop import run_agent, write_trace
+    from variant.evaluate.compare import render_trace
+    from variant.loader import load_case
+    from variant.snapshot.download import read_manifest
+
+    case, problems = load_case(case_path)
+    if case is None:
+        for problem in problems:
+            print(problem)
+        return 1
+    try:
+        client = _llm_client()
+    except MissingKey as exc:
+        print(exc)
+        return 1
+    matcher = _matcher(release)
+    outcome = run_agent(case, model, client, matcher, read_manifest(_snapshot_dir(release)))
+    trace = write_trace(outcome, RUNS / "traces" / _safe(f"agent:{model}") / action)
+    trace.with_suffix(".html").write_text(render_trace(trace), encoding="utf-8")
+    print(
+        f"{case.id} · {model}: {'valid' if outcome.valid else 'FAILED: ' + (outcome.error or '')}"
+    )
+    print(
+        f"  tool calls {outcome.tool_calls} · "
+        f"tokens {outcome.prompt_tokens}+{outcome.completion_tokens}"
+        f" · ${outcome.cost_usd:.4f} · {outcome.latency_ms:.0f} ms"
+    )
+    if outcome.valid and action == "smoke":
+        from variant.evaluate.metrics import score_brief
+        from variant.loader import load_label
+
+        label, _ = load_label(case_path.parent.parent / "labels" / case_path.name)
+        if label is not None:
+            scores = score_brief(outcome.brief, label, matcher.evidence)
+            for name, s in scores.items():
+                print(f"  {name:<28} {s.hits:>4} / {s.total}")
+    print(f"  trace: {trace} (+ .html)")
+    return 0 if outcome.valid else 1
+
+
+def _compare(release: date) -> int:
+    from variant.evaluate.compare import load_cards, render_compare
+
+    cards = load_cards(Path("reports"), release.isoformat())
+    if not cards:
+        print("no scorecards found; run `variant evaluate` first")
+        return 1
+    out = Path("reports") / f"compare-{release.isoformat()}.html"
+    out.write_text(render_compare(cards, release.isoformat()), encoding="utf-8")
+    for trace in (RUNS / "traces").rglob("*.jsonl"):
+        from variant.evaluate.compare import render_trace
+
+        trace.with_suffix(".html").write_text(render_trace(trace), encoding="utf-8")
+    print(f"wrote {out} ({len(cards)} scorecards)")
     return 0
 
 

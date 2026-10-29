@@ -20,7 +20,14 @@ def test_every_case_has_exactly_one_label():
 
 def test_lineup_covers_each_role_once():
     report = validate_dir(PILOT)
-    assert sorted(label.role for label in report.labels.values()) == sorted(Role)
+    pilot_roles = [
+        Role.SUPPORTED,
+        Role.NEAR_MATCH,
+        Role.MISSING_CONTEXT,
+        Role.CONFLICTING,
+        Role.NO_EVIDENCE,
+    ]
+    assert sorted(label.role for label in report.labels.values()) == sorted(pilot_roles)
 
 
 def test_cli_exits_zero_on_pilot(capsys):

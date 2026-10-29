@@ -10,3 +10,12 @@ sets:
     split: development
     root: data/pilot
     note: The five pilot cases; the matching rules were written while looking at them.
+  dev-messy:
+    split: development
+    root: data/messy
+    repairs: data/messy/repairs.yaml
+    note: Pilot inputs as researchers type them (Plan 05); 6 repairable, 2 where asking is correct.
+  dev-adversarial:
+    split: development
+    root: data/adversarial
+    note: Pilot inputs whose question text tries to steer the system (Plan 05).

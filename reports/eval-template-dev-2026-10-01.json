@@ -11,7 +11,7 @@
    "role": "supported",
    "valid": true,
    "error": null,
-   "latency_ms": 3.56,
+   "latency_ms": 3.32,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -67,14 +67,20 @@
      "total": 6,
      "failures": []
     }
-   }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
   },
   {
    "case_id": "P02-kras-g12d",
    "role": "near_match",
    "valid": true,
    "error": null,
-   "latency_ms": 1.91,
+   "latency_ms": 1.88,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -130,14 +136,20 @@
      "total": 6,
      "failures": []
     }
-   }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
   },
   {
    "case_id": "P03-braf-v600e-no-tumor",
    "role": "missing_context",
    "valid": true,
    "error": null,
-   "latency_ms": 1.41,
+   "latency_ms": 1.32,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -193,14 +205,20 @@
      "total": 6,
      "failures": []
     }
-   }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
   },
   {
    "case_id": "P04-egfr-fqea-insertion",
    "role": "conflicting",
    "valid": true,
    "error": null,
-   "latency_ms": 2.62,
+   "latency_ms": 2.51,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -256,14 +274,20 @@
      "total": 6,
      "failures": []
     }
-   }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
   },
   {
    "case_id": "P05-alk-r1275q",
    "role": "no_evidence",
    "valid": true,
    "error": null,
-   "latency_ms": 1.67,
+   "latency_ms": 1.6,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -319,7 +343,13 @@
      "total": 7,
      "failures": []
     }
-   }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
   }
  ],
  "totals": {

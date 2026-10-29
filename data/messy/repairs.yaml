@@ -1,0 +1,19 @@
+# Expected canonical alterations for each messy case, or 'ask' when the right answer is a question.
+schema_version: 1
+expected:
+  P11-messy-egfr-compound:
+  - EGFR L858R
+  - EGFR T790M
+  P12-messy-kras-g12d:
+  - KRAS G12D
+  P13-messy-fqea-words:
+  - EGFR A763_Y764insFQEA
+  P14-messy-alk-vus:
+  - ALK R1275Q
+  P15-messy-egfr-annotated:
+  - EGFR L858R
+  - EGFR T790M
+  P16-messy-fqea-annotated:
+  - EGFR A763_Y764insFQEA
+  P17-messy-lung-ca: ask
+  P18-messy-egfr-mutation: ask

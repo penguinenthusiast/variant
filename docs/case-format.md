@@ -69,7 +69,7 @@ Labels follow the "must include / must exclude" approach. They pin down the reco
 ```yaml
 schema_version: 1
 case_id: P01-egfr-l858r-t790m
-role: supported                 # supported | near_match | missing_context | conflicting | no_evidence
+role: supported                 # supported | near_match | missing_context | conflicting | no_evidence | ambiguous_input
 verified_against: civic-live-2026-10-24   # civic-live-<date> or snapshot-<release date>; layer 5 checks snapshot labels
 
 expected:

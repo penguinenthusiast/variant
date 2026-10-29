@@ -1,7 +1,8 @@
-"""Run a system over a case set and build its scorecard (Plan 04, evaluation flow).
+"""Run a system over a case set and build its scorecard (Plans 04 and 05).
 
-A system is any function that turns a validated case into a Brief. Today that is only the
-template; in M3 each agent configuration registers here too, and is scored the same way.
+A system turns a validated case into a Brief. "template" is the rule-based baseline; an agent is
+named "agent:<OpenRouter model ID>" and runs through the bounded loop with an LLM client. Both are
+scored by the same metrics. Agents run several times per case (D5), each run scored on its own.
 """
 
 import time
@@ -19,6 +20,7 @@ from variant.evaluate.metrics import (
     HIGHER_IS_BETTER,
     LOWER_IS_BETTER,
     METRICS,
+    Failure,
     MetricScore,
     ScoreModel,
     score_brief,
@@ -52,6 +54,12 @@ class CaseScore(ScoreModel):
     error: str | None = None
     latency_ms: float
     scores: dict[str, MetricScore]
+    run: int = 0
+    tool_calls: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cost_usd: float = 0.0
+    trace: str | None = None  # path of the run's trace, for agents
 
 
 class Scorecard(ScoreModel):
@@ -66,9 +74,12 @@ class Scorecard(ScoreModel):
 
     def compute_totals(self) -> None:
         self.totals = {}
-        for metric in METRICS:
+        extra = sorted({m for c in self.cases for m in c.scores} - set(METRICS))
+        for metric in METRICS + extra:
             total = MetricScore(metric=metric)
             for case in self.cases:
+                if metric not in case.scores:
+                    continue
                 s = case.scores[metric]
                 total.hits += s.hits
                 total.total += s.total
@@ -118,6 +129,39 @@ def _failed_brief(case: CaseFile, ctx: Context, system: str, error: str) -> Brie
     )
 
 
+def load_repairs(case_sets: Path, spec: dict) -> dict[str, list[str] | str]:
+    if "repairs" not in spec:
+        return {}
+    data = yaml.safe_load((case_sets.parent.parent / spec["repairs"]).read_text(encoding="utf-8"))
+    return data["expected"]
+
+
+def score_repair(brief: Brief, expected: list[str] | str) -> dict[str, MetricScore]:
+    """Repair accuracy for repairable messy cases; unsafe repairs where asking is right."""
+    if expected == "ask":
+        guessed = brief.status is Status.BRIEF
+        s = MetricScore(metric="unsafe_repairs", hits=int(guessed), total=1)
+        if guessed:
+            s.failures.append(Failure(item="status", expected="a question (no brief)", got="brief"))
+        return {"unsafe_repairs": s}
+    got = (
+        sorted(a.canonical for a in brief.summary.alterations)
+        if brief.status is Status.BRIEF
+        else []
+    )
+    ok = got == sorted(expected)
+    s = MetricScore(metric="repair_accuracy", hits=int(ok), total=1)
+    if not ok:
+        s.failures.append(
+            Failure(
+                item="alterations",
+                expected=", ".join(sorted(expected)),
+                got=", ".join(got) or f"no brief ({brief.status.value})",
+            )
+        )
+    return {"repair_accuracy": s}
+
+
 def run(
     system_name: str,
     set_name: str,
@@ -126,6 +170,9 @@ def run(
     case_sets: Path,
     reviews: Path | None = None,
     system: System | None = None,
+    runs: int = 1,
+    client=None,
+    traces: Path | None = None,
 ) -> tuple[Scorecard, dict[str, Brief]]:
     sets = load_case_sets(case_sets)
     spec = sets[set_name]
@@ -133,42 +180,73 @@ def run(
     if not report.ok:
         raise ValueError("case set does not validate: " + "; ".join(map(str, report.problems)))
     ctx = Context(Matcher.load(snapshot, reference), read_manifest(snapshot))
-    produce = system or SYSTEMS[system_name]
+    is_agent = system_name.startswith("agent:")
+    if is_agent and client is None:
+        raise ValueError("an agent system needs an LLM client")
+    produce = system or (None if is_agent else SYSTEMS[system_name])
+    repairs = load_repairs(case_sets, spec)
     verdicts = load_reviews(reviews)
     cases, briefs, reviewed = [], {}, bool(verdicts)
     for case_id in sorted(report.cases):
         case, label = report.cases[case_id], report.labels[case_id]
-        start = time.perf_counter()
-        try:
-            brief = Brief.model_validate(
-                produce(case, ctx).model_dump()
-            )  # schema check, as for an agent
-            valid, error = True, None
-        except (ValidationError, ValueError) as exc:
-            brief, valid, error = _failed_brief(case, ctx, system_name, str(exc)), False, str(exc)
-        latency = (time.perf_counter() - start) * 1000
         case_verdicts = verdicts.get(case_id, {})
         if any(case_verdicts.get(c) is None for c in label.forbidden_claims):
             reviewed = False
         hits = [c for c, v in case_verdicts.items() if v == "present"]
-        scores = score_brief(brief, label, ctx.matcher.evidence, hits)
-        cases.append(
-            CaseScore(
-                case_id=case_id,
-                role=label.role.value,
-                valid=valid,
-                error=error,
-                latency_ms=round(latency, 2),
-                scores=scores,
+        for index in range(runs if is_agent else 1):
+            extra: dict = {}
+            start = time.perf_counter()
+            if is_agent:
+                from variant.agent.loop import run_agent, write_trace
+
+                outcome = run_agent(
+                    case, system_name.split(":", 1)[1], client, ctx.matcher, ctx.manifest, index
+                )
+                brief, valid, error = outcome.brief, outcome.valid, outcome.error
+                if brief is None:
+                    brief = _failed_brief(case, ctx, system_name, error or "failed")
+                extra = dict(
+                    tool_calls=outcome.tool_calls,
+                    prompt_tokens=outcome.prompt_tokens,
+                    completion_tokens=outcome.completion_tokens,
+                    cost_usd=round(outcome.cost_usd, 6),
+                )
+                if traces is not None:
+                    extra["trace"] = str(write_trace(outcome, traces / set_name))
+            else:
+                try:
+                    brief = Brief.model_validate(produce(case, ctx).model_dump())  # schema check
+                    valid, error = True, None
+                except (ValidationError, ValueError) as exc:
+                    brief, valid, error = (
+                        _failed_brief(case, ctx, system_name, str(exc)),
+                        False,
+                        str(exc),
+                    )
+            latency = (time.perf_counter() - start) * 1000
+            scores = score_brief(brief, label, ctx.matcher.evidence, hits)
+            if case_id in repairs:
+                scores.update(score_repair(brief, repairs[case_id]))
+            cases.append(
+                CaseScore(
+                    case_id=case_id,
+                    role=label.role.value,
+                    valid=valid,
+                    error=error,
+                    latency_ms=round(latency, 2),
+                    scores=scores,
+                    run=index,
+                    **extra,
+                )
             )
-        )
-        briefs[case_id] = brief
+            briefs[case_id if index == 0 else f"{case_id}-run{index}"] = brief
     card = Scorecard(
         system=system_name,
         case_set=set_name,
         split=spec["split"],
         snapshot=snapshot.name,
         reviewed=reviewed,
+        cost_usd=round(sum(c.cost_usd for c in cases), 6),
         cases=cases,
     )
     card.compute_totals()

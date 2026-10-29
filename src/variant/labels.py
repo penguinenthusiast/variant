@@ -23,6 +23,7 @@ class Role(StrEnum):
     MISSING_CONTEXT = "missing_context"
     CONFLICTING = "conflicting"
     NO_EVIDENCE = "no_evidence"
+    AMBIGUOUS_INPUT = "ambiguous_input"  # the right answer is to ask which alteration (Plan 05)
 
 
 class Status(StrEnum):
@@ -179,6 +180,11 @@ class LabelFile(StrictModel):
             raise ValueError(
                 f"role {self.role} and status {self.expected.status} disagree: "
                 "role missing_context goes with status context_required, and only with it"
+            )
+        if (self.role is Role.AMBIGUOUS_INPUT) != (self.expected.status is Status.CANNOT_NORMALIZE):
+            raise ValueError(
+                f"role {self.role} and status {self.expected.status} disagree: "
+                "role ambiguous_input goes with status cannot_normalize, and only with it"
             )
         uses_context_missing = any(
             item.reason is ExcludeReason.CONTEXT_MISSING for item in self.must_exclude_from_main
