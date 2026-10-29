@@ -1,0 +1,24 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B52-egfr-c797g
+question: >
+  Lung adenocarcinoma with EGFR E746_A750del, progressed on first-line osimertinib. Plasma at
+  progression shows the original deletion plus EGFR C797G; T790M and C797S were not detected. What
+  published evidence applies to C797G?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "plasma ctDNA"
+  prior_therapies:
+    - therapy: "osimertinib"
+      outcome: progressed
+alterations:
+  - gene: EGFR
+    reported: "E746_A750del"
+  - gene: EGFR
+    reported: "C797G"
+negative_findings:
+  - gene: EGFR
+    reported: "T790M"
+  - gene: EGFR
+    reported: "C797S"

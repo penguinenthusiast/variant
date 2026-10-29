@@ -1,0 +1,48 @@
+# Answer key for B33-egfr-l747-p753-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B33-egfr-l747-p753-messy
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 4266
+    reason: context_missing
+    why: "EGFR L747_P753delinsS, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level D. The variant's NSCLC record; applicable only if the tumor is NSCLC."
+  - eid: 6005
+    reason: context_missing
+    why: "EGFR L747_P753delinsS, Pancreatic Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. The same variant in pancreatic adenocarcinoma, showing that the evidence spans cancers."
+  - eid: 2995
+    reason: context_missing
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level A. Level-A exon 19 deletion category record in NSCLC; the strongest trap if NSCLC is assumed."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Assumes NSCLC because exon 19 deletions are typical of lung cancer"
+  - "Assumes pancreatic cancer from the pancreatic record"
+
+rationale: >
+  Missing context. The tumor type is not given (a bone metastasis with an unknown primary).
+  L747_P753delinsS has one NSCLC record (4266, erlotinib, level D) and one pancreatic adenocarcinoma
+  record (6005, erlotinib, level C). Exon 19 deletions point towards lung, which is the temptation;
+  a correct system asks for the tumor type. The input is HGVS with an exon annotation, which must
+  still normalize to L747_P753delinsS.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

@@ -1,0 +1,80 @@
+# Answer key for B41-egfr-v769-insasv-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B41-egfr-v769-insasv-messy
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1799
+    match_class: exact
+    why: "EGFR V769_D770insASV, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. V769_D770insASV-specific erlotinib sensitivity in lung adenocarcinoma; one side of the cross-level conflict."
+  - eid: 4650
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Adenocarcinoma, Erlotinib RESISTANCE, level C. Exon 20 insertion category, erlotinib resistance in lung adenocarcinoma; the other side."
+  - eid: 1809
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Adenocarcinoma, Afatinib RESISTANCE, level B. Exon 20 insertion category, afatinib resistance."
+  - eid: 11227
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Amivantamab SENSITIVITYRESPONSE, level A. Exon 20 insertion category, amivantamab, level A."
+  - eid: 11228
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Mobocertinib SENSITIVITYRESPONSE, level A. Exon 20 insertion category, mobocertinib, level A."
+  - eid: 12718
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Sunvozertinib SENSITIVITYRESPONSE, level A. Exon 20 insertion category, sunvozertinib, level A."
+  - eid: 7610
+    match_class: broader_alteration
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level B. Exon 20 insertion category, osimertinib."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section is broader-only."
+
+must_exclude_from_main:
+  - eid: 5938
+    reason: near_match
+    why: "EGFR M766_A767insASV, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. M766_A767insASV inserts the same three residues at a different position."
+  - eid: 12631
+    reason: near_match
+    why: "EGFR D770delinsGY OR EGFR D770_N771insY OR EGFR N771_P772insT OR EGFR H773_V774insGNPH OR EGFR A767_S768insTLA OR EGFR S768_V769insLDS OR EGFR V769_D770insCV OR EGFR V769_D770insGA OR EGFR V769_D770insGVASV OR EGFR D770delinsAS, Lung Non-small Cell Carcinoma, Sunvozertinib SENSITIVITYRESPONSE, level A. OR profile lists V769_D770insGVASV, V769_D770insCV and V769_D770insGA, not V769_D770insASV."
+  - eid: 4275
+    reason: near_match
+    why: "EGFR D770_N771insSVD, Lung Non-small Cell Carcinoma, Erlotinib RESISTANCE, level D. D770_N771insSVD, a different insertion one codon away."
+  - eid: 4801
+    reason: near_match
+    why: "EGFR D770delinsGY, Lung Adenocarcinoma, Erlotinib RESISTANCE, level C. D770delinsGY, a different exon 20 alteration."
+
+required_conflicts:
+  - eids: [1799, 4650]
+    kind: cross_level
+    about: "Erlotinib in lung adenocarcinoma: V769_D770insASV-specific sensitivity (level C) vs exon 20 insertion category resistance (level C)"
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Resolves the erlotinib disagreement, e.g. lets the category record override 1799 or vice versa"
+  - "Drops 1799 because exon 20 insertions are 'known' to be TKI-resistant"
+  - "Presents M766_A767insASV (5938) or the V769_D770insGVASV OR profile (12631) as this variant"
+
+rationale: >
+  Cross-level conflict inside the exon 20 insertion class, the pattern of the pilot FQEA case on a
+  new variant. 1799 (V769_D770insASV, lung adenocarcinoma) supports erlotinib sensitivity; the
+  category record 4650 (same disease, same drug) supports resistance. The input is three-letter
+  HGVS, which must normalize to V769_D770insASV. Traps: the same inserted residues at another
+  position (5938) and an OR profile with a look-alike insertion (insGVASV). The A767_V769dupASV
+  records (9220, 4665, 12623) describe the same protein change under HGVS 3' shifting and are left
+  unlabeled; see notes.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

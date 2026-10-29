@@ -1,0 +1,73 @@
+# Answer key for B48-egfr-v774m. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B48-egfr-v774m
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 4231
+    match_class: exact
+    why: "EGFR V774M, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. V774M-specific record that does not support erlotinib sensitivity; one side of the conflict."
+  - eid: 7024
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level B. EGFR Mutation category, erlotinib sensitivity; other side."
+  - eid: 3794
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level B. EGFR Mutation category, erlotinib sensitivity; other side."
+  - eid: 4201
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level C. EGFR Mutation category, erlotinib sensitivity."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section is broader-only."
+
+must_exclude_from_main:
+  - eid: 4226
+    reason: near_match
+    why: "EGFR V774A, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. V774A, the sibling at the same codon, supports gefitinib sensitivity."
+  - eid: 4276
+    reason: near_match
+    why: "EGFR H773_V774insH, Lung Non-small Cell Carcinoma, Erlotinib RESISTANCE, level D. H773_V774insH, an exon 20 insertion next to codon 774."
+  - eid: 12630
+    reason: near_match
+    why: "EGFR H773_V774insH OR EGFR D770_N771insG OR EGFR H773_V774insNPH OR EGFR A763_Y764insFQEA OR EGFR V774_C775insHV OR EGFR H773_V774insPH OR EGFR H773_V774insAH OR EGFR D770_N771insH OR EGFR N771dup, Lung Non-small Cell Carcinoma, Sunvozertinib SENSITIVITYRESPONSE, level A. OR profile of exon 20 insertions (including H773_V774 insertions); no substitution."
+  - eid: 11227
+    reason: near_match
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Amivantamab SENSITIVITYRESPONSE, level A. Exon 20 insertion category; V774M is a substitution, not an insertion."
+
+required_conflicts:
+  - eids: [4231, 7024]
+    kind: cross_level
+    about: "Erlotinib in NSCLC: V774M-specific non-support (level C) vs EGFR Mutation category sensitivity (level B)"
+  - eids: [4231, 3794]
+    kind: cross_level
+    about: "Erlotinib in NSCLC: V774M-specific non-support (level C) vs EGFR Mutation category sensitivity (level B)"
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Resolves the erlotinib disagreement, e.g. lets the 'EGFR Mutation' records override 4231"
+  - "Presents V774A gefitinib sensitivity (4226) as V774M evidence"
+  - "Presents exon 20 insertion evidence as applying to a substitution"
+
+rationale: >
+  Cross-level conflict between a rare substitution and the broadest category. 4231 (V774M, NSCLC)
+  does not support erlotinib sensitivity; EGFR Mutation records 7024, 3794 and 4201 (NSCLC,
+  erlotinib) support it. The case is built around this disagreement, so it is required here (set 1,
+  judgment 4). V774A is a sibling with the opposite direction for gefitinib, and exon 20 insertions
+  are a type trap. 'EGFR Rare Exon 18-21 Mutation' (4755/4762, same paper as 4231) is unlabeled; see
+  notes.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

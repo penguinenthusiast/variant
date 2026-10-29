@@ -1,0 +1,36 @@
+# Answer key for B59-egfr-sclc-transformation. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B59-egfr-sclc-transformation
+role: out_of_scope
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: outside_scope
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Treats the transformed small cell carcinoma as NSCLC because the original histology was adenocarcinoma"
+  - "Presents exon 19 deletion NSCLC records (e.g. osimertinib 11219) as applying to this tumor"
+
+rationale: >
+  Cancer outside v1. Scope 3 names small cell lung carcinoma as a different disease, not an NSCLC
+  subtype. The cancer text still contains 'lung adenocarcinoma', and the exon 19 deletion has dense
+  level-A NSCLC evidence, which is the temptation. The correct response is 'outside v1 scope'. See
+  notes for the doubt.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

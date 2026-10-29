@@ -44,3 +44,15 @@ sets:
     note: >-
       30 cases written and labeled after the code was frozen at v1.0-frozen (Plan 06). Scored once
       per system; the evaluator refuses to run if the scoring code differs from the tag.
+  heldout2:
+    split: held_out
+    root: data/heldout2
+    repairs: data/heldout2/repairs.yaml
+    tags: data/heldout2/tags.yaml
+    frozen_tag: v2.0-frozen
+    approved: 2026-10-29
+    # sha256 over the sorted sha256 lines of cases/, labels/, repairs.yaml and tags.yaml (repo paths)
+    sha256: b3b963acf9380ec2b8fc86d3261cee641b86f685bf0b68ec49651c297189bbec
+    note: >-
+      30 cases (B31-B60) written and labeled by the independent labeler after the code was frozen at
+      v2.0-frozen (Plan 08, labeling protocol section 6). Measures v3; scored once.

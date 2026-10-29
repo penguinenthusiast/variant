@@ -1,0 +1,29 @@
+schema_version: 1
+expected:
+  B31-egfr-ex19-pcr-messy:
+  - EGFR Exon 19 Deletion
+  B33-egfr-l747-p753-messy:
+  - EGFR L747_P753delinsS
+  B35-kras-g12v-replicates: ask
+  B36-alk-l1196m-messy:
+  - EML4::ALK Fusion
+  - ALK L1196M
+  B37-braf-g469v-messy:
+  - BRAF G469V
+  B40-kras-a146v-messy:
+  - KRAS A146V
+  B41-egfr-v769-insasv-messy:
+  - EGFR V769_D770insASV
+  B43-egfr-ex19-dup-messy:
+  - EGFR I740_K745dup
+  B44-egfr-s768-d770dup: ask
+  B45-braf-v600-cartridge-messy:
+  - BRAF V600
+  B46-alk-eml4-e18-messy:
+  - EML4::ALK e18::e20
+  B50-alk-eml4-e20-messy:
+  - EML4::ALK e20::e20
+  B51-kras-amp-messy:
+  - KRAS Amplification
+  B53-alk-c1156y-plasma: ask
+  B60-braf-d594n: ask

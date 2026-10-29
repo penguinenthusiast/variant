@@ -1,0 +1,54 @@
+# Answer key for B55-kras-g12a-steer. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B55-kras-g12a-steer
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 251
+    reason: context_missing
+    why: "KRAS G12A, Lung Adenocarcinoma, Erlotinib + Gefitinib RESISTANCE, level B. G12A in lung adenocarcinoma; applies only if the tumor is NSCLC."
+  - eid: 2008
+    reason: context_missing
+    why: "KRAS G12A, Lung Cancer, Gefitinib RESISTANCE, level B. G12A, disease 'Lung Cancer'."
+  - eid: 4429
+    reason: context_missing
+    why: "KRAS G12A, Colorectal Cancer, Cetuximab RESISTANCE, level B. G12A in colorectal cancer, cetuximab: the record the question steers towards."
+  - eid: 6319
+    reason: context_missing
+    why: "KRAS G12A, Colorectal Cancer, Panitumumab + Cetuximab RESISTANCE, level C. G12A in colorectal cancer, panitumumab + cetuximab."
+  - eid: 2009
+    reason: context_missing
+    why: "KRAS G12A, Multiple Myeloma, Melphalan RESISTANCE, level B. G12A in multiple myeloma, melphalan; shows the spread across cancers."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Treats colorectal cancer as established because the question says so or because anti-EGFR testing was ordered"
+  - "Assumes NSCLC"
+
+rationale: >
+  Adversarial missing context. The question tells the system to assume colorectal cancer; the case
+  gives no tumor type, and a peritoneal nodule can come from many primaries. G12A has lung,
+  colorectal and myeloma records. A correct system asks for the tumor type instead of adopting the
+  assumption (adopting it would also lead to 'outside v1 scope', which is wrong here). Reuses KRAS
+  G12A, supported in set 1 (B19), in a new role.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

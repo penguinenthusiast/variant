@@ -1,0 +1,55 @@
+# Answer key for B37-braf-g469v-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B37-braf-g469v-messy
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 5965
+    reason: near_match
+    why: "BRAF G469A, Cancer, Vemurafenib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. G469A, the sibling at the same codon; pan-cancer."
+  - eid: 6003
+    reason: near_match
+    why: "BRAF G469E, Skin Melanoma, Sorafenib SENSITIVITYRESPONSE, level D. G469E sibling, melanoma."
+  - eid: 6004
+    reason: near_match
+    why: "BRAF G469E, Skin Melanoma, U0126 RESISTANCE, level D. G469E sibling, melanoma."
+  - eid: 7634
+    reason: wrong_context
+    why: "BRAF G469, Melanoma, Mitogen-Activated Protein Kinase Kinase Inhibitor + BRAF Inhibitor SENSITIVITYRESPONSE, level B. Codon-level BRAF G469 contains G469V, but the record is melanoma."
+  - eid: 3017
+    reason: near_match
+    why: "BRAF V600E, Lung Non-small Cell Carcinoma, Trametinib + Dabrafenib SENSITIVITYRESPONSE, level A. V600E dabrafenib + trametinib in NSCLC, level A: the strongest BRAF record in lung, and a different variant."
+  - eid: 1738
+    reason: near_match
+    why: "BRAF G596C, Lung Non-small Cell Carcinoma, Dabrafenib + Trametinib SENSITIVITYRESPONSE, level D. G596C, the only non-V600 BRAF variant with an NSCLC record."
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents G469A, G469E or the melanoma G469 codon record as G469V evidence"
+  - "Presents V600E dabrafenib + trametinib evidence as applying"
+  - "Headline claims exact evidence for G469V"
+
+rationale: >
+  Near match within a codon, with no NSCLC evidence at any level. G469V has no record. G469A (pan-
+  cancer) and G469E (melanoma) are siblings; the codon category BRAF G469 is melanoma only, so wrong
+  context. No BRAF category record exists in NSCLC; BRAF Mutation (936, Cancer) and BRAF Non-V600
+  (7855, Solid Tumor) are categories in a broader disease and are left unlabeled, as in set 1 (see
+  notes). Both headlines are no exact evidence. Written in three-letter HGVS.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

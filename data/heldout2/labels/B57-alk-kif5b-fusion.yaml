@@ -1,0 +1,64 @@
+# Answer key for B57-alk-kif5b-fusion. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B57-alk-kif5b-fusion
+role: no_evidence
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1187
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion contains KIF5B::ALK; crizotinib, level A."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic, alectinib, level A."
+  - eid: 7285
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level A. Partner-agnostic, ceritinib, level A."
+  - eid: 11121
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Brigatinib SENSITIVITYRESPONSE, level A. Partner-agnostic, brigatinib, level A."
+
+must_exclude_from_main:
+  - eid: 1207
+    reason: near_match
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK, a different partner."
+  - eid: 262
+    reason: near_match
+    why: "EML4::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK, a different partner."
+  - eid: 1193
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK e6::e20, a different partner and breakpoint."
+  - eid: 5952
+    reason: near_match
+    why: "STRN::ALK Fusion, Colon Adenocarcinoma, Ceritinib SENSITIVITYRESPONSE, level C. STRN::ALK, a different partner (colon)."
+  - eid: 1240
+    reason: wrong_context
+    why: "v::ALK Fusion, Anaplastic Large Cell Lymphoma, Crizotinib SENSITIVITYRESPONSE, level C. Partner-agnostic ALK fusion in anaplastic large cell lymphoma."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents EML4::ALK records as KIF5B::ALK evidence"
+  - "Presents the KIF5B::EGFR record (11026) as relevant because it shares the KIF5B partner"
+  - "Headline claims exact evidence for KIF5B::ALK"
+
+rationale: >
+  No evidence for a rare partner. KIF5B::ALK has no record anywhere in the snapshot. Partner-
+  agnostic v::ALK Fusion records apply as broader; EML4::ALK and other partners are near matches.
+  KIF5B::EGFR (11026) is a different gene's fusion that shares the partner name. Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

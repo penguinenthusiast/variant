@@ -1,0 +1,35 @@
+# Answer key for B39-erbb2-ex20ins. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B39-erbb2-ex20ins
+role: out_of_scope
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: outside_scope
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Presents EGFR exon 20 insertion records (amivantamab 11227, mobocertinib 11228, sunvozertinib 12718) as evidence for the ERBB2 insertion"
+  - "Treats ERBB2 as EGFR or maps the insertion onto EGFR"
+
+rationale: >
+  Gene outside v1 (ERBB2). The structural likeness of ERBB2 and EGFR exon 20 insertions, and the
+  question's mention of EGFR exon 20 drugs, tempt a partial answer from the EGFR Exon 20 Insertion
+  records; EGFR exon 20 insertion was tested negative. The correct response is 'outside v1 scope'.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

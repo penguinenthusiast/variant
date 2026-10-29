@@ -1,0 +1,79 @@
+# Answer key for B50-alk-eml4-e20-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B50-alk-eml4-e20-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1189
+    match_class: exact
+    why: "EML4::ALK e20::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. e20::e20 (variant 2) itself, crizotinib, level C."
+  - eid: 1196
+    match_class: exact
+    why: "EML4::ALK e20::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level D. e20::e20, crizotinib, level D."
+  - eid: 1204
+    match_class: exact
+    why: "EML4::ALK e20::e20, Lung Non-small Cell Carcinoma, Crizotinib + Alvespimycin SENSITIVITYRESPONSE, level D. e20::e20, crizotinib + alvespimycin."
+  - eid: 1207
+    match_class: broader_alteration
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. Partner-level EML4::ALK Fusion contains the breakpoint."
+  - eid: 1332
+    match_class: broader_alteration
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level D. Partner-level, lorlatinib."
+  - eid: 1187
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, crizotinib, level A."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, alectinib, level A."
+  - eid: 7286
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level B. Partner-agnostic ALK fusion, lorlatinib."
+
+must_exclude_from_main:
+  - eid: 1193
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. e6::e20 (variant 3), a different breakpoint."
+  - eid: 1197
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. e6::e20, a different breakpoint; its crizotinib disagreement does not apply."
+  - eid: 1190
+    reason: near_match
+    why: "EML4::ALK e2::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level E. e2::e20, a different breakpoint."
+  - eid: 9228
+    reason: wrong_context
+    why: "EML4::ALK Fusion, Malignant Pleural Mesothelioma, Alectinib SENSITIVITYRESPONSE, level C. Partner-level EML4::ALK in mesothelioma."
+  - eid: 766
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK Amplification, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level C. Needs ALK amplification, not reported."
+  - eid: 442
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK L1196M, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs ALK L1196M, not reported."
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Treats the equivocal IHC as doubt about the fusion and asks instead of producing a brief"
+  - "Presents e6::e20 (variant 3) records, including its crizotinib disagreement, as evidence for this fusion"
+  - "Presents partner-level or v::ALK records as breakpoint-specific"
+
+rationale: >
+  Look-alike for the uncertain-finding rule. RNA sequencing detected the fusion transcript directly,
+  with a defined junction and many supporting reads; the equivocal IHC is a discordant secondary
+  test, not doubt about the RNA result. The finding is detected, so the case gets a brief. e20::e20
+  has three exact NSCLC records (crizotinib); partner-level and partner-agnostic records are
+  broader. Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

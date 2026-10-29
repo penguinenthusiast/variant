@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B46-alk-eml4-e18-messy
+question: >
+  RNA fusion panel on a lung adenocarcinoma found the ALK fusion below. Most published EML4-ALK data
+  are for other breakpoints. What evidence applies to this fusion variant itself?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (RNA)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "EML4 ex18 :: ALK ex20 fusion transcript"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: KRAS
+    reported: "G12C"

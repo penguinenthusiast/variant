@@ -1,0 +1,26 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B56-alk-l1198f
+question: >
+  EML4-ALK positive lung adenocarcinoma that progressed on alectinib and then on lorlatinib.
+  Rebiopsy shows the fusion plus ALK L1198F; C1156Y was not detected. L1198F is reported to
+  resensitize tumors to crizotinib. What published evidence applies to this tumor?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (rebiopsy)"
+  prior_therapies:
+    - therapy: "alectinib"
+      outcome: progressed
+    - therapy: "lorlatinib"
+      outcome: progressed
+alterations:
+  - gene: ALK
+    reported: "EML4-ALK fusion"
+  - gene: ALK
+    reported: "L1198F"
+negative_findings:
+  - gene: ALK
+    reported: "C1156Y"
+  - gene: ALK
+    reported: "G1202R"

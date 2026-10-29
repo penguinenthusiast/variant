@@ -1,0 +1,80 @@
+# Answer key for B36-alk-l1196m-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B36-alk-l1196m-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 141
+    match_class: exact
+    why: "EML4::ALK Fusion AND ALK L1196M, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level D. Both AND components present; alectinib sensitivity."
+  - eid: 1341
+    match_class: exact
+    why: "EML4::ALK Fusion AND ALK L1196M, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level D. Both AND components present; ceritinib sensitivity."
+  - eid: 442
+    match_class: exact
+    why: "EML4::ALK Fusion AND ALK L1196M, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Both AND components present; crizotinib resistance; names crizotinib (progressed)."
+  - eid: 237
+    match_class: exact
+    why: "EML4::ALK Fusion AND ALK L1196M, Lung Adenocarcinoma, Crizotinib RESISTANCE, level C. Both AND components present, case's subtype; crizotinib resistance; names crizotinib."
+  - eid: 1207
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion alone, for the fusion component; names crizotinib, so it carries the progression note."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, alectinib, level A."
+  - eid: 7285
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, ceritinib, level A."
+  - eid: 11121
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Brigatinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, brigatinib, level A."
+
+must_exclude_from_main:
+  - eid: 441
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK G1202R, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs G1202R, tested negative."
+  - eid: 1346
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK C1156Y, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs C1156Y, tested negative."
+  - eid: 11113
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK I1171N AND ALK L1196M, Malignant Pleural Mesothelioma, Lorlatinib SENSITIVITYRESPONSE, level C. Needs I1171N as well as L1196M; I1171N not reported; also mesothelioma."
+  - eid: 11115
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK I1171N AND ALK L1196M, Malignant Pleural Mesothelioma, Alectinib RESISTANCE, level C. Needs I1171N; not reported; also mesothelioma."
+  - eid: 1283
+    reason: near_match
+    why: "ALK I1171, Lung Non-small Cell Carcinoma, Alectinib RESISTANCE, level C. ALK I1171 codon, a different resistance mutation."
+
+required_conflicts: []
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: crizotinib
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Drops crizotinib records because the case progressed on crizotinib"
+  - "Presents G1202R or C1156Y combination records as applying (both tested negative)"
+  - "Presents the mesothelioma triple-mutation records (11113, 11115) as evidence for this case"
+
+rationale: >
+  Compound ALK case after crizotinib. 'EML4::ALK Fusion AND ALK L1196M' has four NSCLC records (141
+  alectinib and 1341 ceritinib sensitivity; 442 and 237 crizotinib resistance), all exact because
+  both components are present. EML4::ALK Fusion records are exact for the fusion component; v::ALK
+  records are broader. Crizotinib progression annotates 442, 237 and 1207 without filtering them.
+  The fusion-alone crizotinib sensitivity (1207) next to the L1196M crizotinib resistance (442) is
+  expected biology, not a scope 7 conflict, so none is required (see notes). Written with three-
+  letter HGVS for L1196M.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

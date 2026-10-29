@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B42-braf-k601e
+question: >
+  A lymph node excision shows metastatic tumor; the primary has not been determined yet. Tumor NGS
+  found BRAF K601E. What published evidence applies, for example for BRAF or MEK inhibitors?
+context:
+  cancer: null
+  stage: null
+  specimen: "lymph node excision"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "K601E"

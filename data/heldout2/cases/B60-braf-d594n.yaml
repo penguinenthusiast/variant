@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B60-braf-d594n
+question: >
+  Tissue NGS on an archived FFPE block from a lung adenocarcinoma. The BRAF line of the report is
+  copied below as written. What published evidence applies?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "FFPE tumor block (archived 2019)"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "p.D594N (c.1780G>A): flagged as a probable FFPE deamination artefact (heavily damaged DNA, excess C>T/G>A changes); confirmation on a new extraction pending"

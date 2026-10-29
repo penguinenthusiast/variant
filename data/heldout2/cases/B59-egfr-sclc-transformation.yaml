@@ -1,0 +1,20 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B59-egfr-sclc-transformation
+question: >
+  Rebiopsy after progression on osimertinib shows small cell lung carcinoma. The original tumor was
+  an EGFR-mutant lung adenocarcinoma; the exon 19 deletion is retained, with RB1 and TP53 loss. What
+  published evidence applies to the EGFR deletion in this setting?
+context:
+  cancer: "small cell lung carcinoma (transformed from EGFR-mutant lung adenocarcinoma)"
+  stage: "IV"
+  specimen: "tumor tissue (liver metastasis rebiopsy)"
+  prior_therapies:
+    - therapy: "osimertinib"
+      outcome: progressed
+alterations:
+  - gene: EGFR
+    reported: "exon 19 deletion"
+negative_findings:
+  - gene: EGFR
+    reported: "T790M"

@@ -1,0 +1,15 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B35-kras-g12v-replicates
+question: >
+  Plasma ctDNA on a newly diagnosed lung adenocarcinoma; the tissue was insufficient for sequencing.
+  The KRAS line of the report is copied below as written. What published evidence applies, and how
+  strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "plasma ctDNA"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G12V: inconclusive, called in 1 of 2 replicate libraries; repeat draw requested"

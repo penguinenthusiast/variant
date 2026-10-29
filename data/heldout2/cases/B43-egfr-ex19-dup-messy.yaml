@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B43-egfr-ex19-dup-messy
+question: >
+  Lung adenocarcinoma, tissue NGS: an uncommon in-frame EGFR exon 19 alteration. Does the exon 19
+  deletion evidence apply, and what published evidence applies to this variant itself?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.Ile740_Lys745dup (exon 19 ins)"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "T790M"
+  - gene: ALK
+    reported: "fusion"
+  - gene: KRAS
+    reported: "G12C"

@@ -1,0 +1,68 @@
+# Answer key for B52-egfr-c797g. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B52-egfr-c797g
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 4198
+    match_class: exact
+    why: "EGFR E746_A750del, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. E746_A750del-specific record, for the founder deletion."
+  - eid: 2625
+    match_class: exact
+    why: "EGFR E746_A750del, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level D. E746_A750del-specific record."
+  - eid: 11219
+    match_class: broader_alteration
+    why: "EGFR L858R OR EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. OR profile listing the exon 19 deletion category; osimertinib, level A; names osimertinib, so it carries the progression note."
+  - eid: 2995
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category, erlotinib, level A."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section is broader-only."
+
+must_exclude_from_main:
+  - eid: 964
+    reason: near_match
+    why: "EGFR C797S, Lung Non-small Cell Carcinoma, Osimertinib RESISTANCE, level B. C797S, the sibling at the same codon, osimertinib resistance: the main trap."
+  - eid: 4658
+    reason: near_match
+    why: "EGFR C797Y, Cancer, Erlotinib SENSITIVITYRESPONSE, level D. C797Y sibling, pan-cancer."
+  - eid: 1396
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion AND EGFR C797S, Lung Adenocarcinoma, Osimertinib RESISTANCE, level C. Needs T790M and C797S, both tested negative."
+  - eid: 11598
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. Needs T790M, tested negative."
+
+required_conflicts: []
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: osimertinib
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents C797S osimertinib-resistance evidence (964) as applying to C797G"
+  - "Drops osimertinib records because the case progressed on osimertinib"
+  - "Presents T790M-containing combination records as applying (T790M not detected)"
+
+rationale: >
+  Near match at an acquired-resistance codon. C797G has no record; C797S (964, osimertinib
+  resistance, level B) and C797Y are siblings. The founder E746_A750del has exact records, so the
+  predictive headline is exact (as in set 1 B21), but nothing C797G-specific applies. The triple and
+  T790M profiles are partner-absent. Osimertinib progression annotates 11219. Prognostic: broader
+  only.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

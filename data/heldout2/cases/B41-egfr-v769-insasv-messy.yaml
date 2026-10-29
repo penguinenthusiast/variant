@@ -1,0 +1,22 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B41-egfr-v769-insasv-messy
+question: >
+  Lung adenocarcinoma with an EGFR exon 20 insertion reported as p.Val769_Asp770insAlaSerVal. Exon
+  20 insertions are usually described as resistant to first-generation TKIs. What published evidence
+  applies to this specific insertion, including for erlotinib?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.Val769_Asp770insAlaSerVal"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

@@ -1,0 +1,24 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B36-alk-l1196m-messy
+question: >
+  EML4-ALK positive lung adenocarcinoma that progressed after 14 months of first-line crizotinib.
+  Rebiopsy shows the fusion plus a gatekeeper mutation. What published evidence applies to this
+  combination, including for second-generation ALK inhibitors?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (rebiopsy)"
+  prior_therapies:
+    - therapy: "crizotinib"
+      outcome: progressed
+alterations:
+  - gene: ALK
+    reported: "EML4-ALK fusion"
+  - gene: ALK
+    reported: "p.Leu1196Met"
+negative_findings:
+  - gene: ALK
+    reported: "G1202R"
+  - gene: ALK
+    reported: "C1156Y"

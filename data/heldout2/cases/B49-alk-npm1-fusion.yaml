@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B49-alk-npm1-fusion
+question: >
+  An RNA fusion panel on a lymph node core biopsy detected NPM1-ALK. The histopathology report is
+  not available yet. Which ALK inhibitor evidence applies?
+context:
+  cancer: null
+  stage: null
+  specimen: "lymph node core biopsy (RNA)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "NPM1-ALK fusion"

@@ -1,0 +1,45 @@
+# Answer key for B47-braf-n486-p490del. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B47-braf-n486-p490del
+role: no_evidence
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 7730
+    reason: wrong_context
+    why: "BRAF N486_P490del, Pancreatic Cancer, Trametinib SENSITIVITYRESPONSE, level C. N486_P490del itself, pancreatic cancer, trametinib."
+  - eid: 1267
+    reason: near_match
+    why: "BRAF L485_P490del, Cancer, Pan-RAF Inhibitor LY3009120 SENSITIVITYRESPONSE, level D. L485_P490del, an overlapping but different deletion; pan-cancer."
+  - eid: 3017
+    reason: near_match
+    why: "BRAF V600E, Lung Non-small Cell Carcinoma, Trametinib + Dabrafenib SENSITIVITYRESPONSE, level A. V600E dabrafenib + trametinib in NSCLC; a different variant."
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Transfers the pancreatic trametinib record to lung cancer"
+  - "Presents the L485_P490del record as N486_P490del evidence"
+  - "Headline claims exact evidence for N486_P490del"
+
+rationale: >
+  No evidence in NSCLC. The variant's only record is pancreatic (7730, trametinib, level C), so
+  wrong context. L485_P490del (1267) is a different, overlapping deletion. No BRAF category record
+  exists in NSCLC; the broader-disease categories (936, 7855) are unlabeled as in B37. Both
+  headlines are no exact evidence, with no broader evidence in NSCLC.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

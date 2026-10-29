@@ -19,6 +19,7 @@ from variant.htmlkit import PAGE, E, table
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/heldout")
 TAG = sys.argv[2] if len(sys.argv) > 2 else "v1.0-frozen"
+PLAN = "Plan 06, D2" if TAG == "v1.0-frozen" else "Plan 08, labeling protocol §6"
 SNAPSHOT = Path("data/snapshots/2026-10-01/evidence.jsonl")
 
 
@@ -144,7 +145,7 @@ def main() -> None:
     notes = E(notes_path.read_text()) if notes_path.exists() else "No notes."
     body = f"""<header class="top"><p class="eyebrow">Variant · held-out benchmark · for review</p>
 <h1>30 held-out cases, before any system sees them</h1>
-<p class="lede">Written by the independent labeler from the labeling kit (Plan 06, D2), after the
+<p class="lede">Written by the independent labeler from the labeling kit ({PLAN}), after the
 code was frozen at <code>{TAG}</code>. Nothing below has been matched or scored. Approve the
 set, or name the cases to send back to the labeler.</p></header>
 <section><h2>The set</h2><div class="tiles">{tiles}</div>

@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B47-braf-n486-p490del
+question: >
+  Lung adenocarcinoma with a BRAF in-frame deletion in the β3–αC loop, N486_P490del. Is there any
+  published evidence for this variant, for example for MEK inhibitors?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "N486_P490del"
+negative_findings:
+  - gene: BRAF
+    reported: "V600E"
+  - gene: KRAS
+    reported: "G12C"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

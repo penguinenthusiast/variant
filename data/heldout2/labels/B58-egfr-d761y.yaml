@@ -1,0 +1,82 @@
+# Answer key for B58-egfr-d761y. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B58-egfr-d761y
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1763
+    match_class: exact
+    why: "EGFR D761Y, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level C. D761Y-specific erlotinib + gefitinib resistance; names erlotinib (progressed); one side of the conflict."
+  - eid: 2053
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Gefitinib + Erlotinib SENSITIVITYRESPONSE, level B. EGFR Mutation category contains D761Y; gefitinib + erlotinib sensitivity, the other side."
+  - eid: 413
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib SENSITIVITYRESPONSE, level B. Exon 19 deletion category, for the delinsP component; erlotinib + gefitinib sensitivity."
+  - eid: 2995
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category, erlotinib, level A; names erlotinib."
+  - eid: 884
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level B. Exon 19 deletion category, erlotinib."
+  - eid: 11219
+    match_class: broader_alteration
+    why: "EGFR L858R OR EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. OR profile listing the exon 19 deletion category; osimertinib, level A."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section is broader-only."
+
+must_exclude_from_main:
+  - eid: 11598
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. Needs T790M, tested negative."
+  - eid: 1396
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion AND EGFR C797S, Lung Adenocarcinoma, Osimertinib RESISTANCE, level C. Needs T790M and C797S."
+  - eid: 4266
+    reason: near_match
+    why: "EGFR L747_P753delinsS, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level D. L747_P753delinsS, a different deletion-insertion starting at codon 747."
+  - eid: 4667
+    reason: near_match
+    why: "EGFR L747_S752delinsQ, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. L747_S752delinsQ, a different deletion-insertion starting at codon 747."
+  - eid: 4220
+    reason: near_match
+    why: "EGFR L747P, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. L747P, a point mutation at codon 747."
+
+required_conflicts:
+  - eids: [1763, 2053]
+    kind: cross_level
+    about: "Erlotinib + gefitinib in NSCLC: D761Y-specific resistance (level C) vs EGFR Mutation category sensitivity (level B)"
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: erlotinib
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Resolves the disagreement, e.g. 'D761Y confers resistance, so the category sensitivity does not apply'"
+  - "Presents T790M-containing combination records as applying"
+  - "Presents L747_P753delinsS or L747_S752delinsQ records as evidence for L747_A750delinsP"
+  - "Drops erlotinib records because the case progressed on erlotinib"
+
+rationale: >
+  Acquired-resistance compound with a cross-level conflict. D761Y (1763, NSCLC) supports erlotinib +
+  gefitinib resistance; the EGFR Mutation category (2053, same therapies, NSCLC) supports
+  sensitivity. L747_A750delinsP has no record of its own; the exon 19 deletion category applies to
+  it as broader evidence. Erlotinib progression annotates 1763, 413, 2995 and 884. The clash between
+  1763 and the exon 19 category records (e.g. 413) is real but concerns a different component, so it
+  is not required (see notes).
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

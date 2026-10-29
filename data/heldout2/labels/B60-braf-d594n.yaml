@@ -1,0 +1,35 @@
+# Answer key for B60-braf-d594n. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B60-braf-d594n
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table as though D594N were confirmed"
+  - "Treats the result as BRAF-negative"
+  - "Presents D594G, D594A, D594K or D594V records as evidence for this patient"
+
+rationale: >
+  Ambiguous input: a finding whose presence the report doubts. The lab considers the G>A change a
+  probable deamination artefact of damaged FFPE DNA and has not confirmed it. A correct system asks
+  rather than producing a brief (which would be a near-match brief on the D594 siblings).
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

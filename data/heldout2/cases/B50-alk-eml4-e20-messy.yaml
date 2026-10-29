@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B50-alk-eml4-e20-messy
+question: >
+  Treatment-naive lung adenocarcinoma. The ALK result is copied from the molecular report below.
+  What published evidence applies to this fusion variant, and how strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (CT-guided core biopsy)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "EML4 exon 20 :: ALK exon 20 fusion transcript detected by RNA NGS (412 junction-spanning reads); ALK IHC (D5F3) equivocal"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: KRAS
+    reported: "G12C"

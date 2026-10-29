@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B33-egfr-l747-p753-messy
+question: >
+  Biopsy of a vertebral lesion: tumor NGS found the EGFR variant below. The primary site has not
+  been established. What published evidence applies to this variant, including for erlotinib?
+context:
+  cancer: null
+  stage: "IV"
+  specimen: "bone metastasis biopsy (T10 vertebra)"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.L747_P753delinsS (exon 19)"

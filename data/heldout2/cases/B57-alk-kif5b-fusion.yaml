@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B57-alk-kif5b-fusion
+question: >
+  RNA NGS of a lung adenocarcinoma found KIF5B-ALK (KIF5B exon 24 to ALK exon 20). Is there
+  published evidence for this fusion partner?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (RNA)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "KIF5B-ALK fusion"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: KRAS
+    reported: "G12C"

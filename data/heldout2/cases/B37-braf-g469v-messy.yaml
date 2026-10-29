@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B37-braf-g469v-messy
+question: >
+  Treatment-naive lung adenocarcinoma with BRAF p.Gly469Val on tissue NGS. What published evidence
+  applies to this variant, for example for BRAF or MEK inhibitors?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "p.Gly469Val"
+negative_findings:
+  - gene: BRAF
+    reported: "V600E"
+  - gene: KRAS
+    reported: "G12C"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

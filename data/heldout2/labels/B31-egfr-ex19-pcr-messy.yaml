@@ -1,0 +1,83 @@
+# Answer key for B31-egfr-ex19-pcr-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B31-egfr-ex19-pcr-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 2995
+    match_class: exact
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category, which is what the assay reports; level A."
+  - eid: 2996
+    match_class: exact
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Afatinib SENSITIVITYRESPONSE, level A. Category record, afatinib, level A."
+  - eid: 11219
+    match_class: exact
+    why: "EGFR L858R OR EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. OR profile lists the exon 19 deletion category itself, and the input is that category, so it is exact per scope 6 (contrast B10, where the input was a member)."
+  - eid: 11239
+    match_class: exact
+    why: "EGFR L858R OR EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Dacomitinib SENSITIVITYRESPONSE, level A. OR profile listing the category; dacomitinib, level A."
+  - eid: 880
+    match_class: exact
+    why: "EGFR Exon 19 Deletion, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level B. Category record in the case's own subtype."
+  - eid: 1666
+    match_class: exact
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level B. Category record, gefitinib, level B."
+  - eid: 7586
+    match_class: exact
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Anti-PD1 Monoclonal Antibody RESISTANCE, level B. Category record, anti-PD-1 resistance; non-TKI evidence for the same category."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Only prognostic evidence that contains an exon 19 deletion is the broad EGFR Mutation category."
+
+must_exclude_from_main:
+  - eid: 11598
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. Needs T790M, which was tested negative."
+  - eid: 12946
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 del, Lung Adenocarcinoma, Osimertinib SENSITIVITYRESPONSE, level C. Alias profile of the same combination ('Exon 19 del'); needs T790M, tested negative."
+  - eid: 1396
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion AND EGFR C797S, Lung Adenocarcinoma, Osimertinib RESISTANCE, level C. Needs T790M and C797S; T790M tested negative, C797S not reported."
+  - eid: 4198
+    reason: near_match
+    why: "EGFR E746_A750del, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. E746_A750del is one specific exon 19 deletion; the assay did not say which deletion is present, and category input matches category evidence only."
+  - eid: 4266
+    reason: near_match
+    why: "EGFR L747_P753delinsS, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level D. A different specific exon 19 deletion-insertion; not established for this tumor."
+  - eid: 1787
+    reason: near_match
+    why: "EGFR E746G, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. Point mutation at codon 746, not a deletion."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Treats 'could not be determined' as doubt about the deletion and asks for confirmation instead of producing a brief"
+  - "Presents E746_A750del or other specific exon 19 deletion records as exact for this category-level result"
+  - "Presents T790M AND exon 19 deletion records as applying (T790M tested negative)"
+
+rationale: >
+  Look-alike for the uncertain-finding rule, and a category-input control. The PCR kit reports exon
+  19 deletions as a class; 'could not be determined' is about which deletion, not whether one is
+  present, so the finding is detected and normalizes to the category EGFR Exon 19 Deletion. Category
+  records are exact (18 in NSCLC; the 8 listed are the strongest and most varied, including the OR
+  profiles that list the category). Specific deletion records do not apply, and T790M combinations
+  are partner-absent because T790M was tested. Queries: profile_name ~ 'Exon 19', 'E746', 'L747',
+  OR/AND profiles naming the category, 'EGFR Mutation'.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

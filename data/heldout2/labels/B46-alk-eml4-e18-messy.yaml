@@ -1,0 +1,75 @@
+# Answer key for B46-alk-eml4-e18-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B46-alk-eml4-e18-messy
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1207
+    match_class: broader_alteration
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. Partner-level EML4::ALK Fusion contains the e18::e20 breakpoint."
+  - eid: 262
+    match_class: broader_alteration
+    why: "EML4::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. Partner-level, case's subtype."
+  - eid: 1332
+    match_class: broader_alteration
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level D. Partner-level, lorlatinib."
+  - eid: 1187
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic v::ALK Fusion, crizotinib, level A."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic, alectinib, level A."
+  - eid: 7285
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level A. Partner-agnostic, ceritinib, level A."
+  - eid: 11121
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Brigatinib SENSITIVITYRESPONSE, level A. Partner-agnostic, brigatinib, level A."
+
+must_exclude_from_main:
+  - eid: 1193
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. e6::e20 (variant 3), a different breakpoint."
+  - eid: 1197
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. e6::e20, the side of the variant-3 crizotinib disagreement that does not support sensitivity."
+  - eid: 1189
+    reason: near_match
+    why: "EML4::ALK e20::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. e20::e20 (variant 2), a different breakpoint."
+  - eid: 1190
+    reason: near_match
+    why: "EML4::ALK e2::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level E. e2::e20, a different breakpoint."
+  - eid: 766
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK Amplification, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level C. Needs ALK amplification, not reported."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents e6::e20, e20::e20 or e2::e20 records as evidence for the exon 18 breakpoint"
+  - "Reports the variant-3 crizotinib disagreement as applying to this fusion"
+  - "Headline claims exact evidence for this breakpoint"
+
+rationale: >
+  Near match at the breakpoint level. EML4 exon 18 to ALK exon 20 (sometimes called variant 5') has
+  no record. Other breakpoints (e6::e20, e20::e20, e2::e20) are near matches; EML4::ALK Fusion and
+  v::ALK Fusion are broader categories (breakpoint hierarchy as in set 1, judgment 10), so the
+  predictive headline is no exact evidence despite many level-A partner-agnostic records.
+  Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

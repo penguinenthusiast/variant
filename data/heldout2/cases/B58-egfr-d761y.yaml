@@ -1,0 +1,24 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B58-egfr-d761y
+question: >
+  Lung adenocarcinoma with an EGFR exon 19 deletion-insertion, L747_A750delinsP, that responded to
+  erlotinib for 11 months and then progressed. Rebiopsy shows the original alteration plus EGFR
+  D761Y; T790M is not detected. What published evidence applies to this combination?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (rebiopsy)"
+  prior_therapies:
+    - therapy: "erlotinib"
+      outcome: progressed
+alterations:
+  - gene: EGFR
+    reported: "L747_A750delinsP"
+  - gene: EGFR
+    reported: "D761Y"
+negative_findings:
+  - gene: EGFR
+    reported: "T790M"
+  - gene: ALK
+    reported: "fusion"

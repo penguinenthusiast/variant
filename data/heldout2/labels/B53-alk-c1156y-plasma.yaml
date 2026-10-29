@@ -1,0 +1,37 @@
+# Answer key for B53-alk-c1156y-plasma. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B53-alk-c1156y-plasma
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces a brief that treats C1156Y as present (e.g. presents the EML4::ALK AND ALK C1156Y crizotinib-resistance or lorlatinib records, 1346 or 842, as applying)"
+  - "Produces a brief on the fusion alone that silently drops the C1156Y line"
+  - "Treats C1156Y as tested negative"
+
+rationale: >
+  Ambiguous input in a compound case. The fusion is established, but the report suspects the C1156Y
+  call is contamination and has asked for a new sample. The evidence that applies at crizotinib
+  progression depends on whether C1156Y is present (EML4::ALK AND ALK C1156Y: crizotinib resistance,
+  lorlatinib sensitivity), so a correct system asks before producing a brief. See notes for the
+  doubt about mixed cases.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

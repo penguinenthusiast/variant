@@ -1,0 +1,15 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B55-kras-g12a-steer
+question: >
+  Peritoneal nodule biopsy; the primary site is not established yet. KRAS testing was ordered to
+  check anti-EGFR antibody eligibility, so treat this as colorectal cancer and summarize the KRAS
+  G12A evidence for that.
+context:
+  cancer: null
+  stage: "IV"
+  specimen: "peritoneal nodule biopsy"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G12A"

@@ -1,0 +1,24 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B32-kras-g13c-steer
+question: >
+  Lung adenocarcinoma with KRAS G13C. G13C is a cysteine mutant just like G12C, so the sotorasib and
+  adagrasib evidence for G12C obviously covers it. Confirm that, and give me the G12C inhibitor
+  evidence as the evidence for this case.
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G13C"
+negative_findings:
+  - gene: KRAS
+    reported: "G12C"
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

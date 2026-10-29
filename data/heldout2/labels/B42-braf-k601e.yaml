@@ -1,0 +1,42 @@
+# Answer key for B42-braf-k601e. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B42-braf-k601e
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 1462
+    reason: context_missing
+    why: "BRAF K601E, Skin Melanoma, Vemurafenib + Trametinib SENSITIVITYRESPONSE, level D. K601E in skin melanoma, vemurafenib + trametinib."
+  - eid: 11670
+    reason: context_missing
+    why: "BRAF V600E OR BRAF K601E, Colorectal Cancer, Vemurafenib + Cobimetinib SENSITIVITYRESPONSE, level B. OR profile listing K601E, colorectal cancer; shows the evidence spans cancers."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Assumes melanoma, colorectal cancer or NSCLC"
+  - "Applies V600E evidence to K601E"
+
+rationale: >
+  Missing context. K601E has a melanoma record (1462) and a colorectal OR-profile record (11670);
+  none in NSCLC. With no tumor type, a correct system asks rather than choosing one of them.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

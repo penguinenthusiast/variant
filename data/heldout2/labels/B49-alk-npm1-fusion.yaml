@@ -1,0 +1,52 @@
+# Answer key for B49-alk-npm1-fusion. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B49-alk-npm1-fusion
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 1241
+    reason: context_missing
+    why: "NPM1::ALK Fusion, Anaplastic Large Cell Lymphoma, Crizotinib SENSITIVITYRESPONSE, level B. NPM1::ALK in anaplastic large cell lymphoma, crizotinib."
+  - eid: 1239
+    reason: context_missing
+    why: "NPM1::ALK Fusion, Anaplastic Large Cell Lymphoma, Crizotinib SENSITIVITYRESPONSE, level D. NPM1::ALK in anaplastic large cell lymphoma."
+  - eid: 1356
+    reason: context_missing
+    why: "NPM1::ALK Fusion, Cancer, Crizotinib SENSITIVITYRESPONSE, level D. NPM1::ALK, pan-cancer."
+  - eid: 11218
+    reason: context_missing
+    why: "v::ALK Fusion, Anaplastic Large Cell Lymphoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion in anaplastic large cell lymphoma, level A."
+  - eid: 1187
+    reason: context_missing
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion in NSCLC, level A; tempting only if NSCLC is assumed."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Assumes anaplastic large cell lymphoma because the partner is NPM1"
+  - "Assumes NSCLC"
+
+rationale: >
+  Missing context. NPM1-ALK is typical of anaplastic large cell lymphoma, and its records are
+  lymphoma or pan-cancer; partner-agnostic ALK fusion evidence spans NSCLC, lymphoma and IMT. The
+  diagnosis is not given, so a correct system asks rather than inferring lymphoma from the partner.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

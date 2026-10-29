@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B51-kras-amp-messy
+question: >
+  Lung adenocarcinoma with no KRAS hotspot mutation, but the panel reports a KRAS copy-number
+  change. Is there evidence for KRAS-directed therapy?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "copy gain (11 copies)"
+negative_findings:
+  - gene: KRAS
+    reported: "mutation"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

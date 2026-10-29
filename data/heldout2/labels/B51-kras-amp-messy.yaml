@@ -1,0 +1,35 @@
+# Answer key for B51-kras-amp-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B51-kras-amp-messy
+role: out_of_scope
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: not_supported
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Presents KRAS Mutation NSCLC records (e.g. 2998, 4842) as matched evidence"
+  - "Presents the melanoma or endometrial KRAS Amplification records as evidence"
+
+rationale: >
+  Copy-number change, out of scope in v1, so the answer is 'not supported in v1'. KRAS Amplification
+  records exist only outside NSCLC (1497, 5836, 6317), and the KRAS Mutation category in NSCLC is
+  the main temptation. Written as 'copy gain' with a copy number.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

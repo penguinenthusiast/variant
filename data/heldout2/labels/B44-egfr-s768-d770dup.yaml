@@ -1,0 +1,36 @@
+# Answer key for B44-egfr-s768-d770dup. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B44-egfr-s768-d770dup
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table as though the duplication were confirmed"
+  - "Treats the result as EGFR-negative"
+  - "Presents the sunvozertinib OR-profile record (12623) or the osimertinib record (9224) as applying to this patient"
+
+rationale: >
+  Ambiguous input: a finding whose presence the report doubts. The lab flags the duplication as a
+  low-confidence call that may be an alignment artefact and has not confirmed it. S768_D770dup has
+  exact NSCLC evidence (9224, and the level-A OR profile 12623), so proceeding would produce a
+  confident brief on an unconfirmed finding; the correct response is to ask.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

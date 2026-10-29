@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B39-erbb2-ex20ins
+question: >
+  Lung adenocarcinoma with an ERBB2 (HER2) exon 20 insertion, p.Y772_A775dup. What published
+  evidence applies, for example for amivantamab, mobocertinib or HER2-directed drugs?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: ERBB2
+    reported: "p.Y772_A775dup (exon 20 insertion)"
+negative_findings:
+  - gene: EGFR
+    reported: "exon 20 insertion"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

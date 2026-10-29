@@ -1,0 +1,18 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B53-alk-c1156y-plasma
+question: >
+  EML4-ALK positive lung adenocarcinoma, now progressing on crizotinib. The ALK lines of the plasma
+  NGS report are copied below as written. What published evidence applies, and how strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "plasma ctDNA"
+  prior_therapies:
+    - therapy: "crizotinib"
+      outcome: progressed
+alterations:
+  - gene: ALK
+    reported: "EML4-ALK fusion (known from diagnostic tissue)"
+  - gene: ALK
+    reported: "C1156Y: indeterminate. The same variant was seen at a similar level in another patient's sample on this run; cross-sample contamination is suspected and a repeat draw is requested."

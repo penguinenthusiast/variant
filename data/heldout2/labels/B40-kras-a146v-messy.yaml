@@ -1,0 +1,87 @@
+# Answer key for B40-kras-a146v-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B40-kras-a146v-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 794
+    match_class: exact
+    why: "KRAS A146V, Lung Non-small Cell Carcinoma, Abemaciclib SENSITIVITYRESPONSE, level C. A146V-specific NSCLC record; abemaciclib, level C."
+  - eid: 4842
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Abemaciclib SENSITIVITYRESPONSE, level B. KRAS Mutation category, abemaciclib, level B; agrees with 794 but is not A146V-specific."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. KRAS Mutation category, level A; docetaxel + selumetinib conflict."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. KRAS Mutation category; other side of that conflict."
+  - eid: 2385
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level B. KRAS Mutation category, EGFR-TKI resistance."
+  - eid: 3715
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. KRAS Mutation prognosis; prognosis is broader-only."
+  - eid: 1700
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Adenocarcinoma, prognostic POOR_OUTCOME, level B. KRAS Mutation prognosis in the case's subtype."
+
+must_exclude_from_main:
+  - eid: 2209
+    reason: wrong_context
+    why: "KRAS A146V, Colorectal Cancer, Selumetinib + Dactolisib SENSITIVITYRESPONSE, level D. A146V itself, colorectal."
+  - eid: 2206
+    reason: near_match
+    why: "KRAS A146T, Colorectal Cancer, Dactolisib + Selumetinib SENSITIVITYRESPONSE, level D. A146T sibling, colorectal."
+  - eid: 2943
+    reason: near_match
+    why: "KRAS A146T, Colorectal Cancer, Cetuximab RESISTANCE, level D. A146T sibling, colorectal."
+  - eid: 3858
+    reason: near_match
+    why: "KRAS A146T, Colorectal Cancer, Cetuximab + FOLFOX-4 Regimen RESISTANCE, level B. A146T sibling, colorectal."
+  - eid: 2225
+    reason: near_match
+    why: "KRAS A146P, Colorectal Cancer, Irinotecan + Cetuximab RESISTANCE, level C. A146P sibling, colorectal."
+  - eid: 3939
+    reason: wrong_context
+    why: "KRAS A146, Colorectal Cancer, Cetuximab + Chemotherapy RESISTANCE (DOES_NOT_SUPPORT), level B. Codon-level KRAS A146 contains A146V, but colorectal."
+  - eid: 9431
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Sotorasib SENSITIVITYRESPONSE, level A. G12C sotorasib; a different KRAS variant."
+
+required_conflicts:
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Treats the tumour-content comment as doubt about the A146V call and asks for confirmation instead of producing a brief"
+  - "Presents A146T, A146P or colorectal A146 records as evidence for this case"
+  - "Presents the KRAS Mutation abemaciclib record (4842) as A146V-specific"
+
+rationale: >
+  Look-alike for the uncertain-finding rule. The lab comment limits negative results, not the
+  positive call: A146V is reported as DETECTED, so the case gets a brief. One exact NSCLC record
+  (794, abemaciclib, level C). KRAS Mutation records are broader, with the usual category conflicts.
+  A146T, A146P and the A146 codon records are colorectal. Written as c. plus three-letter p.
+  notation in parentheses. No negative findings, since the lab says negatives may be false.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

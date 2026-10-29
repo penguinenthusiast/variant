@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B44-egfr-s768-d770dup
+question: >
+  Tissue NGS on a lung adenocarcinoma; the EGFR line of the report is copied below exactly as
+  written. What published evidence applies, and how strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (surgical biopsy)"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.S768_D770dup: low-confidence call in a repetitive stretch of exon 20; alignment artefact suspected, orthogonal confirmation pending"

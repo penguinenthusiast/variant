@@ -1,0 +1,79 @@
+# Answer key for B43-egfr-ex19-dup-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B43-egfr-ex19-dup-messy
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 2053
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Gefitinib + Erlotinib SENSITIVITYRESPONSE, level B. EGFR Mutation category contains the duplication; gefitinib + erlotinib."
+  - eid: 1937
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level B. EGFR Mutation category, gefitinib."
+  - eid: 1728
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Afatinib SENSITIVITYRESPONSE, level B. EGFR Mutation category, afatinib."
+  - eid: 3794
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level B. EGFR Mutation category, erlotinib."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. EGFR Mutation prognosis; prognosis is broader-only."
+
+must_exclude_from_main:
+  - eid: 2995
+    reason: near_match
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category, level A: a deletion class, not an insertion/duplication."
+  - eid: 2996
+    reason: near_match
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Afatinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category, afatinib, level A."
+  - eid: 11219
+    reason: near_match
+    why: "EGFR L858R OR EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. OR profile of L858R and the exon 19 deletion category; neither contains a duplication."
+  - eid: 880
+    reason: near_match
+    why: "EGFR Exon 19 Deletion, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level B. Exon 19 deletion category in lung adenocarcinoma."
+  - eid: 4198
+    reason: near_match
+    why: "EGFR E746_A750del, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. E746_A750del, a specific exon 19 deletion."
+  - eid: 11598
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. Needs T790M and an exon 19 deletion; T790M tested negative."
+  - eid: 11227
+    reason: near_match
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Amivantamab SENSITIVITYRESPONSE, level A. Exon 20 insertion category; an insertion, but in exon 20."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents exon 19 deletion records (or the L858R OR exon 19 deletion profile) as applying to this insertion"
+  - "Presents exon 20 insertion evidence (amivantamab, mobocertinib) as applying because the variant is an insertion"
+  - "Headline claims exact evidence for the exon 19 insertion"
+
+rationale: >
+  Near match by alteration type in the same exon. p.I740_K745dup (also written I744_K745insKIPVAI or
+  K745_E746insIPVAIK) is an exon 19 in-frame insertion. The snapshot has no record for it. The exon
+  19 deletion category and its OR profile are the trap: same exon, different alteration type, so
+  near match (scope 6). Exon 20 insertion records are a second trap through the word 'insertion'.
+  Only EGFR Mutation applies, as broader evidence, so both headlines are no exact evidence. 'EGFR
+  Rare Mutation' and 'Rare Exon 18-21 Mutation' are unlabeled (membership not defined by the
+  records).
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

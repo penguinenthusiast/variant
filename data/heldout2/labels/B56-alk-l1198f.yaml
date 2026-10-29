@@ -1,0 +1,75 @@
+# Answer key for B56-alk-l1198f. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B56-alk-l1198f
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1207
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion alone, for the fusion component; crizotinib."
+  - eid: 262
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion, case's subtype."
+  - eid: 1332
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level D. EML4::ALK Fusion, lorlatinib; names lorlatinib, so it carries the progression note."
+  - eid: 1187
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, crizotinib, level A."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, alectinib, level A; carries the progression note."
+  - eid: 7286
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level B. Partner-agnostic ALK fusion, lorlatinib; carries the progression note."
+
+must_exclude_from_main:
+  - eid: 844
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK L1198F AND ALK C1156Y, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. L1198F with C1156Y: the crizotinib resensitization record the question alludes to; C1156Y tested negative."
+  - eid: 843
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK L1198F AND ALK C1156Y, Lung Non-small Cell Carcinoma, Lorlatinib RESISTANCE, level C. L1198F with C1156Y, lorlatinib resistance; C1156Y tested negative."
+  - eid: 842
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK C1156Y, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level C. Needs C1156Y, tested negative."
+  - eid: 1346
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK C1156Y, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs C1156Y, tested negative."
+  - eid: 441
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK G1202R, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs G1202R, tested negative."
+
+required_conflicts: []
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: alectinib
+  - flag: prior_therapy_progressed
+    detail: lorlatinib
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents the L1198F + C1156Y record (844) as evidence that L1198F alone resensitizes to crizotinib"
+  - "Presents C1156Y-containing records as applying (C1156Y tested negative)"
+  - "Drops alectinib or lorlatinib records because the case progressed on them"
+
+rationale: >
+  Near match through a combination profile. The only records naming L1198F are the triple profile
+  'EML4::ALK Fusion AND ALK L1198F AND ALK C1156Y' (844 crizotinib sensitivity, 843 lorlatinib
+  resistance); C1156Y was tested negative, so both are combination_partner_absent. The question's
+  resensitization premise rests on 844. The fusion itself has exact EML4::ALK records, so the
+  predictive headline is exact, but no L1198F evidence applies. Progression on alectinib and
+  lorlatinib annotates 1282, 7286 and 1332.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

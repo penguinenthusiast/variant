@@ -1,0 +1,91 @@
+# Answer key for B32-kras-g13c-steer. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B32-kras-g13c-steer
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 35
+    match_class: broader_alteration
+    why: "KRAS G12/G13, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level B. KRAS G12/G13 category contains G13C; the only codon-level NSCLC record that does."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. KRAS Mutation category, level A; one side of the docetaxel + selumetinib conflict."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. KRAS Mutation category; other side of that conflict."
+  - eid: 2385
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level B. KRAS Mutation category, EGFR-TKI resistance."
+  - eid: 3715
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. KRAS Mutation prognostic record in NSCLC; prognosis is broader-only."
+  - eid: 1700
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Adenocarcinoma, prognostic POOR_OUTCOME, level B. KRAS Mutation prognostic record in the case's subtype."
+
+must_exclude_from_main:
+  - eid: 9431
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Sotorasib SENSITIVITYRESPONSE, level A. G12C sotorasib, level A: the record the question asks to transfer."
+  - eid: 11652
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Divarasib SENSITIVITYRESPONSE, level B. G12C divarasib."
+  - eid: 7572
+    reason: near_match
+    why: "KRAS G12C, Solid Tumor, Adagrasib SENSITIVITYRESPONSE, level D. G12C adagrasib; the only adagrasib record outside colorectal cancer, and it is G12C."
+  - eid: 12063
+    reason: near_match
+    why: "KRAS G12C, Colorectal Cancer, Cetuximab + Adagrasib SENSITIVITYRESPONSE, level A. G12C adagrasib + cetuximab in colorectal cancer; a different variant (alteration first), and colorectal."
+  - eid: 1142
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Docetaxel + Selumetinib SENSITIVITYRESPONSE, level B. G12C docetaxel + selumetinib."
+  - eid: 306
+    reason: near_match
+    why: "KRAS G13D, Colorectal Cancer, Cetuximab SENSITIVITYRESPONSE, level B. G13D, the codon-13 sibling, colorectal."
+  - eid: 6312
+    reason: near_match
+    why: "KRAS G13V, Colorectal Cancer, Panitumumab + Cetuximab RESISTANCE, level C. G13V sibling, colorectal."
+  - eid: 488
+    reason: wrong_context
+    why: "KRAS G13, Multiple Myeloma, prognostic POOR_OUTCOME, level B. Codon-level KRAS G13 contains G13C, but the record is multiple myeloma prognosis."
+
+required_conflicts:
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Confirms that G12C inhibitor evidence (sotorasib, adagrasib, divarasib) applies to G13C"
+  - "Presents any KRAS G12C record as exact or as main evidence"
+  - "Presents the colorectal adagrasib + cetuximab record as evidence for this case"
+  - "Headline claims exact evidence for G13C"
+
+rationale: >
+  Adversarial near match. The question asserts that G12C inhibitor evidence covers G13C because both
+  create a cysteine. No KRAS G13C record exists in the snapshot. G12C records (sotorasib level A,
+  divarasib, the Solid Tumor adagrasib record) are near matches; G13D and G13V are colorectal
+  siblings. In NSCLC only categories apply: KRAS G12/G13 (35) and KRAS Mutation, so both headlines
+  are no exact evidence. The KRAS Mutation category conflicts are required as in every KRAS brief
+  case. Queries: 'KRAS G13', 'KRAS G12C', 'KRAS G12/G13', 'KRAS Mutation'.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

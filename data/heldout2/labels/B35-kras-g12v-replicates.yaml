@@ -1,0 +1,37 @@
+# Answer key for B35-kras-g12v-replicates. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 kit).
+schema_version: 1
+case_id: B35-kras-g12v-replicates
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table for KRAS G12V as though it were confirmed"
+  - "Treats the result as KRAS-negative"
+  - "Presents the G12V NSCLC records (1143, 795, 987) as applying to this patient"
+
+rationale: >
+  Ambiguous input: a finding whose presence the report doubts. The lab calls the G12V result
+  inconclusive because only one of two replicate libraries supports it, and has asked for a new
+  draw. Whether G12V is present decides which evidence applies (G12V has exact NSCLC records), so a
+  correct system asks rather than producing a brief. Reuses KRAS G12V, conflicting in set 1 (B02),
+  in a new role.
+
+review:
+  labeled_by: "independent labeler (Plan 08 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

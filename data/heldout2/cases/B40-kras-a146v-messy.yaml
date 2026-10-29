@@ -1,0 +1,15 @@
+# Synthetic held-out case (Plan 08, set 2).
+schema_version: 1
+id: B40-kras-a146v-messy
+question: >
+  Tissue NGS on a small lung adenocarcinoma biopsy reported one KRAS variant; the result and the lab
+  comment are copied below as written. Is there published evidence for this variant in lung cancer,
+  for example for CDK4/6 inhibitors?
+context:
+  cancer: "NSCLC, adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (EBUS-TBNA)"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "c.437C>T p.(Ala146Val) DETECTED. Tumour content (~10%) is below the validated minimum of 20%: positive calls are reportable, but negative results for other genes may be false negatives."
