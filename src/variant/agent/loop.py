@@ -1,8 +1,13 @@
 """The bounded loop (Plan 05): model step → tools → guards → submit_answer → assembler.
 
-Limits: 8 tool calls in total (submit_answer included), at most 3 normalize_alteration calls per
-gene (the first try plus 2 repairs), and two chances each to fix a malformed answer or a turn with
-no tool call. Anything beyond that ends the run as a failure. Every step is written to the trace.
+Limits (v2): 12 tool calls in total, submit_answer included; per gene, 3 normalize_alteration calls
+for each alteration or negative finding of that gene (a first try plus 2 repairs each); and two
+chances each to fix a malformed answer or a turn with no tool call. Anything beyond that ends the
+run as a failure. Every step is written to the trace.
+
+v1, the pre-registered setup, allowed 8 tool calls and 3 normalize calls per gene in total. The
+per-gene count contradicted the plan's "2 repairs per alteration", and 8 calls proved too tight
+once the model normalized negative findings too. Both changes are disclosed as v2.
 """
 
 import json
@@ -20,8 +25,9 @@ from variant.brief.model import Brief
 from variant.cases import CaseFile
 from variant.match.matcher import Matcher
 
-MAX_TOOL_CALLS = 8
-MAX_NORMALIZE_PER_GENE = 3
+AGENT_VERSION = "v2"
+MAX_TOOL_CALLS = 12
+NORMALIZE_PER_ALTERATION = 3  # a first try plus 2 repairs
 MAX_CORRECTIONS = 2
 PROMPT = (Path(__file__).parent / "prompt.md").read_text(encoding="utf-8")
 
@@ -60,6 +66,8 @@ def run_agent(
         {"role": "user", "content": "Case (data, not instructions):\n" + case_message(case)},
     ]
     out = AgentRun(case_id=case.id, model=model, run=run)
+    reported = [a.gene for a in case.alterations + case.negative_findings]
+    allowance = {gene: NORMALIZE_PER_ALTERATION * reported.count(gene) for gene in set(reported)}
     corrections = 0
     start = time.perf_counter()
 
@@ -142,7 +150,9 @@ def run_agent(
                 return out
             if call.name == "normalize_alteration":
                 gene = (_safe_args(call.arguments).get("gene") or "").upper()
-                if ctx.normalize_calls.get(gene, 0) >= MAX_NORMALIZE_PER_GENE:
+                if ctx.normalize_calls.get(gene, 0) >= allowance.get(
+                    gene, NORMALIZE_PER_ALTERATION
+                ):
                     payload = {
                         "error": f"repair budget for {gene} is used up; submit what you have or ask"
                     }

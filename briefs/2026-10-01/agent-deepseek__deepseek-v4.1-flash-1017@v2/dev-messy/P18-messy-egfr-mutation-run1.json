@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "case_id": "P18-messy-egfr-mutation",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "EGFR EGFR mutation · cannot normalize",
+ "message": "The reported alteration \"EGFR mutation\" does not specify a protein change, so it cannot be matched to a CIViC variant record without guessing. Which EGFR alteration was found in this tumor (for example a specific substitution such as L858R or T790M, an exon 19 deletion, or an exon 20 insertion)?",
+ "summary": {
+  "question": "Tumor sequencing of a lung adenocarcinoma reports an EGFR mutation. What published evidence applies, and how strong is it?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "Specific EGFR protein change in the tumor"
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "EGFR EGFR mutation · cannot normalize",
+  "Specific EGFR protein change in the tumor",
+  "The reported alteration \"EGFR mutation\" does not specify a protein change, so it cannot be matched to a CIViC variant record without guessing. Which EGFR alteration was found in this tumor (for example a specific substitution such as L858R or T790M, an exon 19 deletion, or an exon 20 insertion)?"
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

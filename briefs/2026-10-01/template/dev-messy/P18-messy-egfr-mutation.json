@@ -6,7 +6,7 @@
  "title": "EGFR EGFR mutation · cannot normalize",
  "message": "'EGFR mutation': not a protein change this parser understands: 'mutation'",
  "summary": {
-  "question": "Sequencing found an EGFR exon 20 insertion, p.Ala763_Tyr764insPheGlnGluAla, in a lung adenocarcinoma. What published evidence applies to this specific insertion, and how does it compare with evidence for exon 20 insertions in general?",
+  "question": "Tumor sequencing of a lung adenocarcinoma reports an EGFR mutation. What published evidence applies, and how strong is it?",
   "cancer": "lung adenocarcinoma",
   "disease": null,
   "stage": "IV",

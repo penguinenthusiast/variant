@@ -1,0 +1,20 @@
+{
+ "content": "Cancer normalized. Both alterations failed; retrying with the researcher's annotations removed (DNA notation in brackets, trailing \"+\").\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a9abcf0ab430c269",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-bfe782707fa34cf9",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  }
+ ],
+ "prompt_tokens": 2906,
+ "completion_tokens": 138,
+ "cost_usd": 0.00012406,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

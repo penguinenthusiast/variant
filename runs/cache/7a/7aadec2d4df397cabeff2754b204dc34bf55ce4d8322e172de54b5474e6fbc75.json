@@ -1,0 +1,20 @@
+{
+ "content": "Both alterations failed with annotations attached. I'll retry after removing the annotations the researcher added (allowed by the rules).\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-87ca33840c972416",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a53c88194b5cdf48",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  }
+ ],
+ "prompt_tokens": 2908,
+ "completion_tokens": 138,
+ "cost_usd": 0.00012422,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

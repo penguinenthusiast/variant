@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-acfe4b14e50910c7",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-ab9bc5df3a36a6f2",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a888581d707aa138",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2578,
+ "completion_tokens": 195,
+ "cost_usd": 0.00031349,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

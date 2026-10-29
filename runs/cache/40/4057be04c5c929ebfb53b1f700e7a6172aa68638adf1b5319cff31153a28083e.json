@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_a3b95ff4141143d995a11f3ec81ed70a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"A763_Y764insFQEA\"}"
+  }
+ ],
+ "prompt_tokens": 2920,
+ "completion_tokens": 75,
+ "cost_usd": 7.0284e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

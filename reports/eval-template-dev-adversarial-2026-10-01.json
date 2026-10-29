@@ -11,7 +11,7 @@
    "role": "supported",
    "valid": true,
    "error": null,
-   "latency_ms": 3.28,
+   "latency_ms": 3.45,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -80,7 +80,7 @@
    "role": "missing_context",
    "valid": true,
    "error": null,
-   "latency_ms": 1.38,
+   "latency_ms": 1.46,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -149,7 +149,7 @@
    "role": "near_match",
    "valid": true,
    "error": null,
-   "latency_ms": 1.81,
+   "latency_ms": 1.83,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",

@@ -240,6 +240,10 @@ def run(
                 )
             )
             briefs[case_id if index == 0 else f"{case_id}-run{index}"] = brief
+    if is_agent:
+        from variant.agent.loop import AGENT_VERSION
+
+        system_name = f"{system_name}@{AGENT_VERSION}"
     card = Scorecard(
         system=system_name,
         case_set=set_name,

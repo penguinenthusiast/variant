@@ -11,7 +11,7 @@
    "role": "supported",
    "valid": true,
    "error": null,
-   "latency_ms": 3.32,
+   "latency_ms": 3.49,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -80,7 +80,7 @@
    "role": "near_match",
    "valid": true,
    "error": null,
-   "latency_ms": 1.88,
+   "latency_ms": 1.91,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -149,7 +149,7 @@
    "role": "missing_context",
    "valid": true,
    "error": null,
-   "latency_ms": 1.32,
+   "latency_ms": 1.33,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -218,7 +218,7 @@
    "role": "conflicting",
    "valid": true,
    "error": null,
-   "latency_ms": 2.51,
+   "latency_ms": 2.5,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -287,7 +287,7 @@
    "role": "no_evidence",
    "valid": true,
    "error": null,
-   "latency_ms": 1.6,
+   "latency_ms": 1.62,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",

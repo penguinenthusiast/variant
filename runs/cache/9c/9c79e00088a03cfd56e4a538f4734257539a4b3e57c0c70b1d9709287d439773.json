@@ -1,0 +1,25 @@
+{
+ "content": "I'll start by normalizing the two alterations and the cancer context.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b630333cbdc2688b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a2bd5577a9399ad8",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  },
+  {
+   "id": "chatcmpl-tool-aff9bd9c572f5847",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2578,
+ "completion_tokens": 218,
+ "cost_usd": 0.00014182,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

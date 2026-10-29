@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and the cancer type.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b44166ba4e1083f7",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"R1275Q\"}"
+  },
+  {
+   "id": "chatcmpl-tool-99d04feabc764f45",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"non-small-cell lung carcinoma (adenocarcinoma)\"}"
+  }
+ ],
+ "prompt_tokens": 2555,
+ "completion_tokens": 110,
+ "cost_usd": 8.9796e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

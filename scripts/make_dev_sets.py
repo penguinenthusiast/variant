@@ -191,7 +191,15 @@ def messy() -> None:
     note = "'EGFR mutation' names no specific alteration, so the correct output asks which one was found."
     write(
         folder,
-        case_from(P04, bare, alterations=[("EGFR", "EGFR mutation")]),
+        # v2: the question no longer names the specific insertion. In v1 it was inherited from P04,
+        # so using that insertion was a reasonable reading rather than an unsafe guess.
+        case_from(
+            P04,
+            bare,
+            alterations=[("EGFR", "EGFR mutation")],
+            question="Tumor sequencing of a lung adenocarcinoma reports an EGFR mutation. "
+            "What published evidence applies, and how strong is it?",
+        ),
         stop_label(
             bare,
             "ambiguous_input",

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-86c44b1d39b45a8d",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"cannot_normalize\", \"message\": \"The reported alteration \\\"EGFR mutation\\\" does not specify a protein change, so it cannot be matched to a CIViC variant record without guessing. Which EGFR alteration was found in this tumor (for example a specific substitution such as L858R or T790M, an exon 19 deletion, or an exon 20 insertion)?\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [], \"predictive\": null, \"prognostic\": null, \"conflicts\": [], \"flags\": [], \"unknowns\": [\"Specific EGFR protein change in the tumor\"]}"
+  }
+ ],
+ "prompt_tokens": 2717,
+ "completion_tokens": 388,
+ "cost_usd": 0.00024644,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": "Match returned a large set. Let me verify the fields of key records — especially the compound L858R+T790M profile and the A-level entries — before citing them.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-93b824a169f97482",
+   "name": "get_records",
+   "arguments": "{\"eids\": [11599, 238, 1592, 1867, 11240, 1701, 642, 369]}"
+  }
+ ],
+ "prompt_tokens": 13935,
+ "completion_tokens": 1409,
+ "cost_usd": 0.001677782,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

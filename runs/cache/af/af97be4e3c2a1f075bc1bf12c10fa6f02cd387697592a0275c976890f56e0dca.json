@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9b30a457501c8b58",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 20 ins FQEA\"}"
+  },
+  {
+   "id": "chatcmpl-tool-98b38986bd8fc915",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"adenocarcinoma of lung, stage IV\"}"
+  }
+ ],
+ "prompt_tokens": 2596,
+ "completion_tokens": 158,
+ "cost_usd": 0.000128692,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

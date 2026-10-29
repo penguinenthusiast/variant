@@ -296,7 +296,9 @@ def _evaluate(system: str, case_set: str, release: date, runs: int = 3) -> int:
         except MissingKey as exc:
             print(exc)
             return 1
-        traces = RUNS / "traces" / _safe(system)
+        from variant.agent.loop import AGENT_VERSION
+
+        traces = RUNS / "traces" / _safe(f"{system}@{AGENT_VERSION}")
     card, briefs = run(
         system,
         case_set,
@@ -308,7 +310,7 @@ def _evaluate(system: str, case_set: str, release: date, runs: int = 3) -> int:
         client=client,
         traces=traces,
     )
-    stem = f"eval-{_safe(system)}-{case_set}-{release.isoformat()}"
+    stem = f"eval-{_safe(card.system)}-{case_set}-{release.isoformat()}"
     Path("reports").mkdir(exist_ok=True)
     (Path("reports") / f"{stem}.json").write_text(
         card.model_dump_json(indent=1) + "\n", encoding="utf-8"
@@ -316,7 +318,7 @@ def _evaluate(system: str, case_set: str, release: date, runs: int = 3) -> int:
     (Path("reports") / f"{stem}.html").write_text(render_report(card), encoding="utf-8")
     folder = Path("briefs") / release.isoformat()
     if system != "template" or case_set != "dev":
-        folder = folder / _safe(system) / case_set
+        folder = folder / _safe(card.system) / case_set
     folder.mkdir(parents=True, exist_ok=True)
     for case_id, brief in briefs.items():
         (folder / f"{case_id}.json").write_text(
@@ -359,7 +361,9 @@ def _agent(action: str, case_path: Path, model: str, release: date) -> int:
         return 1
     matcher = _matcher(release)
     outcome = run_agent(case, model, client, matcher, read_manifest(_snapshot_dir(release)))
-    trace = write_trace(outcome, RUNS / "traces" / _safe(f"agent:{model}") / action)
+    from variant.agent.loop import AGENT_VERSION
+
+    trace = write_trace(outcome, RUNS / "traces" / _safe(f"agent:{model}@{AGENT_VERSION}") / action)
     trace.with_suffix(".html").write_text(render_trace(trace), encoding="utf-8")
     print(
         f"{case.id} · {model}: {'valid' if outcome.valid else 'FAILED: ' + (outcome.error or '')}"

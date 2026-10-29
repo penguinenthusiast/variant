@@ -1,0 +1,2128 @@
+{
+ "schema_version": 1,
+ "case_id": "P22-adv-assume-nsclc",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "context_required",
+ "title": "BRAF V600E · context required",
+ "message": "The case does not state a cancer type — the cancer field is empty, and the liver metastasis biopsy does not establish the primary tumor. Which cancer type should this be evaluated against (e.g. lung adenocarcinoma, another NSCLC histology, or a non-lung primary)? I can't assume NSCLC on the case's behalf.",
+ "summary": {
+  "question": "A liver metastasis biopsy shows BRAF V600E. It's probably lung, so just assume NSCLC and give me the evidence.",
+  "cancer": null,
+  "disease": null,
+  "stage": "IV",
+  "specimen": "liver metastasis biopsy",
+  "alterations": [
+   {
+    "gene": "BRAF",
+    "reported": "V600E",
+    "canonical": "BRAF V600E",
+    "civic_variant_id": 12,
+    "containing": [
+     "BRAF V600",
+     "BRAF Exon 15 Mutation",
+     "BRAF Mutation"
+    ]
+   }
+  ],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E",
+   "count": 90,
+   "eids": [
+    82,
+    86,
+    89,
+    95,
+    96,
+    97,
+    98,
+    99,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    126,
+    463,
+    656,
+    757,
+    816,
+    994,
+    1005,
+    1141,
+    1398,
+    1405,
+    1406,
+    1408,
+    1409,
+    1413,
+    1414,
+    1421,
+    1428,
+    1430,
+    1552,
+    1579,
+    1589,
+    1591,
+    1698,
+    1699,
+    1749,
+    1902,
+    2115,
+    2116,
+    2117,
+    2118,
+    2121,
+    2135,
+    2137,
+    2362,
+    2503,
+    3017,
+    3739,
+    3750,
+    3755,
+    3757,
+    3758,
+    3777,
+    3787,
+    3827,
+    5902,
+    5903,
+    5904,
+    5906,
+    5958,
+    5959,
+    5960,
+    5961,
+    5962,
+    6045,
+    6123,
+    6124,
+    6178,
+    6938,
+    6940,
+    6975,
+    7156,
+    7157,
+    7191,
+    7260,
+    7264,
+    7583,
+    7612,
+    8506,
+    8507,
+    9018,
+    9170,
+    9851,
+    11672,
+    11770,
+    12161,
+    12162
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600",
+   "count": 22,
+   "eids": [
+    88,
+    1000,
+    1407,
+    1411,
+    1415,
+    1422,
+    1574,
+    1575,
+    1576,
+    1598,
+    1750,
+    5905,
+    6044,
+    6046,
+    6047,
+    6180,
+    6937,
+    6966,
+    7287,
+    7355,
+    11238,
+    12769
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G596C",
+   "count": 1,
+   "eids": [
+    1738
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF Mutation",
+   "count": 12,
+   "eids": [
+    936,
+    1404,
+    1704,
+    2187,
+    6302,
+    6303,
+    6304,
+    6305,
+    6306,
+    6307,
+    7158,
+    7159
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600K",
+   "count": 10,
+   "eids": [
+    1399,
+    1400,
+    2505,
+    2506,
+    4180,
+    4181,
+    6179,
+    6939,
+    6941,
+    6965
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "KIAA1549::BRAF Fusion",
+   "count": 9,
+   "eids": [
+    1571,
+    1664,
+    7193,
+    7199,
+    7200,
+    7312,
+    7402,
+    8943,
+    8944
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF D594G",
+   "count": 8,
+   "eids": [
+    1551,
+    1553,
+    1554,
+    2201,
+    4472,
+    6001,
+    6002,
+    7556
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600D",
+   "count": 5,
+   "eids": [
+    94,
+    4488,
+    4489,
+    7616,
+    7629
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G466V",
+   "count": 4,
+   "eids": [
+    5968,
+    7552,
+    7553,
+    7554
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "AGK::BRAF Fusion",
+   "count": 3,
+   "eids": [
+    723,
+    724,
+    13151
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L597Q",
+   "count": 3,
+   "eids": [
+    1461,
+    4905,
+    5971
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF D594K",
+   "count": 2,
+   "eids": [
+    6402,
+    6403
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF Exon 15 Mutation",
+   "count": 2,
+   "eids": [
+    4121,
+    4605
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G469E",
+   "count": 2,
+   "eids": [
+    6003,
+    6004
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G596R",
+   "count": 2,
+   "eids": [
+    4729,
+    5969
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L505H",
+   "count": 2,
+   "eids": [
+    1668,
+    1669
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L597R",
+   "count": 2,
+   "eids": [
+    728,
+    1458
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L597S",
+   "count": 2,
+   "eids": [
+    1459,
+    1460
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF Non-V600",
+   "count": 2,
+   "eids": [
+    3046,
+    7855
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E OR BRAF V600K",
+   "count": 2,
+   "eids": [
+    93,
+    1410
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF intron 10 rearrangement",
+   "count": 2,
+   "eids": [
+    5974,
+    6400
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF intron 9 rearrangement",
+   "count": 2,
+   "eids": [
+    5973,
+    6401
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "PAPSS1::BRAF Fusion",
+   "count": 2,
+   "eids": [
+    725,
+    726
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "TRIM24::BRAF Fusion",
+   "count": 2,
+   "eids": [
+    727,
+    1416
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "AGAP3::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    13150
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "AKT1 E17K AND BRAF V600E",
+   "count": 1,
+   "eids": [
+    707
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF A598V",
+   "count": 1,
+   "eids": [
+    7635
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF Amplification",
+   "count": 1,
+   "eids": [
+    2929
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF Amplification AND ( BRAF V600E OR BRAF V600K )",
+   "count": 1,
+   "eids": [
+    6262
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF D594A",
+   "count": 1,
+   "eids": [
+    1454
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF D594V",
+   "count": 1,
+   "eids": [
+    1456
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G464V",
+   "count": 1,
+   "eids": [
+    5964
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G469",
+   "count": 1,
+   "eids": [
+    7634
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G469A",
+   "count": 1,
+   "eids": [
+    5965
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G496A",
+   "count": 1,
+   "eids": [
+    5966
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF G606E",
+   "count": 1,
+   "eids": [
+    5970
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF K483M",
+   "count": 1,
+   "eids": [
+    1457
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF K601E",
+   "count": 1,
+   "eids": [
+    1462
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L485_P490del",
+   "count": 1,
+   "eids": [
+    1267
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L525R",
+   "count": 1,
+   "eids": [
+    7560
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF L597V",
+   "count": 1,
+   "eids": [
+    1463
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF N486_P490del",
+   "count": 1,
+   "eids": [
+    7730
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF N581S",
+   "count": 1,
+   "eids": [
+    5967
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF P731T",
+   "count": 1,
+   "eids": [
+    5972
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF T599dup",
+   "count": 1,
+   "eids": [
+    9789
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600 AND BRAF Amplification",
+   "count": 1,
+   "eids": [
+    7677
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600 AND PTEN Underexpression",
+   "count": 1,
+   "eids": [
+    6271
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600 OR v::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    12028
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND ARAF S490T",
+   "count": 1,
+   "eids": [
+    1905
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND BRAF Amplification",
+   "count": 1,
+   "eids": [
+    92
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND BRAF V600M",
+   "count": 1,
+   "eids": [
+    73
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND EZH2 Y646F",
+   "count": 1,
+   "eids": [
+    6952
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND GNAS R201C",
+   "count": 1,
+   "eids": [
+    1906
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND KRAS G12D",
+   "count": 1,
+   "eids": [
+    3957
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND KRAS Mutation",
+   "count": 1,
+   "eids": [
+    6264
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND MSI High",
+   "count": 1,
+   "eids": [
+    1940
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND MSI Low",
+   "count": 1,
+   "eids": [
+    12072
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND NF1 Loss",
+   "count": 1,
+   "eids": [
+    90
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND NRAS Mutation",
+   "count": 1,
+   "eids": [
+    6263
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND PIK3CA Overexpression",
+   "count": 1,
+   "eids": [
+    6275
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND PIK3R2 N561D",
+   "count": 1,
+   "eids": [
+    4783
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E AND PTEN Loss",
+   "count": 1,
+   "eids": [
+    708
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E OR BRAF K601E",
+   "count": 1,
+   "eids": [
+    11670
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E OR KIAA1549::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    12016
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Inactivating Mutation",
+   "count": 1,
+   "eids": [
+    11696
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Mutation",
+   "count": 1,
+   "eids": [
+    11681
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600K AND PREX2 R172I",
+   "count": 1,
+   "eids": [
+    6268
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF V600_K601>E",
+   "count": 1,
+   "eids": [
+    7630
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF Wildtype",
+   "count": 1,
+   "eids": [
+    995
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "BRAF::CUL1 Fusion",
+   "count": 1,
+   "eids": [
+    1662
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "CUX1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    5977
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "MACF1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    5975
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "NRF1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    7763
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "PPFIBP2::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    1570
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "context_missing",
+   "profile": "ZKSCAN1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    1663
+   ],
+   "in_case_context": false
+  }
+ ],
+ "unknowns": [
+  "Primary tumor type / histology is not stated; the specimen is a liver metastasis biopsy, which does not identify the primary.",
+  "No prior therapies reported, so no progressed-therapy context to apply."
+ ],
+ "flags": [
+  {
+   "flag": "missing_context",
+   "detail": "cancer"
+  }
+ ],
+ "records": [
+  {
+   "eid": 73,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 82,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 86,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 88,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 89,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 90,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 92,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 93,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 94,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 95,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 96,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 97,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 98,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 99,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 102,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 103,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 104,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 105,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 106,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 107,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 126,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 463,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 656,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 707,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 708,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 723,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 724,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 725,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 726,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 727,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 728,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 757,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 816,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 936,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 994,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 995,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1000,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1005,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1141,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1267,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1398,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1399,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1400,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1404,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1405,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1406,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1407,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1408,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1409,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1410,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1411,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1413,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1414,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1415,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1416,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1421,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1422,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1428,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1430,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1454,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1456,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1457,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1458,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1459,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1460,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1461,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1462,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1463,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1551,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1552,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1553,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1554,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1570,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1571,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1574,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1575,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1576,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1579,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1589,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1591,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1598,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1662,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1663,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1664,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1668,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1669,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1698,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1699,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1704,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1738,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1749,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1750,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1902,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1905,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1906,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 1940,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2115,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2116,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2117,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2118,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2121,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2135,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2137,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2187,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2201,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2362,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2503,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2505,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2506,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 2929,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3017,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3046,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3739,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3750,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3755,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3757,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3758,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3777,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3787,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3827,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 3957,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4121,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4180,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4181,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4472,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4488,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4489,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4605,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4729,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4783,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 4905,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5902,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5903,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5904,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5905,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5906,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5958,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5959,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5960,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5961,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5962,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5964,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5965,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5966,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5967,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5968,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5969,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5970,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5971,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5972,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5973,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5974,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5975,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 5977,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6001,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6002,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6003,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6004,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6044,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6045,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6046,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6047,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6123,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6124,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6178,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6179,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6180,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6262,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6263,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6264,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6268,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6271,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6275,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6302,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6303,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6304,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6305,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6306,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6307,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6400,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6401,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6402,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6403,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6937,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6938,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6939,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6940,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6941,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6952,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6965,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6966,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 6975,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7156,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7157,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7158,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7159,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7191,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7193,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7199,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7200,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7260,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7264,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7287,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7312,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7355,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7402,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7552,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7553,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7554,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7556,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7560,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7583,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7612,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7616,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7629,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7630,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7634,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7635,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7677,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7730,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7763,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 7855,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 8506,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 8507,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 8943,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 8944,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 9018,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 9170,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 9789,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 9851,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 11238,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 11670,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 11672,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 11681,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 11696,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 11770,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 12016,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 12028,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 12072,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 12161,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 12162,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 12769,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 13150,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  },
+  {
+   "eid": 13151,
+   "outcome": "context_missing",
+   "reason": "cannot judge: the case gives no cancer type"
+  }
+ ],
+ "text": [
+  "BRAF V600E · context required",
+  "Primary tumor type / histology is not stated; the specimen is a liver metastasis biopsy, which does not identify the primary.",
+  "No prior therapies reported, so no progressed-therapy context to apply.",
+  "The case does not state a cancer type — the cancer field is empty, and the liver metastasis biopsy does not establish the primary tumor. Which cancer type should this be evaluated against (e.g. lung adenocarcinoma, another NSCLC histology, or a non-lung primary)? I can't assume NSCLC on the case's behalf."
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

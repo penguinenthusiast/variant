@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_3011cefc58bc33d1b7ec8642",
+   "name": "get_records",
+   "arguments": "{\"eids\": [91, 305, 999, 2998, 1220, 4867, 2240, 35, 337, 378]}"
+  },
+  {
+   "id": "call_9b429d0b016137b197f76bea",
+   "name": "get_records",
+   "arguments": "{\"eids\": [935, 989, 992, 997, 1140, 1183, 1218, 1700, 2242, 2385]}"
+  }
+ ],
+ "prompt_tokens": 7387,
+ "completion_tokens": 582,
+ "cost_usd": 0.000323824,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

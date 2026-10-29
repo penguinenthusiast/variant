@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-bffa8bdda7485059",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"T790M\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"ALK\", \"text\": \"fusion\"}], \"progressed_therapies\": [\"erlotinib\"]}"
+  }
+ ],
+ "prompt_tokens": 2927,
+ "completion_tokens": 148,
+ "cost_usd": 0.00013124,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

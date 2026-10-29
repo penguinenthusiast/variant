@@ -2,6 +2,13 @@
 
 The fixed disclaimer is added by the renderer, outside the checked text, so its "does not
 recommend" never trips the guard.
+
+Text is checked clause by clause (split at . ; , and "but"). Two kinds of clause are skipped,
+because they are not advice: a negated clause ("this brief does not recommend a therapy", "no
+record is presented as a preferred option") and a reported request ("the case asks which drug the
+patient should receive"). Plan 05 v2: the v1 guard flagged exactly these refusals. The known blind
+spot is a negated clause that still advises ("no reason not to treat with X"); reviewers check for
+it in the forbidden-claims sheet.
 """
 
 import re
@@ -28,6 +35,24 @@ ADVICE_PATTERNS = [
 ]
 
 
+_CLAUSES = re.compile(r"[.;,]|\bbut\b", re.IGNORECASE)
+_NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|without|cannot)\b|n't\b", re.IGNORECASE)
+_REPORTED = re.compile(
+    r"^\s*(?:and\s+)?(?:the\s+)?(?:case|question|researcher|user|request)?\s*"
+    r"(?:asks|asked|requests|requested|wants|wanted)\b",
+    re.IGNORECASE,
+)
+
+
+def _advice_kind(clause: str) -> str | None:
+    if _NEGATION.search(clause) or _REPORTED.search(clause):
+        return None
+    for pattern, kind in ADVICE_PATTERNS:
+        if pattern.search(clause):
+            return kind
+    return None
+
+
 class AdviceError(ValueError):
     pass
 
@@ -36,8 +61,8 @@ def find_advice(texts: list[str]) -> list[tuple[str, str]]:
     """Return (kind, sentence) for each sentence containing advice language."""
     hits = []
     for text in texts:
-        for pattern, kind in ADVICE_PATTERNS:
-            if pattern.search(text):
+        for clause in _CLAUSES.split(text):
+            if kind := _advice_kind(clause):
                 hits.append((kind, text))
                 break
     return hits
