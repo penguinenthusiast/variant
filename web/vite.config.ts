@@ -6,5 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: { port: 5173, proxy: { "/api": "http://127.0.0.1:8000" } },
   build: { outDir: "dist", emptyOutDir: true },
-  test: { environment: "jsdom", setupFiles: ["src/test-setup.ts"] },
+  // Vitest runs the unit tests in src/; the Playwright journeys in e2e/ run with `npx playwright test`.
+  test: { environment: "jsdom", setupFiles: ["src/test-setup.ts"], include: ["src/**/*.test.{ts,tsx}"] },
 });

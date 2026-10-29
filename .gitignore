@@ -23,3 +23,7 @@ wheels/
 runs/workbench.sqlite
 runs/workbench-demo.sqlite
 runs/verify.sqlite
+
+# Playwright output
+web/test-results/
+web/playwright-report/

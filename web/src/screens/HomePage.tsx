@@ -158,7 +158,7 @@ function ResultsBand({ r }: { r: Results }) {
         </div>
       </div>
       <footer className="wrap results-foot">
-        <span className="muted">A research tool. It summarizes published CIViC evidence for human review and does not recommend treatment.</span>
+        <span className="muted">A research tool. It summarizes published CIViC evidence for human review and does not recommend treatment. <Link to="/how-it-works">How it works</Link> · <Link to="/architecture">Architecture, for contributors</Link></span>
         <Link to="/cases/new" className="btn">Try it with your own case</Link>
       </footer>
     </section>
