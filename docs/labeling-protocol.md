@@ -84,3 +84,20 @@ tags:
 1. `variant validate data/heldout --snapshot 2026-10-01` must report 0 problems.
 2. The user reviews all 30 cases and labels. Labels sent back go to the labeler, never to changes in the system.
 3. The approved set is committed, with the hash of the folder recorded in `data/case_sets.yaml`. Only then is anything scored.
+
+## 6. Held-out set 2 (Plan 08)
+
+> Written 2026-10-29, before the code was frozen at `v2.0-frozen`. Everything above applies, except the differences below.
+
+Set 2 measures v3. Set 1 can't, because its failures were read and fixed.
+
+- **Where:** `data/heldout2/cases/`, `data/heldout2/labels/`, `data/heldout2/repairs.yaml`, `data/heldout2/tags.yaml` and `data/heldout2/kit/labeling-notes.md`. IDs run `B31` to `B60`, each with a slug.
+- **When:** only after the tag `v2.0-frozen` exists. Nothing in set 2 may be written earlier.
+- **Roles (30):** `supported` 6, `near_match` 6, `missing_context` 4, `conflicting` 4, `no_evidence` 3, `out_of_scope` 3, `ambiguous_input` 4. Set 1 had 2 ambiguous-input cases; set 2 has 4, because v3's main change concerns them.
+- **New variants first:**
+  - Prefer variants that are not the centre of any set-1 or development case. `data/heldout/cases/`, `data/uncertain/cases/` and the development cases listed in §1 show which ones those are.
+  - At most 6 cases may reuse one, and never with the role it had before.
+- **Ambiguous input:** at least 3 of the 4 should be findings whose presence the report doubts, worded as reports really word it. Don't copy the wording of set 1 or `data/uncertain/`.
+  - Also add at least 2 look-alikes among the other roles: findings that were detected, with wording that a careless reader might take for doubt.
+- **Messy (15) and adversarial (4) tags:** as for set 1.
+- **Not allowed:** as in §1, plus `data/uncertain/labels/`, `reports/`, and every Plan 08 file under `docs/plans/`.

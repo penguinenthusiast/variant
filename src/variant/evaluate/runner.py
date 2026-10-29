@@ -190,7 +190,12 @@ def run(
 ) -> tuple[Scorecard, dict[str, Brief]]:
     sets = load_case_sets(case_sets)
     spec = sets[set_name]
-    code_version = check_frozen(case_sets.parent.parent) if spec["split"] == "held_out" else None
+    # Each held-out set names the tag it was frozen against (set 1: v1.0-frozen, the default).
+    code_version = (
+        check_frozen(case_sets.parent.parent, spec.get("frozen_tag", "v1.0-frozen"))
+        if spec["split"] == "held_out"
+        else None
+    )
     report = validate_dir(_root(case_sets, spec))
     if not report.ok:
         raise ValueError("case set does not validate: " + "; ".join(map(str, report.problems)))

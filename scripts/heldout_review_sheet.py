@@ -4,6 +4,8 @@ Reads only the case, label and tag files plus the snapshot records the labels ci
 matched or scored: the held-out set stays unseen by the system until it is approved.
 
     uv run python scripts/heldout_review_sheet.py > reports/heldout-review.html
+    uv run python scripts/heldout_review_sheet.py data/heldout2 v2.0-frozen \
+        > reports/heldout2-review.html
 """
 
 import json
@@ -15,7 +17,8 @@ import yaml
 
 from variant.htmlkit import PAGE, E, table
 
-ROOT = Path("data/heldout")
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/heldout")
+TAG = sys.argv[2] if len(sys.argv) > 2 else "v1.0-frozen"
 SNAPSHOT = Path("data/snapshots/2026-10-01/evidence.jsonl")
 
 
@@ -142,7 +145,7 @@ def main() -> None:
     body = f"""<header class="top"><p class="eyebrow">Variant · held-out benchmark · for review</p>
 <h1>30 held-out cases, before any system sees them</h1>
 <p class="lede">Written by the independent labeler from the labeling kit (Plan 06, D2), after the
-code was frozen at <code>v1.0-frozen</code>. Nothing below has been matched or scored. Approve the
+code was frozen at <code>{TAG}</code>. Nothing below has been matched or scored. Approve the
 set, or name the cases to send back to the labeler.</p></header>
 <section><h2>The set</h2><div class="tiles">{tiles}</div>
 <p class="note">Cases per gene: {", ".join(f"{g} {n}" for g, n in sorted(genes.items()))}.</p>
