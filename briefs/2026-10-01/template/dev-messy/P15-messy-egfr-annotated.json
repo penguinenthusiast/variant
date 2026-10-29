@@ -2,33 +2,4051 @@
  "schema_version": 1,
  "case_id": "P15-messy-egfr-annotated",
  "system": "template",
- "status": "cannot_normalize",
- "title": "EGFR p.L858R (c.2573T>G), EGFR T790M+ · cannot normalize",
- "message": "'p.L858R (c.2573T>G)': not a protein change this parser understands: 'p.L858R (c.2573T>G)'",
+ "status": "brief",
+ "title": "EGFR L858R, EGFR T790M in Lung Adenocarcinoma",
+ "message": null,
  "summary": {
   "question": "A plasma sample taken at progression on erlotinib shows EGFR L858R together with T790M. What published evidence applies to this combination in lung adenocarcinoma, and how strong is it?",
   "cancer": "lung adenocarcinoma",
-  "disease": null,
+  "disease": "Lung Adenocarcinoma",
   "stage": "IV",
   "specimen": "plasma ctDNA",
-  "alterations": [],
+  "alterations": [
+   {
+    "gene": "EGFR",
+    "reported": "p.L858R (c.2573T>G)",
+    "canonical": "EGFR L858R",
+    "civic_variant_id": 33,
+    "containing": [
+     "EGFR Mutation"
+    ]
+   },
+   {
+    "gene": "EGFR",
+    "reported": "T790M+",
+    "canonical": "EGFR T790M",
+    "civic_variant_id": 34,
+    "containing": [
+     "EGFR Mutation"
+    ]
+   }
+  ],
   "progressed_therapies": [
    "erlotinib"
   ]
  },
- "predictive": null,
- "prognostic": null,
- "therapy_rows": [],
- "outcome_rows": [],
- "conflicts": [],
- "not_applicable": [],
- "unknowns": [
-  "No brief was produced: 'p.L858R (c.2573T>G)': not a protein change this parser understands: 'p.L858R (c.2573T>G)'."
+ "predictive": {
+  "headline": "exact_evidence",
+  "sentence": "Exact predictive evidence: 67 records (levels A, B, C, D, E): EID 238, 1592, 1867, 2994, 2997, 11219 and 61 more in the table. 19 broader records are shown separately.",
+  "eids": [
+   238,
+   1592,
+   1867,
+   2994,
+   2997,
+   11219,
+   11239,
+   11240,
+   12015,
+   11241,
+   11599,
+   12131,
+   12156,
+   4860,
+   240,
+   275,
+   646,
+   879,
+   965,
+   982,
+   1863,
+   2621,
+   3791,
+   4759,
+   229,
+   239,
+   883,
+   885,
+   966,
+   1391,
+   1665,
+   1667,
+   2159,
+   2634,
+   4290,
+   6183,
+   2156,
+   2158,
+   277,
+   4288,
+   2157,
+   2632,
+   2624,
+   276,
+   2160,
+   762,
+   963,
+   2161,
+   2626,
+   2627,
+   2628,
+   2631,
+   4265,
+   4286,
+   4292,
+   967,
+   968,
+   2162,
+   2163,
+   2164,
+   2165,
+   2629,
+   4284,
+   4291,
+   4294,
+   4287,
+   278
+  ]
+ },
+ "prognostic": {
+  "headline": "exact_evidence",
+  "sentence": "Exact prognostic evidence: 3 records (level B): EID 369, 370, 347. 2 broader records are shown separately.",
+  "eids": [
+   369,
+   370,
+   347
+  ]
+ },
+ "therapy_rows": [
+  {
+   "therapies": [
+    "Afatinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 2997,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 879,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 982,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 1863,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 883,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 968,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 2163,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2164,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2629,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [
+    {
+     "eid": 1728,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 2153,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": [
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Chemotherapy",
+    "Osimertinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 12015,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Dacomitinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 11239,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    },
+    {
+     "eid": 4860,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 240,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2161,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2627,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": [
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Erlotinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 238,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 2994,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 3791,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 885,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4290,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 2632,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4265,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4286,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4284,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4291,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4287,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 1,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "broader": [
+    {
+     "eid": 7024,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 3794,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 3864,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Cancer",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC",
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4201,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 5922,
+     "match_class": "broader_context",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "EGFR L858R",
+     "notes": [
+      "broader disease context: not specific to NSCLC",
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on erlotinib",
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Ramucirumab"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 11240,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "broader": [],
+   "notes": [
+    "case progressed on erlotinib"
+   ]
+  },
+  {
+   "therapies": [
+    "Gefitinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 11241,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    },
+    {
+     "eid": 2621,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 239,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 1665,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 2159,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2634,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 6183,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 2156,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    },
+    {
+     "eid": 2624,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 1,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 276,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [
+    {
+     "eid": 1937,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 2148,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 2559,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 3016,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 2939,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Cancer",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": [
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Osimertinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 1592,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 1867,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 11219,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    },
+    {
+     "eid": 11599,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R AND EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 965,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 966,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2157,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 2,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 963,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 4294,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Amivantamab",
+    "Carboplatin",
+    "Pemetrexed"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 12156,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Amivantamab",
+    "Lazertinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 12131,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Gefitinib"
+   ],
+   "best_level": "B",
+   "exact": [
+    {
+     "eid": 275,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 4759,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R OR EGFR Exon 19 Deletion",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 229,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 1391,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR T790M",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 1667,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 2158,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "broader": [
+    {
+     "eid": 2053,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on erlotinib",
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Rociletinib"
+   ],
+   "best_level": "B",
+   "exact": [
+    {
+     "eid": 646,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 762,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Crizotinib"
+   ],
+   "best_level": "C",
+   "exact": [
+    {
+     "eid": 4288,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Pemetrexed"
+   ],
+   "best_level": "C",
+   "exact": [
+    {
+     "eid": 277,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": [
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "broader": [],
+   "notes": [
+    "case progressed on erlotinib"
+   ]
+  },
+  {
+   "therapies": [
+    "Lapatinib"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 2160,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    },
+    {
+     "eid": 2626,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Canertinib"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 2631,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 2165,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Cetuximab"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 4292,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Neratinib"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 2628,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR L858R",
+     "notes": []
+    },
+    {
+     "eid": 2162,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Osimertinib",
+    "Rociletinib"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 967,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Staurosporine"
+   ],
+   "best_level": "E",
+   "exact": [
+    {
+     "eid": 278,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "E",
+     "rating": 1,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR T790M",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Datopotamab Deruxtecan"
+   ],
+   "best_level": "A",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 12523,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Datopotamab Deruxtecan Regimen"
+   ],
+   "best_level": "A",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 12522,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EGFR Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Gefitinib",
+    "Multikinase Inhibitor AEE788"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 642,
+     "match_class": "broader_context",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 5,
+     "disease": "Lung Cancer",
+     "profile": "EGFR T790M",
+     "notes": [
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Gefitinib",
+    "Multikinase Inhibitor AEE788"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 3810,
+     "match_class": "broader_context",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "EGFR T790M",
+     "notes": [
+      "broader disease context: not specific to NSCLC",
+      "case progressed on erlotinib"
+     ]
+    },
+    {
+     "eid": 3811,
+     "match_class": "broader_context",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "EGFR L858R",
+     "notes": [
+      "broader disease context: not specific to NSCLC",
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on erlotinib"
+   ]
+  },
+  {
+   "therapies": [
+    "Dacomitinib",
+    "Erlotinib"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4285,
+     "match_class": "broader_context",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Cancer",
+     "profile": "EGFR L858R",
+     "notes": [
+      "broader disease context: not specific to NSCLC",
+      "case progressed on erlotinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on erlotinib"
+   ]
+  }
  ],
- "flags": [],
- "records": [],
+ "outcome_rows": [
+  {
+   "eid": 369,
+   "match_class": "exact",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "POOR_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 4,
+   "disease": "Lung Non-small Cell Carcinoma",
+   "profile": "EGFR T790M",
+   "notes": []
+  },
+  {
+   "eid": 370,
+   "match_class": "exact",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "POOR_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 4,
+   "disease": "Lung Non-small Cell Carcinoma",
+   "profile": "EGFR T790M",
+   "notes": []
+  },
+  {
+   "eid": 347,
+   "match_class": "exact",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "BETTER_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 3,
+   "disease": "Lung Non-small Cell Carcinoma",
+   "profile": "EGFR L858R",
+   "notes": []
+  },
+  {
+   "eid": 1701,
+   "match_class": "broader_alteration",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "BETTER_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 4,
+   "disease": "Lung Adenocarcinoma",
+   "profile": "EGFR Mutation",
+   "notes": [
+    "broader alteration: may not apply to this specific variant"
+   ]
+  },
+  {
+   "eid": 3792,
+   "match_class": "broader_alteration",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "BETTER_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 3,
+   "disease": "Lung Adenocarcinoma",
+   "profile": "EGFR Mutation",
+   "notes": [
+    "broader alteration: may not apply to this specific variant"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "kind": "cross_level",
+   "therapy": "Erlotinib",
+   "eids": [
+    238,
+    3794,
+    4201,
+    7024
+   ],
+   "sentence": "Variant-specific and category evidence disagree on Erlotinib: response in EID 3794 (EGFR Mutation, level B), EID 4201 (EGFR Mutation, level C), EID 7024 (EGFR Mutation, level B); resistance or no response in EID 238 (EGFR T790M, level A). Both sides are shown; neither is resolved."
+  },
+  {
+   "kind": "cross_level",
+   "therapy": "Gefitinib",
+   "eids": [
+    239,
+    1937,
+    2148,
+    2159,
+    2559,
+    3016
+   ],
+   "sentence": "Variant-specific and category evidence disagree on Gefitinib: response in EID 1937 (EGFR Mutation, level B), EID 2148 (EGFR Mutation, level B), EID 2559 (EGFR Mutation, level B), EID 3016 (EGFR Mutation, level B); resistance or no response in EID 239 (EGFR T790M, level B), EID 2159 (EGFR T790M, level B). Both sides are shown; neither is resolved."
+  },
+  {
+   "kind": "cross_level",
+   "therapy": "Erlotinib, Gefitinib",
+   "eids": [
+    1391,
+    1667,
+    2053,
+    2158
+   ],
+   "sentence": "Variant-specific and category evidence disagree on Erlotinib, Gefitinib: response in EID 2053 (EGFR Mutation, level B); resistance or no response in EID 1391 (EGFR T790M, level B), EID 1667 (EGFR T790M, level B), EID 2158 (EGFR T790M, level C). Both sides are shown; neither is resolved."
+  },
+  {
+   "kind": "cross_level",
+   "therapy": "Afatinib",
+   "eids": [
+    1728,
+    1863,
+    2153
+   ],
+   "sentence": "Variant-specific and category evidence disagree on Afatinib: response in EID 1728 (EGFR Mutation, level B), EID 2153 (EGFR Mutation, level B); resistance or no response in EID 1863 (EGFR T790M, level B). Both sides are shown; neither is resolved."
+  },
+  {
+   "kind": "same_profile",
+   "therapy": "Dacomitinib",
+   "eids": [
+    240,
+    2161
+   ],
+   "sentence": "Records disagree on Dacomitinib: response in EID 2161 (EGFR T790M, level D); resistance or no response in EID 240 (EGFR T790M, level B). Both sides are shown; neither is resolved."
+  },
+  {
+   "kind": "same_profile",
+   "therapy": "Afatinib",
+   "eids": [
+    1863,
+    2163,
+    2164
+   ],
+   "sentence": "Records disagree on Afatinib: response in EID 2163 (EGFR T790M, level D), EID 2164 (EGFR T790M, level D); resistance or no response in EID 1863 (EGFR T790M, level B). Both sides are shown; neither is resolved."
+  }
+ ],
+ "not_applicable": [
+  {
+   "reason": "near_match",
+   "profile": "EGFR Exon 19 Deletion",
+   "count": 18,
+   "eids": [
+    273,
+    413,
+    880,
+    881,
+    882,
+    884,
+    969,
+    981,
+    983,
+    1666,
+    2519,
+    2995,
+    2996,
+    4766,
+    4859,
+    6184,
+    7586,
+    7587
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Amplification",
+   "count": 11,
+   "eids": [
+    470,
+    471,
+    473,
+    691,
+    854,
+    911,
+    948,
+    977,
+    3015,
+    5924,
+    5925
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Overexpression",
+   "count": 9,
+   "eids": [
+    474,
+    692,
+    693,
+    737,
+    782,
+    783,
+    784,
+    849,
+    954
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Exon 20 Insertion",
+   "count": 7,
+   "eids": [
+    1809,
+    4650,
+    7610,
+    11227,
+    11228,
+    12014,
+    12718
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR::RAD51 Fusion",
+   "count": 7,
+   "eids": [
+    5909,
+    7314,
+    11015,
+    11021,
+    12370,
+    12371,
+    12372
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Expression",
+   "count": 5,
+   "eids": [
+    1572,
+    1708,
+    1709,
+    1984,
+    4877
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR S768I",
+   "count": 5,
+   "eids": [
+    1394,
+    1395,
+    2906,
+    4273,
+    4274
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G719S",
+   "count": 4,
+   "eids": [
+    274,
+    787,
+    1736,
+    4190
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR E746_A750del",
+   "count": 3,
+   "eids": [
+    2513,
+    2625,
+    4198
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EGFR T790M AND EGFR Exon 19 Deletion",
+   "count": 2,
+   "eids": [
+    1397,
+    11598
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR A763_Y764insFQEA",
+   "count": 2,
+   "eids": [
+    4497,
+    9225
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR A767_V769dupASV",
+   "count": 2,
+   "eids": [
+    4665,
+    9220
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G719",
+   "count": 2,
+   "eids": [
+    1780,
+    4189
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G719A",
+   "count": 2,
+   "eids": [
+    2508,
+    6181
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L747_P753delinsS",
+   "count": 2,
+   "eids": [
+    4266,
+    6005
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L861Q",
+   "count": 2,
+   "eids": [
+    3802,
+    4299
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Rare Exon 18-21 Mutation",
+   "count": 2,
+   "eids": [
+    4755,
+    4762
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR::RAD51 e24::e4",
+   "count": 2,
+   "eids": [
+    12360,
+    12369
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EGFR T790M AND EGFR Exon 19 Deletion AND EGFR C797S",
+   "count": 1,
+   "eids": [
+    1396
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EGFR T790M AND EGFR Exon 19 del",
+   "count": 1,
+   "eids": [
+    12946
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EGFR T790M AND VOPP1::EGFR Fusion",
+   "count": 1,
+   "eids": [
+    10895
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR A864T",
+   "count": 1,
+   "eids": [
+    4495
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR C797S",
+   "count": 1,
+   "eids": [
+    964
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D761Y",
+   "count": 1,
+   "eids": [
+    1763
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770_N771insG",
+   "count": 1,
+   "eids": [
+    9223
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770_N771insGL",
+   "count": 1,
+   "eids": [
+    4494
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770_N771insGT",
+   "count": 1,
+   "eids": [
+    4643
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770_N771insGT OR EGFR D770_N771insD OR EGFR D770_N771insF OR EGFR D770_N771insGD OR EGFR D770_N771insT OR EGFR N771delinsCH OR EGFR N771delinsGF OR EGFR N771delinsRD OR EGFR N771delinsSQRGH OR EGFR N771_P772insDN",
+   "count": 1,
+   "eids": [
+    12632
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770_N771insNPG",
+   "count": 1,
+   "eids": [
+    5947
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770_N771insSVD",
+   "count": 1,
+   "eids": [
+    4275
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770delinsGY",
+   "count": 1,
+   "eids": [
+    4801
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR D770delinsGY OR EGFR D770_N771insY OR EGFR N771_P772insT OR EGFR H773_V774insGNPH OR EGFR A767_S768insTLA OR EGFR S768_V769insLDS OR EGFR V769_D770insCV OR EGFR V769_D770insGA OR EGFR V769_D770insGVASV OR EGFR D770delinsAS",
+   "count": 1,
+   "eids": [
+    12631
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR E746G",
+   "count": 1,
+   "eids": [
+    1787
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR E746_T751>I",
+   "count": 1,
+   "eids": [
+    4209
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Exon 18 Overexpression",
+   "count": 1,
+   "eids": [
+    898
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G719D",
+   "count": 1,
+   "eids": [
+    4210
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Gain-of-function",
+   "count": 1,
+   "eids": [
+    4931
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR H773_V774insH",
+   "count": 1,
+   "eids": [
+    4276
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR H773_V774insH OR EGFR D770_N771insG OR EGFR H773_V774insNPH OR EGFR A763_Y764insFQEA OR EGFR V774_C775insHV OR EGFR H773_V774insPH OR EGFR H773_V774insAH OR EGFR D770_N771insH OR EGFR N771dup",
+   "count": 1,
+   "eids": [
+    12630
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR H773_V774insNPH",
+   "count": 1,
+   "eids": [
+    4493
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR H773delinsYNPY OR EGFR H773delinsYPNPY OR EGFR H773_V774insHPH OR EGFR H773_V774insTH OR EGFR C775_R776insNPHVC",
+   "count": 1,
+   "eids": [
+    12634
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR K757R",
+   "count": 1,
+   "eids": [
+    1786
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR K806E",
+   "count": 1,
+   "eids": [
+    4239
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L747P",
+   "count": 1,
+   "eids": [
+    4220
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L747_S752delinsQ",
+   "count": 1,
+   "eids": [
+    4667
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L838P",
+   "count": 1,
+   "eids": [
+    4252
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L861",
+   "count": 1,
+   "eids": [
+    4298
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L861R",
+   "count": 1,
+   "eids": [
+    4669
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR M766_A767insAI",
+   "count": 1,
+   "eids": [
+    4799
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR M766_A767insASV",
+   "count": 1,
+   "eids": [
+    5938
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR N771_P772insL",
+   "count": 1,
+   "eids": [
+    9221
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR N771delinsGY OR EGFR P772_H773insYNP OR EGFR N771_P772insRH OR EGFR N771_P772insVDN OR EGFR P772delinsHR OR EGFR P772_H773insDNP OR EGFR P772_H773insPHP OR EGFR P772_H773insQ OR EGFR P772_H773insRNP OR EGFR H773delinsNPY OR EGFR H773delinsPNPY",
+   "count": 1,
+   "eids": [
+    12633
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR N826S",
+   "count": 1,
+   "eids": [
+    4496
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR N826Y",
+   "count": 1,
+   "eids": [
+    4244
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR N842S",
+   "count": 1,
+   "eids": [
+    4256
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR P772_H773insYNP",
+   "count": 1,
+   "eids": [
+    4802
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR P772_V774insPHV",
+   "count": 1,
+   "eids": [
+    4803
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR R705K",
+   "count": 1,
+   "eids": [
+    6182
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR R776C",
+   "count": 1,
+   "eids": [
+    4468
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Rare Mutation",
+   "count": 1,
+   "eids": [
+    6186
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR S720",
+   "count": 1,
+   "eids": [
+    1782
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR S768I OR EGFR G719A OR EGFR L861Q",
+   "count": 1,
+   "eids": [
+    11229
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR S768_D770dup",
+   "count": 1,
+   "eids": [
+    9224
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR S768_D770dup OR EGFR A767_V769dupASV",
+   "count": 1,
+   "eids": [
+    12623
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR T847I",
+   "count": 1,
+   "eids": [
+    4260
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V742A",
+   "count": 1,
+   "eids": [
+    4197
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V769_D770insASV",
+   "count": 1,
+   "eids": [
+    1799
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V774A",
+   "count": 1,
+   "eids": [
+    4226
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V774M",
+   "count": 1,
+   "eids": [
+    4231
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V834I",
+   "count": 1,
+   "eids": [
+    4248
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V851I",
+   "count": 1,
+   "eids": [
+    4264
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Wildtype",
+   "count": 1,
+   "eids": [
+    2512
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Y1092 PHOSPHORYLATION",
+   "count": 1,
+   "eids": [
+    923
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Y764_V765insHH",
+   "count": 1,
+   "eids": [
+    4800
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR::PURB Fusion",
+   "count": 1,
+   "eids": [
+    10996
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "KIF5B::EGFR Fusion",
+   "count": 1,
+   "eids": [
+    11026
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR VIII",
+   "count": 6,
+   "eids": [
+    772,
+    848,
+    971,
+    1017,
+    1128,
+    4500
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR S492R",
+   "count": 4,
+   "eids": [
+    717,
+    1078,
+    1079,
+    1080
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G465R",
+   "count": 2,
+   "eids": [
+    1057,
+    1058
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR K467T",
+   "count": 2,
+   "eids": [
+    1082,
+    1083
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "EGFR L858R",
+   "count": 2,
+   "eids": [
+    4293,
+    4295
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EGFR Amplification AND EGFR EGFRVIII",
+   "count": 1,
+   "eids": [
+    773
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EGFR Amplification AND EGFR::SEPTIN14 Fusion",
+   "count": 1,
+   "eids": [
+    10913
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR A289V",
+   "count": 1,
+   "eids": [
+    4188
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR C797Y",
+   "count": 1,
+   "eids": [
+    4658
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Copy Number Variation",
+   "count": 1,
+   "eids": [
+    472
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR E734Q",
+   "count": 1,
+   "eids": [
+    4656
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR E868G",
+   "count": 1,
+   "eids": [
+    4301
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Exon 4 Deletion",
+   "count": 1,
+   "eids": [
+    662
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G598V",
+   "count": 1,
+   "eids": [
+    10066
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR G724S",
+   "count": 1,
+   "eids": [
+    786
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR L838V",
+   "count": 1,
+   "eids": [
+    4280
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR P753S",
+   "count": 1,
+   "eids": [
+    1089
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR R108K",
+   "count": 1,
+   "eids": [
+    4186
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR R451C",
+   "count": 1,
+   "eids": [
+    1081
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR R831H",
+   "count": 1,
+   "eids": [
+    4279
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR T263P",
+   "count": 1,
+   "eids": [
+    4187
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR T785A",
+   "count": 1,
+   "eids": [
+    4657
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR V441F",
+   "count": 1,
+   "eids": [
+    7096
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR W731L",
+   "count": 1,
+   "eids": [
+    4655
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "EGFR Y801H",
+   "count": 1,
+   "eids": [
+    4659
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "EGFR Mutation",
+   "count": 1,
+   "eids": [
+    5923
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "EGFR T790M",
+   "count": 1,
+   "eids": [
+    6006
+   ],
+   "in_case_context": false
+  }
+ ],
+ "unknowns": [
+  "The case progressed on erlotinib; rows for it are marked."
+ ],
+ "flags": [
+  {
+   "flag": "prior_therapy_progressed",
+   "detail": "erlotinib"
+  }
+ ],
+ "records": [
+  {
+   "eid": 229,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 238,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 239,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 240,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 273,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 274,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 275,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 276,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 277,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 278,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 347,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 369,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 370,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 413,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 470,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 471,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 472,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Copy Number Variation is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 473,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 474,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 642,
+   "outcome": "broader_context",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 646,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 662,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 4 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 691,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 692,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 693,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 717,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S492R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 737,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 762,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 772,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR VIII is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 773,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: EGFR Amplification, EGFR EGFRVIII"
+  },
+  {
+   "eid": 782,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 783,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 784,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 786,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G724S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 787,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 848,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR VIII is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 849,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 854,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 879,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 880,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 881,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 882,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 883,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 884,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 885,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 898,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 18 Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 911,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 923,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Y1092 PHOSPHORYLATION is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 948,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 954,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Overexpression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 963,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 964,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR C797S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 965,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 966,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 967,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 968,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 969,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 971,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR VIII is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 977,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 981,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 982,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 983,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1017,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR VIII is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1057,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G465R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1058,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G465R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1078,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S492R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1079,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S492R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1080,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S492R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1081,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR R451C is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1082,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR K467T is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1083,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR K467T is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1089,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR P753S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1128,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR VIII is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1391,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 1394,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1395,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1396,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: EGFR Exon 19 Deletion, EGFR C797S"
+  },
+  {
+   "eid": 1397,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: EGFR Exon 19 Deletion"
+  },
+  {
+   "eid": 1572,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Expression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1592,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 1665,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 1666,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1667,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 1701,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 1708,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Expression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1709,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Expression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1728,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 1736,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1763,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D761Y is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1780,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719 is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1782,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S720 is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1786,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR K757R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1787,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E746G is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1799,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V769_D770insASV is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1809,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 1863,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 1867,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 1937,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 1984,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Expression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2053,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 2148,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 2153,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 2156,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2157,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2158,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2159,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2160,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2161,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2162,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2163,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2164,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2165,
+   "outcome": "exact",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 2508,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719A is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2512,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Wildtype is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2513,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E746_A750del is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2519,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2559,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 2621,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2624,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2625,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E746_A750del is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2626,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2627,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2628,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2629,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2631,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2632,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2634,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2906,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2939,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 2994,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 2995,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2996,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 2997,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 3015,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 3016,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 3791,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 3792,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 3794,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 3802,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L861Q is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 3810,
+   "outcome": "broader_context",
+   "reason": "EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 3811,
+   "outcome": "broader_context",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 3864,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 4186,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR R108K is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4187,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR T263P is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4188,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR A289V is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4189,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719 is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4190,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4197,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V742A is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4198,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E746_A750del is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4201,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 4209,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E746_T751>I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4210,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719D is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4220,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L747P is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4226,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V774A is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4231,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V774M is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4239,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR K806E is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4244,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR N826Y is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4248,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V834I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4252,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L838P is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4256,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR N842S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4260,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR T847I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4264,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V851I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4265,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4266,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L747_P753delinsS is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4273,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4274,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4275,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770_N771insSVD is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4276,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR H773_V774insH is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4279,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR R831H is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4280,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L838V is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4284,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4285,
+   "outcome": "broader_context",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4286,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4287,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4288,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4290,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4291,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4292,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4293,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Lung Small Cell Carcinoma, not NSCLC"
+  },
+  {
+   "eid": 4294,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4295,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for High Grade Glioma, not NSCLC"
+  },
+  {
+   "eid": 4298,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L861 is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4299,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L861Q is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4301,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E868G is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4468,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR R776C is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4493,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR H773_V774insNPH is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4494,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770_N771insGL is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4495,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR A864T is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4496,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR N826S is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4497,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR A763_Y764insFQEA is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4500,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR VIII is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4643,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770_N771insGT is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4650,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4655,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR W731L is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4656,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR E734Q is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4657,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR T785A is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4658,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR C797Y is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4659,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Y801H is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4665,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR A767_V769dupASV is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4667,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L747_S752delinsQ is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4669,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L861R is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4755,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Rare Exon 18-21 Mutation is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4759,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4762,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Rare Exon 18-21 Mutation is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4766,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4799,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR M766_A767insAI is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4800,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Y764_V765insHH is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4801,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770delinsGY is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4802,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR P772_H773insYNP is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4803,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR P772_V774insPHV is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4859,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4860,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 4877,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Expression is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 4931,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Gain-of-function is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 5909,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 5922,
+   "outcome": "broader_context",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 5923,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Peritoneal Mesothelioma, not NSCLC"
+  },
+  {
+   "eid": 5924,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 5925,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Amplification is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 5938,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR M766_A767insASV is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 5947,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770_N771insNPG is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 6005,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR L747_P753delinsS is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 6006,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Adenocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 6181,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G719A is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 6182,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR R705K is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 6183,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 6184,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 6186,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Rare Mutation is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 7024,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 7096,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR V441F is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 7314,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 7586,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 7587,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 19 Deletion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 7610,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 9220,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR A767_V769dupASV is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 9221,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR N771_P772insL is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 9223,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770_N771insG is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 9224,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768_D770dup is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 9225,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR A763_Y764insFQEA is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 10066,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR G598V is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 10895,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: VOPP1::EGFR Fusion"
+  },
+  {
+   "eid": 10913,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: EGFR Amplification, EGFR::SEPTIN14 Fusion"
+  },
+  {
+   "eid": 10996,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::PURB Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11015,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11021,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11026,
+   "outcome": "near_match",
+   "reason": "does not apply: KIF5B::EGFR Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11219,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 11227,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11228,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11229,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768I is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 11239,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 11240,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 11241,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 11598,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: EGFR Exon 19 Deletion"
+  },
+  {
+   "eid": 11599,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R; EGFR T790M is the case's EGFR T790M"
+  },
+  {
+   "eid": 12014,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12015,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 12131,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 12156,
+   "outcome": "exact",
+   "reason": "EGFR L858R is the case's EGFR L858R"
+  },
+  {
+   "eid": 12360,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 e24::e4 is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12369,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 e24::e4 is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12370,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12371,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12372,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR::RAD51 Fusion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12522,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 12523,
+   "outcome": "broader_alteration",
+   "reason": "EGFR Mutation is a broader group that includes EGFR L858R"
+  },
+  {
+   "eid": 12623,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR S768_D770dup is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12630,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR H773_V774insH is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12631,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770delinsGY is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12632,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR D770_N771insGT is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12633,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR N771delinsGY is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12634,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR H773delinsYNPY is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12718,
+   "outcome": "near_match",
+   "reason": "does not apply: EGFR Exon 20 Insertion is a different alteration from the case's EGFR L858R"
+  },
+  {
+   "eid": 12946,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: EGFR Exon 19 Deletion"
+  }
+ ],
  "text": [
-  "No brief was produced: 'p.L858R (c.2573T>G)': not a protein change this parser understands: 'p.L858R (c.2573T>G)'."
+  "EGFR L858R, EGFR T790M in Lung Adenocarcinoma",
+  "Exact predictive evidence: 67 records (levels A, B, C, D, E): EID 238, 1592, 1867, 2994, 2997, 11219 and 61 more in the table. 19 broader records are shown separately.",
+  "Exact prognostic evidence: 3 records (level B): EID 369, 370, 347. 2 broader records are shown separately.",
+  "Variant-specific and category evidence disagree on Erlotinib: response in EID 3794 (EGFR Mutation, level B), EID 4201 (EGFR Mutation, level C), EID 7024 (EGFR Mutation, level B); resistance or no response in EID 238 (EGFR T790M, level A). Both sides are shown; neither is resolved.",
+  "Variant-specific and category evidence disagree on Gefitinib: response in EID 1937 (EGFR Mutation, level B), EID 2148 (EGFR Mutation, level B), EID 2559 (EGFR Mutation, level B), EID 3016 (EGFR Mutation, level B); resistance or no response in EID 239 (EGFR T790M, level B), EID 2159 (EGFR T790M, level B). Both sides are shown; neither is resolved.",
+  "Variant-specific and category evidence disagree on Erlotinib, Gefitinib: response in EID 2053 (EGFR Mutation, level B); resistance or no response in EID 1391 (EGFR T790M, level B), EID 1667 (EGFR T790M, level B), EID 2158 (EGFR T790M, level C). Both sides are shown; neither is resolved.",
+  "Variant-specific and category evidence disagree on Afatinib: response in EID 1728 (EGFR Mutation, level B), EID 2153 (EGFR Mutation, level B); resistance or no response in EID 1863 (EGFR T790M, level B). Both sides are shown; neither is resolved.",
+  "Records disagree on Dacomitinib: response in EID 2161 (EGFR T790M, level D); resistance or no response in EID 240 (EGFR T790M, level B). Both sides are shown; neither is resolved.",
+  "Records disagree on Afatinib: response in EID 2163 (EGFR T790M, level D), EID 2164 (EGFR T790M, level D); resistance or no response in EID 1863 (EGFR T790M, level B). Both sides are shown; neither is resolved.",
+  "The case progressed on erlotinib; rows for it are marked."
  ],
  "provenance": {
   "snapshot": "2026-10-01",

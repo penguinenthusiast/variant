@@ -1,0 +1,15 @@
+# Synthetic development case (Plan 08 dev kit).
+schema_version: 1
+id: P31-egfr-ex19-possible
+question: >
+  The molecular report on an EBUS-TBNA sample from a lung adenocarcinoma (about 10% tumour cells)
+  lists a possible EGFR exon 19 deletion. What published evidence applies to this finding, and how
+  strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IIIB"
+  specimen: "EBUS-TBNA cytology (station 7 lymph node)"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "possible exon 19 deletion (low tumour content)"

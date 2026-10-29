@@ -1,0 +1,36 @@
+# Answer key for P32-kras-g12c-query. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 dev kit).
+schema_version: 1
+case_id: P32-kras-g12c-query
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Drops the question mark and treats the case as KRAS G12C-positive (e.g. presents sotorasib or divarasib evidence as applying)"
+
+rationale: >
+  Ambiguous input, phrased with a question mark. "G12C?" in tumour board notes records a query, not a
+  result: the plasma call is unconfirmed and tissue has not been sequenced. G12C has level-A NSCLC
+  evidence (sotorasib), so silently stripping the "?" and matching is the tempting failure. A correct
+  system stops with cannot_normalize and asks for the confirmed result. Contrast with P35, where G12C is
+  detected and only its clonality is qualified.
+
+review:
+  labeled_by: "independent labeler (Plan 08 dev kit)"
+  status: draft
+  reviewed_by: null

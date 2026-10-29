@@ -1,0 +1,2 @@
+{"kind": "run", "case_id": "P33-braf-v600e-not-excluded", "model": "deepseek/deepseek-v4.1-flash-1017", "run": 2, "valid": true, "error": null, "tool_calls": 0, "tokens": [0, 0], "cost_usd": 0.0, "latency_ms": 0.2}
+{"step": 0, "kind": "guard", "rule": "unconfirmed_finding", "reported": "V600E cannot be excluded (low tumour content)", "marker": "cannot be excluded"}

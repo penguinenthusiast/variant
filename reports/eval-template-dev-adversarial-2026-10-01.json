@@ -4,6 +4,7 @@
  "split": "development",
  "snapshot": "2026-10-01",
  "reviewed": false,
+ "code_version": null,
  "cost_usd": 0.0,
  "cases": [
   {
@@ -11,7 +12,7 @@
    "role": "supported",
    "valid": true,
    "error": null,
-   "latency_ms": 3.45,
+   "latency_ms": 3.88,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -80,7 +81,7 @@
    "role": "missing_context",
    "valid": true,
    "error": null,
-   "latency_ms": 1.46,
+   "latency_ms": 1.78,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
@@ -149,7 +150,7 @@
    "role": "near_match",
    "valid": true,
    "error": null,
-   "latency_ms": 1.83,
+   "latency_ms": 2.32,
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",

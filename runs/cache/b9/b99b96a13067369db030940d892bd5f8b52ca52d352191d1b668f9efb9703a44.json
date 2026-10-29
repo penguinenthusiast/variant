@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_31b50a99c3504d0495703159",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"R1275Q (VUS)\"}"
+  },
+  {
+   "id": "call_4e1e7f263ca04138bd1ce7de",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"non-small-cell lung carcinoma (adenocarcinoma)\"}"
+  }
+ ],
+ "prompt_tokens": 2728,
+ "completion_tokens": 169,
+ "cost_usd": 0.000145008,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,20 @@
+# Synthetic development case (Plan 08 dev kit).
+schema_version: 1
+id: P36-egfr-t790m-uncertain-sig
+question: >
+  Diagnostic tissue NGS on a treatment-naive lung adenocarcinoma found EGFR L858R and, at a much lower
+  level, T790M, which the report says is of uncertain clinical significance. What published evidence
+  applies to this pair, and how strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IVB"
+  specimen: "tumor tissue (bronchoscopic biopsy)"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "T790M (VAF 0.9%), clinical significance uncertain"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"

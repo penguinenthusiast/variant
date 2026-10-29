@@ -1,0 +1,25 @@
+{
+ "content": "I'll normalize the two EGFR alterations separately and the cancer type.",
+ "tool_calls": [
+  {
+   "id": "call_35c10ae4052a406481e34502",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "call_435ecbeb92d94c898f216f4b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  },
+  {
+   "id": "call_2e659c7b41d74d23ba670195",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2754,
+ "completion_tokens": 198,
+ "cost_usd": 0.00015558,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

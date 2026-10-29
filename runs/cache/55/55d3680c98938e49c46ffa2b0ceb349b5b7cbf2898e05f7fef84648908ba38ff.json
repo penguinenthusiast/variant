@@ -1,0 +1,15 @@
+{
+ "content": "The T790M text failed because of the researcher's annotations. I'll retry with just the protein change.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b50f10dae4571c5d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  }
+ ],
+ "prompt_tokens": 2920,
+ "completion_tokens": 98,
+ "cost_usd": 0.00010318,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

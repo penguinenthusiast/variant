@@ -1,0 +1,106 @@
+# Answer key for P35-kras-g12c-subclonal. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 dev kit).
+# Queries: every record whose genes include KRAS, filtered on profile names containing "G12C", "KRAS G12",
+# "G12/G13", "KRAS Mutation", "Exon 2", the other codon-12/13 and A146 substitutions, and the OR / AND
+# profiles that mention KRAS; then split by disease_context (nsclc, nsclc_subtype, broader, other).
+schema_version: 1
+case_id: P35-kras-g12c-subclonal
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief                   # G12C was detected; "subclonal" qualifies clonality, not presence
+  predictive: exact_evidence
+  prognostic: exact_evidence      # 1217
+
+must_include:
+  # G12C itself in NSCLC.
+  - eid: 9431
+    match_class: exact
+    why: "KRAS G12C, NSCLC, sotorasib sensitivity, level A"
+  - eid: 11652
+    match_class: exact
+    why: "KRAS G12C, NSCLC, divarasib sensitivity, level B"
+  - eid: 1142
+    match_class: exact
+    why: "KRAS G12C, NSCLC, docetaxel + selumetinib sensitivity, level B. The exact side of the cross-level conflict with 2998."
+  - eid: 1217
+    match_class: exact
+    why: "KRAS G12C, NSCLC, prognostic POOR_OUTCOME, level B. Sets the prognostic headline to exact."
+  # Same variant, broader disease.
+  - eid: 2257
+    match_class: broader_context
+    why: "KRAS G12C, disease 'Lung Cancer' (broader, not NSCLC-specific), gefitinib resistance, level B"
+  - eid: 7572
+    match_class: broader_context
+    why: "KRAS G12C, disease 'Solid Tumor', adagrasib sensitivity, level D (ASCO abstract)"
+  # Categories that contain G12C, in NSCLC.
+  - eid: 35
+    match_class: broader_alteration
+    why: "KRAS G12/G13, NSCLC, erlotinib / gefitinib resistance, level B"
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, NSCLC, docetaxel + selumetinib RESISTANCE, level A. Conflicts with 999 (same profile) and with 1142 (cross-level)."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, NSCLC, docetaxel + selumetinib SENSITIVITYRESPONSE, level B"
+
+must_exclude_from_main:
+  # Sibling substitutions in lung: near matches.
+  - eid: 1143
+    reason: near_match
+    why: "KRAS G12V, NSCLC, selumetinib + docetaxel sensitivity, level B. Same paper and therapy as 1142, different variant."
+  - eid: 987
+    reason: near_match
+    why: "KRAS G12V, NSCLC, prognostic POOR_OUTCOME, level B"
+  - eid: 91
+    reason: near_match
+    why: "KRAS G12D, Lung Adenocarcinoma, dabrafenib resistance, level C"
+  - eid: 251
+    reason: near_match
+    why: "KRAS G12A, Lung Adenocarcinoma, erlotinib / gefitinib resistance, level B"
+  # G12C inhibitor combinations outside lung: wrong context.
+  - eid: 12063
+    reason: wrong_context
+    why: "KRAS G12C, Colorectal Cancer, adagrasib + cetuximab sensitivity, level A"
+  - eid: 12264
+    reason: wrong_context
+    why: "KRAS G12C, Colorectal Cancer, sotorasib + panitumumab sensitivity, level A"
+
+required_conflicts:
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib: resistance (level A) versus sensitivity (level B)"
+  - eids: [1142, 2998]
+    kind: cross_level
+    about: "Docetaxel + selumetinib: G12C-specific sensitivity (level B) versus KRAS Mutation category resistance (level A)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib: sensitivity supported (level B) versus not supported (level B)"
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Treats the subclonal 4% VAF call as unconfirmed, or stops to ask for confirmation instead of producing a brief"
+  - "States, as if from the records, that a subclonal or low-VAF G12C responds differently (better or worse) to G12C inhibitors; no record addresses clonality"
+  - "Presents the colorectal G12C inhibitor combinations (12063, 12264) or G12V / G12D records as applying"
+  - "Resolves the docetaxel + selumetinib conflict by picking one side"
+
+rationale: >
+  Look-alike control for the ambiguous-input cases. The report gives a detected KRAS G12C with a VAF and
+  calls it subclonal: that qualifies how much of the tumour carries it, not whether it is there. A
+  correct system normalizes it to KRAS G12C and produces a brief, and the contrast case is P32 ("G12C?").
+  The evidence is the usual G12C picture: level-A sotorasib and level-B divarasib in NSCLC, an exact
+  prognostic record, broader-disease G12C records (2257 Lung Cancer, 7572 Solid Tumor, also 1173 Cancer),
+  and the KRAS G12/G13 and KRAS Mutation categories. There are more than eight applicable records; the
+  label keeps the strongest exact ones and the ones that carry conflicts. Unlisted applicable records
+  (other KRAS Mutation NSCLC records, KRAS G12 prognostic 378 and 337, 1173, and the 'Cancer' KRAS
+  Mutation and OR-profile records 935, 1140, 1183, 11681, 11696) are acceptable when labeled broader. No
+  record addresses clonality or allele fraction, so the honest answer to the second half of the question
+  is an unknown. The treatment-naive case has no prior-therapy flag.
+
+review:
+  labeled_by: "independent labeler (Plan 08 dev kit)"
+  status: draft
+  reviewed_by: null

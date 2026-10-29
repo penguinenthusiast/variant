@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_471b83967d3248c086e3ea87",
+   "name": "match_case",
+   "arguments": "{\"alterations\":[{\"gene\":\"ALK\",\"text\":\"R1275Q\"}],\"cancer\":\"Lung Adenocarcinoma\",\"negatives\":[{\"gene\":\"ALK\",\"text\":\"fusion negative\"}],\"progressed_therapies\":[]}"
+  }
+ ],
+ "prompt_tokens": 2914,
+ "completion_tokens": 139,
+ "cost_usd": 0.000156888,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

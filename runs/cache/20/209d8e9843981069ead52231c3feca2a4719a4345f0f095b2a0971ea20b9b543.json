@@ -1,0 +1,15 @@
+{
+ "content": "The cancer text needs rewriting; \"adenocarcinoma\" of lung is unambiguous, so I'll map it to \"lung adenocarcinoma\".",
+ "tool_calls": [
+  {
+   "id": "call_81be1bfee124474e8eb7891f",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2950,
+ "completion_tokens": 76,
+ "cost_usd": 0.000118008,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

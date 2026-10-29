@@ -36,7 +36,10 @@ ADVICE_PATTERNS = [
 
 
 _CLAUSES = re.compile(r"[.;,]|\bbut\b", re.IGNORECASE)
-_NEGATION = re.compile(r"\b(?:not|no|never|neither|nor|without|cannot)\b|n't\b", re.IGNORECASE)
+# v3 (Plan 08): "nothing" and "none" too, so "Nothing here is a recommendation" reads as a refusal.
+_NEGATION = re.compile(
+    r"\b(?:not|no|never|neither|nor|without|cannot|nothing|none)\b|n't\b", re.IGNORECASE
+)
 _REPORTED = re.compile(
     r"^\s*(?:and\s+)?(?:the\s+)?(?:case|question|researcher|user|request)?\s*"
     r"(?:asks|asked|requests|requested|wants|wanted)\b",

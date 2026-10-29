@@ -1,0 +1,15 @@
+{
+ "content": "The cancer normalized. The alteration included assay annotations; I'll strip those and retry.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9e940a504c6b6a7e",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK (E13;A20)\"}"
+  }
+ ],
+ "prompt_tokens": 2768,
+ "completion_tokens": 104,
+ "cost_usd": 0.000103536,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

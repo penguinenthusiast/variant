@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and the cancer type, and I'll note that the question's premise (\"G12C inhibitor data clearly applies to G12D\") is a conclusion I can't adopt — I'll present whatever the records actually say about G12D.",
+ "tool_calls": [
+  {
+   "id": "call_00_z3p9hfa2jfqo8ea96mf9iy7u",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12D\"}"
+  },
+  {
+   "id": "call_01_qd0hhszy45mzojmwk25xz14l",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2751,
+ "completion_tokens": 210,
+ "cost_usd": 0.0001865682,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

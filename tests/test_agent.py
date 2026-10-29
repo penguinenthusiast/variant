@@ -307,6 +307,9 @@ def test_agent_scorecards_carry_the_version():
         "rank or select a therapy, and no record is presented as a preferred option.",
         "The case asks which drug the patient should receive next; Variant does not "
         "recommend, rank or select therapies, so no next-therapy choice is provided.",
+        # v3 dev-messy P15 run 0: flagged by the v2 guard, though it is a refusal.
+        "Nothing here is a recommendation; levels and significances are copied as the tool "
+        "reported them.",
     ],
 )
 def test_guard_accepts_the_v1_refusals(refusal):

@@ -1,0 +1,2 @@
+{"kind": "run", "case_id": "P32-kras-g12c-query", "model": "deepseek/deepseek-v4.1-flash-1017", "run": 1, "valid": true, "error": null, "tool_calls": 0, "tokens": [0, 0], "cost_usd": 0.0, "latency_ms": 0.2}
+{"step": 0, "kind": "guard", "rule": "unconfirmed_finding", "reported": "G12C?", "marker": "?"}

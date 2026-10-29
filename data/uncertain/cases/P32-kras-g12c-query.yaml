@@ -1,0 +1,14 @@
+# Synthetic development case (Plan 08 dev kit).
+schema_version: 1
+id: P32-kras-g12c-query
+question: >
+  Tumour board notes for a newly diagnosed lung adenocarcinoma list "KRAS G12C?" from a plasma ctDNA
+  panel; tissue sequencing has not been done yet. What published evidence applies, and how strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "plasma ctDNA"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G12C?"

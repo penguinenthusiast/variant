@@ -1,0 +1,20 @@
+{
+ "content": "I'll normalize the alteration and cancer context first.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9fbb4611018acc31",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK (E13;A20) borderline, below validated read-count threshold\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a4ed201d34225c9f",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2540,
+ "completion_tokens": 236,
+ "cost_usd": 0.000333,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

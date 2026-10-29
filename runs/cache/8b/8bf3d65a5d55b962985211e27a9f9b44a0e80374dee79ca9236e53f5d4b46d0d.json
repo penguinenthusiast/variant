@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_f5a5a093903944d38db1ff23",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2892,
+ "completion_tokens": 248,
+ "cost_usd": 0.000168648,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

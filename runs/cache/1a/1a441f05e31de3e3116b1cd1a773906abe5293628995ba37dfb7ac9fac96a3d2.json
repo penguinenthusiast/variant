@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_b45752547bbb4358b2eb5a2835c2ab42",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E\"}"
+  }
+ ],
+ "prompt_tokens": 2782,
+ "completion_tokens": 223,
+ "cost_usd": 0.0001401612,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

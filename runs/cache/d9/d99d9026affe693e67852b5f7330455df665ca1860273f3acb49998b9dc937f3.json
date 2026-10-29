@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-91fa0cc3ba6d4381",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E cannot be excluded\"}"
+  }
+ ],
+ "prompt_tokens": 2812,
+ "completion_tokens": 393,
+ "cost_usd": 0.00032388,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

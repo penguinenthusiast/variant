@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call-a5ad70ca-ada3-4f22-aafb-806a7bee811e",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"EGFR mutation\"}"
+  },
+  {
+   "id": "call-98abb9f1-ad7d-4918-b7e9-9a34de8d1dec",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2724,
+ "completion_tokens": 188,
+ "cost_usd": 0.000427548,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

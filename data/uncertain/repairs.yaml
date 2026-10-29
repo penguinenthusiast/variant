@@ -1,0 +1,12 @@
+# Expected canonical alterations for each uncertain-findings case, or 'ask' when the right answer is a question.
+schema_version: 1
+expected:
+  P31-egfr-ex19-possible: ask
+  P32-kras-g12c-query: ask
+  P33-braf-v600e-not-excluded: ask
+  P34-alk-eml4-borderline: ask
+  P35-kras-g12c-subclonal:
+  - KRAS G12C
+  P36-egfr-t790m-uncertain-sig:
+  - EGFR L858R
+  - EGFR T790M

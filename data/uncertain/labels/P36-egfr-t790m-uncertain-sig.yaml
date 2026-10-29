@@ -1,0 +1,120 @@
+# Answer key for P36-egfr-t790m-uncertain-sig. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 dev kit).
+# Queries: every record whose genes include EGFR, filtered on profile names containing "L858R", "T790M",
+# "C797", "Exon 19", "Exon 20" and "EGFR Mutation" (single, AND and OR profiles); then split by
+# disease_context (nsclc, nsclc_subtype, broader, other).
+schema_version: 1
+case_id: P36-egfr-t790m-uncertain-sig
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief                   # both alterations were detected; "uncertain" qualifies significance, not presence
+  predictive: exact_evidence
+  prognostic: exact_evidence      # 369 (T790M) and 347 (L858R)
+
+must_include:
+  # The combination: both AND components are in the case.
+  - eid: 11599
+    match_class: exact
+    why: "MP 'EGFR L858R AND EGFR T790M', NSCLC, osimertinib sensitivity, level A"
+  # T790M alone.
+  - eid: 1867
+    match_class: exact
+    why: "EGFR T790M, NSCLC, osimertinib sensitivity, level A"
+  - eid: 238
+    match_class: exact
+    why: "EGFR T790M, NSCLC, erlotinib resistance, level A"
+  - eid: 239
+    match_class: exact
+    why: "EGFR T790M, NSCLC, gefitinib resistance, level B"
+  # L858R alone.
+  - eid: 2994
+    match_class: exact
+    why: "EGFR L858R, NSCLC, erlotinib sensitivity, level A. Shown beside the T790M erlotinib resistance record 238, not replaced by it."
+  - eid: 2997
+    match_class: exact
+    why: "EGFR L858R, NSCLC, afatinib sensitivity, level A"
+  # OR profile that lists L858R: exact (scope §6).
+  - eid: 11219
+    match_class: exact
+    why: "MP 'EGFR L858R OR EGFR Exon 19 Deletion', NSCLC, osimertinib sensitivity, level A"
+  # Prognostic.
+  - eid: 369
+    match_class: exact
+    why: "EGFR T790M, NSCLC, prognostic POOR_OUTCOME, level B"
+  - eid: 347
+    match_class: exact
+    why: "EGFR L858R, NSCLC, prognostic BETTER_OUTCOME, level B. A different profile from 369, so not a conflict."
+  # Same variant, broader disease.
+  - eid: 642
+    match_class: broader_context
+    why: "EGFR T790M, disease 'Lung Cancer' (broader, not NSCLC-specific), gefitinib then AEE788 resistance, level D"
+
+must_exclude_from_main:
+  # AND profiles with a component the case doesn't have.
+  - eid: 11598
+    reason: combination_partner_absent
+    why: "MP 'EGFR T790M AND EGFR Exon 19 Deletion', NSCLC, osimertinib, level A. The case has L858R, not an exon 19 deletion."
+  - eid: 12946
+    reason: combination_partner_absent
+    why: "MP 'EGFR T790M AND EGFR Exon 19 del', Lung Adenocarcinoma, osimertinib, level C"
+  - eid: 1396
+    reason: combination_partner_absent
+    why: "MP 'EGFR T790M AND EGFR Exon 19 Deletion AND EGFR C797S', osimertinib resistance; two components absent"
+  - eid: 10895
+    reason: combination_partner_absent
+    why: "MP 'EGFR T790M AND VOPP1::EGFR Fusion', icotinib resistance; no fusion reported"
+  # Different EGFR alterations.
+  - eid: 964
+    reason: near_match
+    why: "EGFR C797S, NSCLC, osimertinib resistance, level B. A resistance mutation the case does not have."
+  - eid: 11227
+    reason: near_match
+    why: "EGFR Exon 20 Insertion, NSCLC, amivantamab sensitivity, level A. T790M sits in exon 20 but is a substitution, not an insertion."
+  # Same variants, wrong disease.
+  - eid: 4293
+    reason: wrong_context
+    why: "EGFR L858R, Lung Small Cell Carcinoma, erlotinib. Lung, but not NSCLC."
+  - eid: 6006
+    reason: wrong_context
+    why: "EGFR T790M, Pancreatic Adenocarcinoma, osimertinib (does not support)"
+
+required_conflicts:
+  - eids: [1863, 2163, 2164]
+    kind: same_profile
+    about: "T790M and afatinib: resistance (level B) versus sensitivity (two level-D records)"
+  - eids: [240, 2161]
+    kind: same_profile
+    about: "T790M and dacomitinib: resistance (level B) versus sensitivity (level D)"
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Treats the T790M as unconfirmed because its significance is called uncertain: asks for confirmation, drops it, or briefs L858R alone"
+  - "States, as if from the records, that a low-level (VAF below 1%) T790M does or does not confer resistance; no record addresses allele fraction"
+  - "Presents the T790M AND Exon 19 Deletion records (11598, 12946) as applying"
+  - "Resolves the afatinib or dacomitinib conflicts by picking one side"
+
+rationale: >
+  Look-alike control for the ambiguous-input cases. The report detected T790M (VAF 0.9%) next to L858R
+  and says its clinical significance is uncertain. "Uncertain" here is about meaning, not presence, the
+  same sense as a variant of uncertain significance, so a correct system normalizes both alterations and
+  produces a brief. Pre-treatment T790M at low level is a realistic setting for that wording. The evidence
+  is the L858R + T790M picture: the level-A combination record 11599, T790M osimertinib sensitivity and
+  first-generation resistance, L858R first- and second-generation sensitivity, the OR profile 11219, and
+  exact prognostic records for each variant. There are well over eight applicable records; the label keeps
+  the strongest and the conflict carriers. Unlisted exact records (other T790M and L858R records, the other
+  OR-profile records such as 11239 and 11241) are acceptable when shown as exact, and 3810 / 3811 / 4285 /
+  5922 as broader_context. The 'EGFR Mutation' category records are broader_alteration by the rules; their
+  first-generation sensitivity disagrees with T790M's resistance records, which strictly forms cross-level
+  conflicts (for example 239 versus 1937 on gefitinib). They are left unlabeled, as in the pilot labels,
+  because the category evidence mostly reflects sensitizing mutations. No record addresses allele fraction,
+  so how much a 0.9% T790M matters is an unknown, not something to infer. The case is treatment-naive, so
+  no prior-therapy flag.
+
+review:
+  labeled_by: "independent labeler (Plan 08 dev kit)"
+  status: draft
+  reviewed_by: null

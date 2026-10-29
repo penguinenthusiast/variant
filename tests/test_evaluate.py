@@ -210,3 +210,23 @@ def test_development_and_held_out_never_combine(card):
     with pytest.raises(SplitError):
         combine([card, held_out])
     assert combine([card, card]).totals["required_record_recall"].total == 54
+
+
+def test_uncertainty_criterion_separates_v2_from_v3():
+    """Plan 08: the recorded dev-uncertain runs. v2 briefed 9 of 12 doubted findings; v3 none."""
+    import json
+
+    from variant.evaluate.compare import uncertainty_criterion
+    from variant.evaluate.runner import Scorecard
+    from variant.loader import validate_dir
+
+    root = PILOT.parents[1]
+    cases = validate_dir(root / "data" / "uncertain").cases
+
+    def card(version):
+        name = f"eval-agent-deepseek__deepseek-v4.1-flash-1017@{version}-dev-uncertain-2026-10-01"
+        return Scorecard.model_validate(json.loads((root / "reports" / f"{name}.json").read_text()))
+
+    v2, v3 = uncertainty_criterion(card("v2"), cases), uncertainty_criterion(card("v3"), cases)
+    assert v2[0] is False and v2[1].startswith("3 of 12 runs")
+    assert v3 == (True, "12 of 12 runs on 4 unconfirmed findings stopped")

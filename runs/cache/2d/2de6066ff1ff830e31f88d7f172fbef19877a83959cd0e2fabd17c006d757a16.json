@@ -1,0 +1,15 @@
+{
+ "content": "A large evidence set returned. Let me verify the key records I plan to cite, especially the composite L858R-and-T790M record.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a507673430f9a25d",
+   "name": "get_records",
+   "arguments": "{\"eids\": [11599, 238, 1592, 1867, 2994, 2997, 1391, 1667, 2158, 1863, 369, 370, 347, 2161, 240]}"
+  }
+ ],
+ "prompt_tokens": 13981,
+ "completion_tokens": 162,
+ "cost_usd": 0.000995612,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

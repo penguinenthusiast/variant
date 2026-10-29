@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9d14ebb5cdaa222d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"p.L858R (c.2573T>G)\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a2d7337e241d586a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M+\"}"
+  },
+  {
+   "id": "chatcmpl-tool-9b2a2c893e5f6fe5",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2750,
+ "completion_tokens": 255,
+ "cost_usd": 0.00036025,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

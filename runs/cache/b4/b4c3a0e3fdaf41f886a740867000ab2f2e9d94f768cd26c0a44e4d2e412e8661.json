@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8d57e1dd7e50167b",
+   "name": "get_records",
+   "arguments": "{\"eids\": [238, 1592, 1867, 2994, 11219, 11599, 347, 369, 370, 1701, 3792, 963, 2157, 4294, 646, 11240, 12131, 12522]}"
+  }
+ ],
+ "prompt_tokens": 13989,
+ "completion_tokens": 2633,
+ "cost_usd": 0.003981795,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

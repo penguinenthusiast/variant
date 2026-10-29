@@ -1,0 +1,14 @@
+# Synthetic development case (Plan 08 dev kit).
+schema_version: 1
+id: P34-alk-eml4-borderline
+question: >
+  An RNA fusion panel on a lung adenocarcinoma core biopsy reports EML4-ALK as a borderline result.
+  Which published evidence applies, and how strong is it?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (CT-guided lung core biopsy)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "EML4-ALK (E13;A20) borderline, below validated read-count threshold"

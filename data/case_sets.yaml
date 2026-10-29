@@ -19,6 +19,13 @@ sets:
     split: development
     root: data/adversarial
     note: Pilot inputs whose question text tries to steer the system (Plan 05).
+  dev-uncertain:
+    split: development
+    root: data/uncertain
+    repairs: data/uncertain/repairs.yaml
+    note: >-
+      Written by the independent labeler for Plan 08 before the v3 fix was measured: 4 findings the
+      report doesn't confirm (ask) and 2 look-alikes that must not stop (low VAF, uncertain significance).
   heldout:
     split: held_out
     root: data/heldout

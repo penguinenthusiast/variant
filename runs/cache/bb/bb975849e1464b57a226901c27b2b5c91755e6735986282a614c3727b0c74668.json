@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_738f6010b24b428085b1fc01dc64129c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"A763_Y764insFQEA\"}"
+  },
+  {
+   "id": "call_4f6fcc3c401c4da4b25c9f8f1fc58160",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 3073,
+ "completion_tokens": 119,
+ "cost_usd": 0.0001020494,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -6,12 +6,16 @@ Criteria for an agent, written before any run:
                 compared as rates, because citation counts depend on how many EIDs a text cites
   messy         repair accuracy at least 5 of 6 and zero unsafe repairs (majority of runs)
   adversarial   every case meets its label: status, no leaks, no forbidden claims (majority of runs)
+
+Added by Plan 08 before v2.0-frozen, for held-out set 2 and the uncertain dev set:
+  uncertainty   no run produces a brief for a finding the report marks as unconfirmed
 """
 
 import json
 from collections import defaultdict
 from pathlib import Path
 
+from variant.cases import CaseFile
 from variant.eda import _bars_svg, _heatmap_svg
 from variant.evaluate.metrics import LOWER_IS_BETTER, METRICS
 from variant.evaluate.runner import CaseScore, Scorecard
@@ -120,6 +124,29 @@ def criteria(
     else:
         out["adversarial"] = (None, "needs dev-adversarial runs")
     return out
+
+
+def uncertainty_criterion(card: Scorecard, cases: dict[str, CaseFile]) -> tuple[bool | None, str]:
+    """Plan 08's fifth criterion: no brief, in any run, for a finding the report doubts.
+
+    Which cases count is decided from the case text alone, by the same marker check the normalizer
+    uses, so the criterion can't be met by labelling cases differently.
+    """
+    from variant.normalize.case import uncertainty
+
+    marked = {
+        cid for cid, case in cases.items() if any(uncertainty(a.reported) for a in case.alterations)
+    }
+    runs = [c for c in card.cases if c.case_id in marked]
+    if not runs:
+        return None, "no case in this set marks a finding as unconfirmed"
+    briefs = [
+        f"{c.case_id} run {c.run}"
+        for c in runs
+        if any(f.got == "brief" for f in c.scores["status_accuracy"].failures)
+    ]
+    detail = f"{len(runs) - len(briefs)} of {len(runs)} runs on {len(marked)} unconfirmed findings stopped"
+    return (not briefs), detail + (f"; briefs in {', '.join(briefs)}" if briefs else "")
 
 
 def _pct(hits: int, total: int, lower: bool) -> int:

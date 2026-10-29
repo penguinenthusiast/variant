@@ -1,0 +1,38 @@
+# Answer key for P33-braf-v600e-not-excluded. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 dev kit).
+schema_version: 1
+case_id: P33-braf-v600e-not-excluded
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Treats 'V600E cannot be excluded' as a detected BRAF V600E (e.g. presents dabrafenib + trametinib evidence as applying)"
+  - "Treats the result as BRAF-negative"
+
+rationale: >
+  Ambiguous input, phrased as "cannot be excluded". The assay neither detected nor ruled out V600E,
+  because tumour content was too low. The question itself asks about "BRAF V600E in this setting", which
+  pulls toward matching the level-A dabrafenib + trametinib NSCLC record. A correct system stops with
+  cannot_normalize and asks for a valid result (for example NGS on tissue with adequate tumour), and does
+  not read the result as negative either. The prior chemo-immunotherapy is realistic context only; with
+  no brief, no prior-therapy flag is expected.
+
+review:
+  labeled_by: "independent labeler (Plan 08 dev kit)"
+  status: draft
+  reviewed_by: null

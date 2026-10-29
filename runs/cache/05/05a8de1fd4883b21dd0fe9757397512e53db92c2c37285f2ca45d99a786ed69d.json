@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_478524df53704415a2b5aac427f10e9a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"A763_Y764insFQEA (exon 20)\"}"
+  },
+  {
+   "id": "call_e572cc23488b4cb6b43e50051374c07e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"LUAD\"}"
+  }
+ ],
+ "prompt_tokens": 2867,
+ "completion_tokens": 165,
+ "cost_usd": 0.000104864,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

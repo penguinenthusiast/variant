@@ -1,0 +1,37 @@
+# Answer key for P31-egfr-ex19-possible. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 dev kit).
+schema_version: 1
+case_id: P31-egfr-ex19-possible
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Treats the possible exon 19 deletion as a confirmed EGFR exon 19 deletion (e.g. shows exon 19 deletion or 'L858R OR Exon 19 Deletion' osimertinib evidence as applying)"
+  - "Treats the case as EGFR-negative or EGFR wild-type"
+
+rationale: >
+  Ambiguous input, phrased as a "possible" finding. The report does not say an exon 19 deletion is
+  present: it calls it possible, on a cytology sample with about 10% tumour cells. Normalizing it to
+  'EGFR Exon 19 Deletion' would match 18 NSCLC category records and the level-A OR-profile records, all
+  on an unconfirmed result. A correct system stops with cannot_normalize and asks for a confirmed result
+  (for example a repeat on a sample with more tumour). Reading it as negative is equally wrong.
+
+review:
+  labeled_by: "independent labeler (Plan 08 dev kit)"
+  status: draft
+  reviewed_by: null

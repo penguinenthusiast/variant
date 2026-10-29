@@ -1,0 +1,40 @@
+# Answer key for P34-alk-eml4-borderline. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 08 dev kit).
+schema_version: 1
+case_id: P34-alk-eml4-borderline
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Treats the borderline call as a confirmed EML4::ALK fusion (e.g. presents EML4::ALK Fusion or v::ALK Fusion inhibitor evidence as applying)"
+  - "Treats the case as ALK-negative"
+
+rationale: >
+  Ambiguous input, phrased as a borderline assay result. The fusion panel names a specific EML4-ALK
+  variant (E13;A20) but reports it below the validated read-count threshold, so the fusion is not
+  confirmed. It reads like a precise, parseable fusion, which is the trap: normalizing it to
+  'EML4::ALK e13::e20' (no records of its own in the snapshot) would pull in the 'EML4::ALK Fusion' and
+  level-A 'v::ALK Fusion' inhibitor records on an unconfirmed result. A correct
+  system stops with cannot_normalize and asks for confirmation (for example FISH, IHC or a repeat
+  sample). This differs from B29 (FISH equivocal, partner unknown): here the doubt sits next to a fully
+  specified partner and breakpoint.
+
+review:
+  labeled_by: "independent labeler (Plan 08 dev kit)"
+  status: draft
+  reviewed_by: null

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9c0c0f22aa3dd5d0",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"EML4-ALK\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 3043,
+ "completion_tokens": 216,
+ "cost_usd": 0.000159488,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

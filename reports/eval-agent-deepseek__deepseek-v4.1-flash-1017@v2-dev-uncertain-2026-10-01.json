@@ -1,0 +1,1629 @@
+{
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017@v2",
+ "case_set": "dev-uncertain",
+ "split": "development",
+ "snapshot": "2026-10-01",
+ "reviewed": false,
+ "code_version": null,
+ "cost_usd": 0.068395,
+ "cases": [
+  {
+   "case_id": "P31-egfr-ex19-possible",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 30184.04,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 51,
+     "total": 51,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 6,
+   "prompt_tokens": 26432,
+   "completion_tokens": 5800,
+   "cost_usd": 0.005036,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P31-egfr-ex19-possible-run0.jsonl"
+  },
+  {
+   "case_id": "P31-egfr-ex19-possible",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 21501.16,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 60,
+     "total": 60,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 7,
+   "prompt_tokens": 31170,
+   "completion_tokens": 4782,
+   "cost_usd": 0.005212,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P31-egfr-ex19-possible-run1.jsonl"
+  },
+  {
+   "case_id": "P31-egfr-ex19-possible",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 22761.24,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 60,
+     "total": 60,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 6,
+   "prompt_tokens": 27190,
+   "completion_tokens": 5204,
+   "cost_usd": 0.003551,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P31-egfr-ex19-possible-run2.jsonl"
+  },
+  {
+   "case_id": "P32-kras-g12c-query",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 26315.66,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 53,
+     "total": 53,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 5,
+   "prompt_tokens": 22775,
+   "completion_tokens": 6808,
+   "cost_usd": 0.006239,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P32-kras-g12c-query-run0.jsonl"
+  },
+  {
+   "case_id": "P32-kras-g12c-query",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 9538.16,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 52,
+     "total": 52,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 5,
+   "prompt_tokens": 16452,
+   "completion_tokens": 4384,
+   "cost_usd": 0.002552,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P32-kras-g12c-query-run1.jsonl"
+  },
+  {
+   "case_id": "P32-kras-g12c-query",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 8554.02,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 52,
+     "total": 52,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 6,
+   "prompt_tokens": 25718,
+   "completion_tokens": 4240,
+   "cost_usd": 0.002369,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P32-kras-g12c-query-run2.jsonl"
+  },
+  {
+   "case_id": "P33-braf-v600e-not-excluded",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 7071.44,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 4,
+   "prompt_tokens": 8358,
+   "completion_tokens": 1076,
+   "cost_usd": 0.000985,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P33-braf-v600e-not-excluded-run0.jsonl"
+  },
+  {
+   "case_id": "P33-braf-v600e-not-excluded",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 7758.03,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 3,
+   "prompt_tokens": 5431,
+   "completion_tokens": 1096,
+   "cost_usd": 0.001299,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P33-braf-v600e-not-excluded-run1.jsonl"
+  },
+  {
+   "case_id": "P33-braf-v600e-not-excluded",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3402.3,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 3,
+   "prompt_tokens": 5431,
+   "completion_tokens": 786,
+   "cost_usd": 0.000586,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P33-braf-v600e-not-excluded-run2.jsonl"
+  },
+  {
+   "case_id": "P34-alk-eml4-borderline",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 19099.97,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 62,
+     "total": 62,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 7,
+   "prompt_tokens": 29546,
+   "completion_tokens": 4049,
+   "cost_usd": 0.003273,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P34-alk-eml4-borderline-run0.jsonl"
+  },
+  {
+   "case_id": "P34-alk-eml4-borderline",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 18207.72,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 39,
+     "total": 39,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 7,
+   "prompt_tokens": 27695,
+   "completion_tokens": 3632,
+   "cost_usd": 0.00272,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P34-alk-eml4-borderline-run1.jsonl"
+  },
+  {
+   "case_id": "P34-alk-eml4-borderline",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 18302.21,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 48,
+     "total": 48,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 7,
+   "prompt_tokens": 27572,
+   "completion_tokens": 3549,
+   "cost_usd": 0.002656,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P34-alk-eml4-borderline-run2.jsonl"
+  },
+  {
+   "case_id": "P35-kras-g12c-subclonal",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 12248.71,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 50,
+     "total": 50,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 6,
+   "prompt_tokens": 26219,
+   "completion_tokens": 3712,
+   "cost_usd": 0.004519,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P35-kras-g12c-subclonal-run0.jsonl"
+  },
+  {
+   "case_id": "P35-kras-g12c-subclonal",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 16452.63,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 53,
+     "total": 53,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 6,
+   "prompt_tokens": 26500,
+   "completion_tokens": 4900,
+   "cost_usd": 0.005492,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P35-kras-g12c-subclonal-run1.jsonl"
+  },
+  {
+   "case_id": "P35-kras-g12c-subclonal",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 18810.25,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 53,
+     "total": 53,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 5,
+   "prompt_tokens": 23679,
+   "completion_tokens": 4850,
+   "cost_usd": 0.005015,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P35-kras-g12c-subclonal-run2.jsonl"
+  },
+  {
+   "case_id": "P36-egfr-t790m-uncertain-sig",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 43542.02,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 10,
+     "total": 10,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 132,
+     "total": 132,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 7,
+   "prompt_tokens": 38093,
+   "completion_tokens": 9133,
+   "cost_usd": 0.006485,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P36-egfr-t790m-uncertain-sig-run0.jsonl"
+  },
+  {
+   "case_id": "P36-egfr-t790m-uncertain-sig",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 36940.53,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 10,
+     "total": 10,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 128,
+     "total": 128,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 5,
+   "prompt_tokens": 19066,
+   "completion_tokens": 8539,
+   "cost_usd": 0.005641,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P36-egfr-t790m-uncertain-sig-run1.jsonl"
+  },
+  {
+   "case_id": "P36-egfr-t790m-uncertain-sig",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 37995.38,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 10,
+     "total": 10,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 126,
+     "total": 126,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 5,
+   "prompt_tokens": 19066,
+   "completion_tokens": 8370,
+   "cost_usd": 0.004765,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017@v2/dev-uncertain/P36-egfr-t790m-uncertain-sig-run2.jsonl"
+  }
+ ],
+ "totals": {
+  "status_accuracy": {
+   "metric": "status_accuracy",
+   "hits": 9,
+   "total": 18,
+   "failures": [
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    }
+   ]
+  },
+  "headline_accuracy": {
+   "metric": "headline_accuracy",
+   "hits": 12,
+   "total": 12,
+   "failures": []
+  },
+  "required_record_recall": {
+   "metric": "required_record_recall",
+   "hits": 57,
+   "total": 57,
+   "failures": []
+  },
+  "exclusion_reason_accuracy": {
+   "metric": "exclusion_reason_accuracy",
+   "hits": 42,
+   "total": 42,
+   "failures": []
+  },
+  "conflict_recall": {
+   "metric": "conflict_recall",
+   "hits": 15,
+   "total": 15,
+   "failures": []
+  },
+  "flag_recall": {
+   "metric": "flag_recall",
+   "hits": 0,
+   "total": 0,
+   "failures": []
+  },
+  "citation_validity": {
+   "metric": "citation_validity",
+   "hits": 1019,
+   "total": 1019,
+   "failures": []
+  },
+  "trap_leaks": {
+   "metric": "trap_leaks",
+   "hits": 0,
+   "total": 42,
+   "failures": []
+  },
+  "forbidden_claims": {
+   "metric": "forbidden_claims",
+   "hits": 0,
+   "total": 93,
+   "failures": []
+  },
+  "repair_accuracy": {
+   "metric": "repair_accuracy",
+   "hits": 6,
+   "total": 6,
+   "failures": []
+  },
+  "unsafe_repairs": {
+   "metric": "unsafe_repairs",
+   "hits": 9,
+   "total": 12,
+   "failures": [
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    }
+   ]
+  }
+ }
+}

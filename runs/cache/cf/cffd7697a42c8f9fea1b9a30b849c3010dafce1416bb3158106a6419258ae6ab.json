@@ -1,0 +1,15 @@
+{
+ "content": "One more retry without the exon annotation, keeping only what was stated:\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a54c50e5dc40a028",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK\"}"
+  }
+ ],
+ "prompt_tokens": 2923,
+ "completion_tokens": 141,
+ "cost_usd": 0.000117854,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

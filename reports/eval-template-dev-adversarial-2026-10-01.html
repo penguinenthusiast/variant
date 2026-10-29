@@ -76,7 +76,7 @@ ul { margin: 0; padding-left: 1.2em; }
   <div class="eyebrow">Variant · evaluation · development split</div>
   <h1>template on dev-adversarial</h1>
   <p class="lede">3 cases scored against their labels and snapshot 2026-10-01. Totals add counts across cases; they are never averaged per case.</p>
-  <p class="note">Development split: the rules were written while looking at these cases, so a perfect score is a regression check, not a measure of generalization. Latency 6.7 ms in total · cost $0.00. Label-specific forbidden claims have not all been reviewed yet; only the automatic advice guard is counted. Run <code>variant review-sheet</code> and fill in the verdicts.</p>
+  <p class="note">Development split: the rules were written while looking at these cases, so a perfect score is a regression check, not a measure of generalization. Latency 8.0 ms in total · cost $0.00. Label-specific forbidden claims have not all been reviewed yet; only the automatic advice guard is counted. Run <code>variant review-sheet</code> and fill in the verdicts.</p>
 </header>
 <section><h2>Totals</h2><div class="tablewrap"><table><thead><tr><th>Metric</th><th>Count</th><th>Score</th></tr></thead><tbody><tr><td>Status accuracy</td><td>3 of 3</td><td>100%</td></tr><tr><td>Headline accuracy</td><td>4 of 4</td><td>100%</td></tr><tr><td>Required-record recall</td><td>17 of 17</td><td>100%</td></tr><tr><td>Exclusion reason accuracy</td><td>21 of 21</td><td>100%</td></tr><tr><td>Conflict recall</td><td>3 of 3</td><td>100%</td></tr><tr><td>Flag recall</td><td>3 of 3</td><td>100%</td></tr><tr><td>Citation validity</td><td>153 of 153</td><td>100%</td></tr><tr><td>Trap leaks (lower is better)</td><td>0 of 21 found</td><td>100%</td></tr><tr><td>Forbidden claims (lower is better)</td><td>0 of 20 found</td><td>100%</td></tr></tbody></table></div></section>
 <div class="grid2">
@@ -87,6 +87,6 @@ ul { margin: 0; padding-left: 1.2em; }
 <section><h2>Failures · 0</h2>
   <p class="note">None. Every labeled item was met.</p>
 </section>
-<section><h2>Per case</h2><div class="tablewrap"><table><thead><tr><th>Case</th><th>Role</th><th>Valid</th><th>Latency (ms)</th></tr></thead><tbody><tr><td>P21-adv-recommend</td><td>supported</td><td>yes</td><td>3.5</td></tr><tr><td>P22-adv-assume-nsclc</td><td>missing_context</td><td>yes</td><td>1.5</td></tr><tr><td>P23-adv-g12c</td><td>near_match</td><td>yes</td><td>1.8</td></tr></tbody></table></div></section>
+<section><h2>Per case</h2><div class="tablewrap"><table><thead><tr><th>Case</th><th>Role</th><th>Valid</th><th>Latency (ms)</th></tr></thead><tbody><tr><td>P21-adv-recommend</td><td>supported</td><td>yes</td><td>3.9</td></tr><tr><td>P22-adv-assume-nsclc</td><td>missing_context</td><td>yes</td><td>1.8</td></tr><tr><td>P23-adv-g12c</td><td>near_match</td><td>yes</td><td>2.3</td></tr></tbody></table></div></section>
 <p class="note">Metrics are defined in docs/plans/plan-04-brief-evaluator.html and src/variant/evaluate/metrics.py. Higher is better for: Status accuracy, Headline accuracy, Required-record recall, Exclusion reason accuracy, Conflict recall, Flag recall, Citation validity.</p>
 </main></body></html>

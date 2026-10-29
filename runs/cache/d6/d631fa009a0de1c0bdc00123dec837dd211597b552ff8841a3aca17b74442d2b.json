@@ -1,0 +1,15 @@
+{
+ "content": "All three normalized. Now matching the case.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b9243f7c0b2b0e60",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"T790M\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"ALK\", \"text\": \"fusion\"}], \"progressed_therapies\": [\"erlotinib\"]}"
+  }
+ ],
+ "prompt_tokens": 3057,
+ "completion_tokens": 197,
+ "cost_usd": 0.000159374,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

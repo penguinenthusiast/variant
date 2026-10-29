@@ -1,0 +1,17 @@
+# Synthetic development case (Plan 08 dev kit).
+schema_version: 1
+id: P33-braf-v600e-not-excluded
+question: >
+  A BRAF real-time PCR on a pleural effusion cell block from a lung adenocarcinoma came back as
+  "V600E cannot be excluded". The patient has progressed on first-line chemo-immunotherapy. What
+  published evidence applies to BRAF V600E in this setting?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IVA"
+  specimen: "pleural effusion cell block"
+  prior_therapies:
+    - therapy: "carboplatin + pemetrexed + pembrolizumab"
+      outcome: progressed
+alterations:
+  - gene: BRAF
+    reported: "V600E cannot be excluded (low tumour content)"

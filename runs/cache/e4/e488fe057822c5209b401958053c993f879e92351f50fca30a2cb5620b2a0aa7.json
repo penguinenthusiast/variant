@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_945bdca030104fe4afcc78e4",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2942,
+ "completion_tokens": 81,
+ "cost_usd": 0.000120168,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

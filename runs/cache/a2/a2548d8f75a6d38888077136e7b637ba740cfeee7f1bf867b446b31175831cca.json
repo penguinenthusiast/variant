@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_adb73efeae8b4464be693e2b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}"
+  }
+ ],
+ "prompt_tokens": 2766,
+ "completion_tokens": 113,
+ "cost_usd": 0.00010638,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

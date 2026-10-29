@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9fa590d91a3474e9",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"KRAS\", \"text\": \"G12C\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2776,
+ "completion_tokens": 172,
+ "cost_usd": 0.00065484,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

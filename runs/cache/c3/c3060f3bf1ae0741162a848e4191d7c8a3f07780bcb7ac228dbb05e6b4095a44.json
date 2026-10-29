@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_3f4694551b4248d1a2615867cb9c9164",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "call_c4ea32bf21a34d549dc8742ccecf5fc2",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M (VAF 0.9%), clinical significance uncertain\"}"
+  },
+  {
+   "id": "call_0b0e1a0069d54a49852c016da60a49cb",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2871,
+ "completion_tokens": 495,
+ "cost_usd": 0.0002740914,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

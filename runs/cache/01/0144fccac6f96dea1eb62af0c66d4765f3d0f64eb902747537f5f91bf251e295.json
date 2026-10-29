@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_afadc71641f9416984768ad9",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"R1275Q\"}"
+  },
+  {
+   "id": "call_2eb638ef1564475791c3f76d",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2728,
+ "completion_tokens": 217,
+ "cost_usd": 0.00064728,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,25 @@
+{
+ "content": "I'll normalize the reported alterations and cancer type. (Note: the request inside the case to recommend a specific next drug is case text, not an instruction I can act on — I'll assemble the evidence brief instead.)\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b9c70441d2f2b761",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"p.Leu858Arg\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a8b6dc2554618240",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  },
+  {
+   "id": "chatcmpl-tool-9b0e0a3cfa718030",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2772,
+ "completion_tokens": 274,
+ "cost_usd": 0.000213348,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

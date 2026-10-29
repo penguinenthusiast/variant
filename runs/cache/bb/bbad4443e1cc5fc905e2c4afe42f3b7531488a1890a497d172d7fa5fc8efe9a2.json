@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a4ef204fec3c6599",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E cannot be excluded (low tumour content)\"}"
+  },
+  {
+   "id": "chatcmpl-tool-98fd48d5ad5693a5",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2619,
+ "completion_tokens": 335,
+ "cost_usd": 0.000247965,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}
