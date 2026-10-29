@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/test-setup.ts","./src/useload.ts","./src/api/client.ts","./src/api/schema.d.ts","./src/components/nav.tsx","./src/components/sortingscene.tsx","./src/components/scenelayout.ts","./src/screens/briefpage.tsx","./src/screens/homepage.tsx","./src/screens/intakepage.tsx","./src/screens/listpages.tsx"],"version":"5.9.3"}
