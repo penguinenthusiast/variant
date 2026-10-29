@@ -419,9 +419,12 @@ class RunRow(BaseModel):
 
 class Meta(BaseModel):
     snapshot: str
-    agent: bool
+    agent: bool  # whether the agent can run now (key, budget)
     model: str
     pending: int
+    spent_usd: float | None = None
+    budget_usd: float | None = None
+    agent_note: str | None = None  # why the agent can't run, when it can't
 
 
 class SceneChip(BaseModel):

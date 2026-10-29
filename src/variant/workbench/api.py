@@ -11,13 +11,14 @@ import uuid
 from collections.abc import Callable
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ValidationError
 
 from variant.cases import CaseFile
 from variant.match.matcher import Matcher
 from variant.workbench.explain import build_map
+from variant.workbench.guard import COOKIE, Guard, Refused
 from variant.workbench.store import ReviewNoteMissing, Store
 from variant.workbench.views import (
     BriefView,
@@ -88,6 +89,15 @@ class ContextIn(BaseModel):
     system: Literal["template", "agent"] = "template"
 
 
+class SessionIn(BaseModel):
+    token: str
+
+
+class Session(BaseModel):
+    required: bool
+    signed_in: bool
+
+
 class ReviewIn(BaseModel):
     decision: Literal["approved", "rejected"]
     reviewer: str
@@ -111,21 +121,45 @@ def build_router(
     model: str,
     run_system: Callable[..., int],
     agent_ready: bool,
+    guard: Guard | None = None,
+    budget: Callable[[], tuple[float, float]] | None = None,
 ) -> APIRouter:
     api = APIRouter(prefix="/api")
+    guard = guard or Guard()
+
+    def refused(r: Refused) -> HTTPException:
+        return HTTPException(r.status, detail=r.detail, headers=r.headers)
+
+    def agent_note() -> str | None:
+        """Why the agent can't run right now, in words the page can show; None when it can."""
+        if not agent_ready:
+            return "The agent isn't available: start the workbench with an OpenRouter key."
+        if budget is not None:
+            spent, cap = budget()
+            if spent >= cap:
+                return f"The agent's budget is used up (${spent:.2f} of ${cap:.2f}). Use the rules."
+        return None
+
+    def reserve(system: str, request: Request) -> str | None:
+        """Check the agent may run for this client and hold a job slot; None for the rules."""
+        if system != "agent":
+            return None
+        if note := agent_note():
+            raise HTTPException(400, detail=note)
+        job_id = uuid.uuid4().hex[:12]
+        try:
+            guard.start_agent(Guard.client(request), job_id)
+        except Refused as r:
+            raise refused(r) from r
+        return job_id
 
     def pending() -> int:
         return sum(1 for r in store.runs() if r.review_state == "pending")
 
-    def start(case: CaseFile, system: str) -> Created:
+    def start(case: CaseFile, system: str, job_id: str | None, client: str) -> Created:
         """Rules run in the request; agent runs go to a background thread with live steps."""
-        if system == "agent" and not agent_ready:
-            raise HTTPException(
-                400, detail="The agent isn't available: start the workbench with an OpenRouter key."
-            )
-        if system == "template":
-            return Created(case_id=case.id, run_id=run_system(case, system))
-        job_id = uuid.uuid4().hex[:12]
+        if job_id is None:
+            return Created(case_id=case.id, run_id=run_system(case, "template"))
         store.add_job(job_id, case.id, system)
 
         def on_step(name: str, arguments: str) -> None:
@@ -145,13 +179,44 @@ def build_router(
                 store.finish_job(job_id, run_system(case, system, on_step=on_step))
             except Exception as exc:  # reported to the page, not swallowed
                 store.fail_job(job_id, str(exc))
+            finally:
+                guard.end_agent(client, job_id)
 
         threading.Thread(target=work, daemon=True).start()
         return Created(case_id=case.id, job_id=job_id)
 
     @api.get("/meta")
     def meta() -> Meta:
-        return Meta(snapshot=snapshot, agent=agent_ready, model=model, pending=pending())
+        spent, cap = budget() if budget else (None, None)
+        note = agent_note()
+        return Meta(
+            snapshot=snapshot,
+            agent=note is None,
+            model=model,
+            pending=pending(),
+            spent_usd=spent,
+            budget_usd=cap,
+            agent_note=note,
+        )
+
+    @api.get("/session")
+    def session(request: Request) -> Session:
+        return Session(required=guard.required, signed_in=guard.signed_in(request))
+
+    @api.post("/session")
+    def sign_in(body: SessionIn, request: Request) -> JSONResponse:
+        """Exchange the access token for a session cookie; the cookie never holds the token."""
+        if not guard.sign_in(body.token.strip()):
+            raise HTTPException(401, detail="That access token isn't right.")
+        res = JSONResponse(Session(required=True, signed_in=True).model_dump())
+        res.set_cookie(
+            COOKIE,
+            guard.session(),
+            httponly=True,
+            samesite="lax",
+            secure=request.url.scheme == "https",
+        )
+        return res
 
     @api.get("/home")
     def get_home() -> Home:
@@ -179,11 +244,8 @@ def build_router(
         return case
 
     @api.post("/cases")
-    def create_case(body: CaseIn) -> Created:
-        if body.system == "agent" and not agent_ready:
-            raise HTTPException(
-                400, detail="The agent isn't available: start the workbench with an OpenRouter key."
-            )
+    def create_case(body: CaseIn, request: Request) -> Created:
+        job_id = reserve(body.system, request)
         reading = read_case(body.gene, body.text, "", matcher)
         hint = (
             reading.canonical
@@ -206,17 +268,19 @@ def build_router(
                 "negative_findings": [n.model_dump() for n in body.negatives],
             }
         )
-        return start(case, body.system)
+        return start(case, body.system, job_id, Guard.client(request))
 
     @api.post("/cases/{case_id}/runs")
-    def rerun(case_id: str, system: Literal["template", "agent"] = "template") -> Created:
+    def rerun(
+        case_id: str, request: Request, system: Literal["template", "agent"] = "template"
+    ) -> Created:
         case = store.case(case_id)
         if case is None:
             raise HTTPException(404, detail="No such case")
-        return start(case, system)
+        return start(case, system, reserve(system, request), Guard.client(request))
 
     @api.post("/cases/{case_id}/context")
-    def add_context(case_id: str, body: ContextIn) -> Created:
+    def add_context(case_id: str, body: ContextIn, request: Request) -> Created:
         """The missing tumor type, added from the brief (F-20). A new case; IDs are never reused."""
         old = store.case(case_id)
         if old is None:
@@ -227,7 +291,8 @@ def build_router(
         data["context"]["cancer"] = body.cancer.strip()
         alt = old.alterations[0]
         data["id"] = store.next_case_id(f"{alt.gene} {alt.reported} {body.cancer}")
-        return start(new_case(data), body.system)
+        job_id = reserve(body.system, request)
+        return start(new_case(data), body.system, job_id, Guard.client(request))
 
     @api.get("/jobs/{job_id}")
     def get_job(job_id: str) -> Job:

@@ -443,7 +443,12 @@ def _workbench(release: date, db: Path, port: int) -> int:
         print("no OpenRouter key: the agent is off; run with --env-file .env to enable it")
         client_factory = None
     db.parent.mkdir(parents=True, exist_ok=True)
-    app = create_app(db, _snapshot_dir(release), REFERENCE, client_factory)
+    import os
+
+    token = os.environ.get("VARIANT_ACCESS_TOKEN") or None
+    if token:
+        print("access token set: the workbench asks for it before any /api request")
+    app = create_app(db, _snapshot_dir(release), REFERENCE, client_factory, access_token=token)
     print(f"Variant workbench on http://127.0.0.1:{port} (local only; Ctrl+C to stop)", flush=True)
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
     return 0

@@ -13,15 +13,17 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from variant.agent.client import BUDGET_USD, Ledger
 from variant.brief.build import build_brief
 from variant.cases import CaseFile
 from variant.match.matcher import Matcher
 from variant.snapshot.download import read_manifest
 from variant.workbench.api import build_router
+from variant.workbench.guard import Guard, Limits, Refused
 from variant.workbench.scene import build_home
 from variant.workbench.store import Store
 
@@ -57,6 +59,9 @@ def create_app(
     client_factory: Callable[[], Any] | None = None,
     model: str = DEFAULT_MODEL,
     web: Path | None = None,
+    access_token: str | None = None,
+    limits: Limits | None = None,
+    ledger: Path | None = None,
 ) -> FastAPI:
     store = Store(db)
     matcher = Matcher.load(snapshot, reference)
@@ -87,9 +92,34 @@ def create_app(
         return store.add_run(brief, name, outcome.cost_usd, outcome.trace)
 
     home = build_home(repo, matcher, manifest, snapshot.name)
+    guard = Guard(access_token, limits)
+    ledger_path = ledger if ledger is not None else repo / "runs" / "ledger.json"
+
+    def budget() -> tuple[float, float]:
+        book = Ledger.load(ledger_path)
+        return book.spent_usd, BUDGET_USD
+
+    @app.middleware("http")
+    async def guard_api(request: Request, call_next):
+        """Access and request limits for every /api call (Plan 08); pages and assets pass."""
+        if request.url.path.startswith("/api/"):
+            try:
+                guard.check_request(request)
+            except Refused as r:
+                return JSONResponse({"detail": r.detail}, status_code=r.status, headers=r.headers)
+        return await call_next(request)
+
     app.include_router(
         build_router(
-            store, matcher, home, snapshot.name, model, run_system, client_factory is not None
+            store,
+            matcher,
+            home,
+            snapshot.name,
+            model,
+            run_system,
+            client_factory is not None,
+            guard,
+            budget,
         )
     )
 

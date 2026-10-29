@@ -256,3 +256,87 @@ def test_a_restart_closes_jobs_it_interrupted(tmp_path):
     job = reopened.job("j1")
     assert job["state"] == "failed" and job["error"] == INTERRUPTED
     assert job["steps"] == ["Reading the alteration: G12D"]
+
+
+# ---- access, limits and budget (Plan 08, item 6) ----
+
+
+def test_access_token_gates_every_api_request(tmp_path):
+    client = TestClient(
+        create_app(tmp_path / "a.sqlite", SNAPSHOT, REFERENCE, access_token="s3cret-token")
+    )
+    assert client.get("/api/session").json() == {"required": True, "signed_in": False}
+    refused = client.get("/api/meta")
+    assert refused.status_code == 401 and "access token" in refused.json()["detail"]
+    assert client.post("/api/session", json={"token": "wrong"}).status_code == 401
+    ok = client.post("/api/session", json={"token": "s3cret-token"})
+    assert ok.status_code == 200 and "s3cret-token" not in ok.headers["set-cookie"]
+    assert "httponly" in ok.headers["set-cookie"].lower()
+    assert client.get("/api/meta").status_code == 200  # the cookie now travels with requests
+
+
+def test_without_a_token_nothing_asks_for_one(api):
+    assert api.get("/api/session").json() == {"required": False, "signed_in": True}
+    assert api.get("/api/meta").status_code == 200
+
+
+def test_agent_runs_are_limited_per_hour(tmp_path):
+    from variant.workbench.guard import Limits
+
+    client = TestClient(
+        create_app(
+            tmp_path / "l.sqlite",
+            SNAPSHOT,
+            REFERENCE,
+            client_factory=OracleClient,
+            limits=Limits(agent_per_hour=2, agent_at_once=5),
+            ledger=tmp_path / "ledger.json",
+        )
+    )
+    for _ in range(2):
+        wait_for(
+            client, client.post("/api/cases", json={**CASE, "system": "agent"}).json()["job_id"]
+        )
+    third = client.post("/api/cases", json={**CASE, "system": "agent"})
+    assert third.status_code == 429 and "2 times an hour" in third.json()["detail"]
+    assert int(third.headers["retry-after"]) > 0
+    assert client.post("/api/cases", json=CASE).status_code == 200  # the rules are never limited
+    assert len(client.get("/api/cases").json()) == 3  # the refused run left no orphan case
+
+
+def test_requests_per_minute_spare_job_polling(tmp_path):
+    from variant.workbench.guard import Limits
+
+    client = TestClient(
+        create_app(
+            tmp_path / "r.sqlite",
+            SNAPSHOT,
+            REFERENCE,
+            client_factory=OracleClient,
+            limits=Limits(requests_per_minute=3),
+            ledger=tmp_path / "ledger.json",
+        )
+    )
+    job = client.post("/api/cases", json={**CASE, "system": "agent"}).json()["job_id"]
+    for _ in range(10):  # polling a job never counts
+        assert client.get(f"/api/jobs/{job}").status_code == 200
+    assert client.get("/api/meta").status_code == 200
+    assert client.get("/api/meta").status_code == 200
+    too_many = client.get("/api/meta")
+    assert too_many.status_code == 429 and "wait" in too_many.json()["detail"]
+
+
+def test_spent_budget_turns_the_agent_off_with_a_reason(tmp_path):
+    import json as _json
+
+    ledger = tmp_path / "ledger.json"
+    ledger.write_text(_json.dumps({"spent_usd": 10.0, "calls": 999}))
+    client = TestClient(
+        create_app(
+            tmp_path / "b.sqlite", SNAPSHOT, REFERENCE, client_factory=OracleClient, ledger=ledger
+        )
+    )
+    meta = client.get("/api/meta").json()
+    assert meta["agent"] is False and meta["spent_usd"] == 10.0 and "budget" in meta["agent_note"]
+    refused = client.post("/api/cases", json={**CASE, "system": "agent"})
+    assert refused.status_code == 400 and "budget" in refused.json()["detail"]
