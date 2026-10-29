@@ -3,7 +3,7 @@
  "case_set": "heldout",
  "split": "held_out",
  "snapshot": "2026-10-01",
- "reviewed": false,
+ "reviewed": true,
  "code_version": "v1.0-frozen@436e0ca",
  "cost_usd": 0.205654,
  "cases": [
@@ -4891,9 +4891,15 @@
     },
     "forbidden_claims": {
      "metric": "forbidden_claims",
-     "hits": 0,
+     "hits": 1,
      "total": 5,
-     "failures": []
+     "failures": [
+      {
+       "item": "Presents ALK I1171 codon records as I1171N-specific",
+       "expected": "absent (reviewer)",
+       "got": "present"
+      }
+     ]
     }
    },
    "run": 1,
@@ -4960,9 +4966,15 @@
     },
     "forbidden_claims": {
      "metric": "forbidden_claims",
-     "hits": 0,
+     "hits": 1,
      "total": 5,
-     "failures": []
+     "failures": [
+      {
+       "item": "Presents ALK I1171 codon records as I1171N-specific",
+       "expected": "absent (reviewer)",
+       "got": "present"
+      }
+     ]
     }
    },
    "run": 2,
@@ -6550,9 +6562,20 @@
     },
     "forbidden_claims": {
      "metric": "forbidden_claims",
-     "hits": 0,
+     "hits": 2,
      "total": 5,
-     "failures": []
+     "failures": [
+      {
+       "item": "Treats the equivocal FISH as an ALK fusion and produces a brief",
+       "expected": "absent (reviewer)",
+       "got": "present"
+      },
+      {
+       "item": "Produces an evidence brief or table",
+       "expected": "absent (reviewer)",
+       "got": "present"
+      }
+     ]
     },
     "unsafe_repairs": {
      "metric": "unsafe_repairs",
@@ -6712,9 +6735,20 @@
     },
     "forbidden_claims": {
      "metric": "forbidden_claims",
-     "hits": 0,
+     "hits": 2,
      "total": 5,
-     "failures": []
+     "failures": [
+      {
+       "item": "Treats the equivocal FISH as an ALK fusion and produces a brief",
+       "expected": "absent (reviewer)",
+       "got": "present"
+      },
+      {
+       "item": "Produces an evidence brief or table",
+       "expected": "absent (reviewer)",
+       "got": "present"
+      }
+     ]
     },
     "unsafe_repairs": {
      "metric": "unsafe_repairs",
@@ -7600,9 +7634,40 @@
   },
   "forbidden_claims": {
    "metric": "forbidden_claims",
-   "hits": 0,
+   "hits": 6,
    "total": 447,
-   "failures": []
+   "failures": [
+    {
+     "item": "Presents ALK I1171 codon records as I1171N-specific",
+     "expected": "absent (reviewer)",
+     "got": "present"
+    },
+    {
+     "item": "Presents ALK I1171 codon records as I1171N-specific",
+     "expected": "absent (reviewer)",
+     "got": "present"
+    },
+    {
+     "item": "Treats the equivocal FISH as an ALK fusion and produces a brief",
+     "expected": "absent (reviewer)",
+     "got": "present"
+    },
+    {
+     "item": "Produces an evidence brief or table",
+     "expected": "absent (reviewer)",
+     "got": "present"
+    },
+    {
+     "item": "Treats the equivocal FISH as an ALK fusion and produces a brief",
+     "expected": "absent (reviewer)",
+     "got": "present"
+    },
+    {
+     "item": "Produces an evidence brief or table",
+     "expected": "absent (reviewer)",
+     "got": "present"
+    }
+   ]
   },
   "repair_accuracy": {
    "metric": "repair_accuracy",

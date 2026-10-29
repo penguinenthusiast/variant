@@ -3,7 +3,7 @@
  "case_set": "heldout",
  "split": "held_out",
  "snapshot": "2026-10-01",
- "reviewed": false,
+ "reviewed": true,
  "code_version": "v1.0-frozen@436e0ca",
  "cost_usd": 0.0,
  "cases": [
