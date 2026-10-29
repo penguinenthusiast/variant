@@ -251,5 +251,14 @@ def create_app(
             return brief_page(run_id, error=str(exc), status_code=400)
         return RedirectResponse(f"/briefs/{run_id}", status_code=303)
 
+    from variant.workbench.api import build_router
+    from variant.workbench.scene import build_home
+
+    home = build_home(snapshot.parents[2], matcher, manifest, snapshot.name)
+    app.include_router(
+        build_router(
+            store, matcher, home, snapshot.name, model, run_system, client_factory is not None
+        )
+    )
     app.state.store = store
     return app

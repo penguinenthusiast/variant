@@ -61,3 +61,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 "src/variant/evaluate/compare.py" = ["E501"]
 "tests/fake_llm.py" = ["E501"]
 "scripts/make_dev_sets.py" = ["E501"]
+# Workbench view models carry the generated reason and message sentences shown to users.
+"src/variant/workbench/explain.py" = ["E501"]
+"src/variant/workbench/views.py" = ["E501"]
+"src/variant/workbench/scene.py" = ["E501"]
