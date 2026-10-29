@@ -28,8 +28,9 @@ export default function Nav() {
     <header className={`nav ${overlay ? "overlay" : ""} ${scrolled || !overlay ? "solid" : ""}`}>
       <nav className="wrap nav-row" aria-label="Main">
         <Link to="/" className="brand serif">Variant</Link>
-        {overlay && <a className="nav-sec" href="#how">How it works</a>}
+        <NavLink className="nav-sec" to="/how-it-works">How it works</NavLink>
         {overlay && <a className="nav-sec" href="#cases">What it catches</a>}
+        <NavLink className="nav-sec" to="/architecture">Architecture</NavLink>
         <NavLink className="nav-sec" to="/cases" end>Library</NavLink>
         <NavLink className="nav-sec" to="/queue">
           Review queue {pending ? <span className="badge">{pending}</span> : null}

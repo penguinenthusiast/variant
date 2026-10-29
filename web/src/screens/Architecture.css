@@ -1,0 +1,31 @@
+.ar-shell { height: 100%; box-sizing: border-box; padding-top: 76px; padding-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ar-top { display: flex; align-items: center; gap: 16px; }
+.ar-path { font-size: 13px; color: var(--primary); white-space: nowrap; min-width: 190px; text-align: right; }
+.ar-item { box-sizing: border-box; display: block; line-height: 1.35; }
+.ar-node { box-sizing: border-box; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px; border-radius: 14px; transition: background-color 240ms var(--ease), border-color 240ms var(--ease); }
+.ar-node b { font-size: 15px; line-height: 1.2; }
+.ar-node span { font-size: 11px; line-height: 1.3; }
+.ar-type { padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--paper); font-size: 11px; white-space: nowrap; }
+.ar-cap { display: flex; flex-direction: column; gap: 10px; }
+.ar-cap p { margin: 0; line-height: 1.32; }
+.ar-cap ul { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ar-cap li { display: flex; gap: 8px; font: 12.5px/1.45 var(--mono); color: var(--ink-2); }
+.ar-cap li > span:first-child { color: var(--primary); }
+
+.ar-inv { position: relative; background: #1E1B2E; color: #EEE9F4; }
+.ar-inv-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.ar-inv h2 { margin: 0; max-width: 24ch; font-size: clamp(30px, 4vw, 48px); line-height: 1.1; color: #EEE9F4; }
+.ar-bead { position: absolute; left: 0; top: 0; border-radius: 50%; }
+.ar-rung { position: absolute; left: 0; top: 0; width: 2px; opacity: 0.75; }
+.ar-card { position: absolute; top: 60px; height: 220px; box-sizing: border-box; padding: 22px 24px; border-radius: 20px; background: #282435; border: 1px solid #3A3648; display: flex; flex-direction: column; gap: 10px; transition: border-color 240ms var(--ease); }
+.ar-card h3 { margin: 0; font-size: 24px; line-height: 1.2; color: #EEE9F4; }
+.ar-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #D9D3E4; }
+
+.ar-run { padding-top: 110px; padding-bottom: 130px; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; }
+.ar-run-col { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.ar-run h2 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; }
+.ar-term { border-radius: 18px; background: #1E1B2E; color: #EEE9F4; padding: 22px 24px; font: 13.5px/1.9 var(--mono); display: grid; gap: 2px; }
+.ar-cmd { padding-left: 1.3em; text-indent: -1.3em; overflow-wrap: anywhere; }
+.ar-tree { font: 13px/1.85 var(--mono); overflow-x: auto; }
+.ar-tree > div { white-space: nowrap; }
+@media (max-width: 760px) { .ar-path { display: none; } .ar-top { flex-wrap: wrap; } }

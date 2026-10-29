@@ -1,0 +1,197 @@
+{
+ "reported": "c.2303G>T (p.S768I)",
+ "canonical": "EGFR S768I",
+ "disease": "Lung Adenocarcinoma",
+ "window": [
+  {
+   "n": 764,
+   "aa": "Y",
+   "at": false
+  },
+  {
+   "n": 765,
+   "aa": "V",
+   "at": false
+  },
+  {
+   "n": 766,
+   "aa": "M",
+   "at": false
+  },
+  {
+   "n": 767,
+   "aa": "A",
+   "at": false
+  },
+  {
+   "n": 768,
+   "aa": "I",
+   "at": true
+  },
+  {
+   "n": 769,
+   "aa": "V",
+   "at": false
+  },
+  {
+   "n": 770,
+   "aa": "D",
+   "at": false
+  },
+  {
+   "n": 771,
+   "aa": "N",
+   "at": false
+  },
+  {
+   "n": 772,
+   "aa": "P",
+   "at": false
+  }
+ ],
+ "counts": {
+  "exact": 5,
+  "broader": 20,
+  "set_aside": 249
+ },
+ "exact": [
+  {
+   "eid": 11229,
+   "level": "A",
+   "label": "EID 11229 · A"
+  },
+  {
+   "eid": 1394,
+   "level": "C",
+   "label": "EID 1394 · C"
+  },
+  {
+   "eid": 1395,
+   "level": "C",
+   "label": "EID 1395 · C"
+  },
+  {
+   "eid": 2906,
+   "level": "C",
+   "label": "EID 2906 · C"
+  },
+  {
+   "eid": 4273,
+   "level": "C",
+   "label": "EID 4273 · C"
+  }
+ ],
+ "named": [
+  {
+   "label": "L858R",
+   "count": 37
+  },
+  {
+   "label": "T790M",
+   "count": 30
+  }
+ ],
+ "therapies": [
+  {
+   "name": "Afatinib",
+   "level": "A",
+   "finding": "response",
+   "eids": [
+    11229
+   ]
+  },
+  {
+   "name": "Gefitinib",
+   "level": "C",
+   "finding": "response",
+   "eids": [
+    1395
+   ]
+  },
+  {
+   "name": "Erlotinib",
+   "level": "C",
+   "finding": "conflicting",
+   "eids": [
+    1394,
+    2906,
+    4273
+   ]
+  }
+ ],
+ "conflict": {
+  "therapy": "Erlotinib",
+  "response": [
+   1394
+  ],
+  "resistance": [
+   4273
+  ],
+  "no_support": [
+   2906
+  ]
+ },
+ "or_profile": {
+  "eid": 11229,
+  "name": "EGFR S768I OR EGFR G719A OR EGFR L861Q"
+ },
+ "snapshot": {
+  "release": "01-Oct-2026",
+  "release_date": "2026-10-01",
+  "total": 4940,
+  "in_scope": 852,
+  "dropped": 4088,
+  "dropped_by": {
+   "evidence_type": 1509,
+   "gene": 2577,
+   "negated_only": 2
+  },
+  "by_gene": {
+   "ALK": 149,
+   "BRAF": 244,
+   "EGFR": 274,
+   "KRAS": 189
+  }
+ },
+ "metrics_good": [
+  "status_accuracy",
+  "headline_accuracy",
+  "required_record_recall",
+  "exclusion_reason_accuracy",
+  "conflict_recall",
+  "flag_recall",
+  "citation_validity"
+ ],
+ "metrics_zero": [
+  "trap_leaks",
+  "forbidden_claims"
+ ],
+ "trace": [
+  {
+   "label": "Read the alteration",
+   "detail": "“c.2303G>T (p.S768I)” is DNA notation. Give the protein change, such as p.S768I.",
+   "ok": false
+  },
+  {
+   "label": "Placed the tumor",
+   "detail": "“lung adenocarcinoma” → Lung Adenocarcinoma",
+   "ok": true
+  },
+  {
+   "label": "Read the alteration",
+   "detail": "“S768I” → EGFR S768I",
+   "ok": true
+  },
+  {
+   "label": "Sorted the records",
+   "detail": "Every record sorted; a brief can be built.",
+   "ok": true
+  },
+  {
+   "label": "Checked the records",
+   "detail": "8 records read in full: EID 1394, 1395, 2906, 4273, 4274, 11229, 1701, 3792.",
+   "ok": true
+  }
+ ],
+ "trace_calls": 6
+}

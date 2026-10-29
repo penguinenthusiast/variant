@@ -33,6 +33,7 @@ export default function IntakePage() {
   const [specimen, setSpecimen] = useState("");
   const [system, setSystem] = useState<"template" | "agent">("template");
   const [agentReady, setAgentReady] = useState(false);
+  const [agentNote, setAgentNote] = useState<string | null>(null);
   const [reading, setReading] = useState<Reading | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [typing, setTyping] = useState("");
@@ -42,7 +43,9 @@ export default function IntakePage() {
   const [agentPreview, setAgentPreview] = useState<Preview | null>(null);
   const timer = useRef<number>(0);
 
-  useEffect(() => { api.meta().then((m) => setAgentReady(m.agent)).catch(() => setAgentReady(false)); }, []);
+  useEffect(() => {
+    api.meta().then((m) => { setAgentReady(m.agent); setAgentNote(m.agent_note ?? null); }).catch(() => setAgentReady(false));
+  }, []);
   useEffect(() => {
     const ctl = new AbortController();
     const t = window.setTimeout(() => {
@@ -219,10 +222,11 @@ export default function IntakePage() {
             <div className="run-row">
               <div role="radiogroup" aria-label="Run with" className="switch">
                 <button type="button" role="radio" aria-checked={system === "template"} className={system === "template" ? "on" : ""} onClick={() => setSystem("template")}>Rules · instant</button>
-                <button type="button" role="radio" aria-checked={system === "agent"} className={system === "agent" ? "on" : ""} onClick={() => setSystem("agent")} disabled={!agentReady} title={agentReady ? "" : "Needs an OpenRouter key"}>Agent · reads messy text</button>
+                <button type="button" role="radio" aria-checked={system === "agent"} className={system === "agent" ? "on" : ""} onClick={() => setSystem("agent")} disabled={!agentReady} title={agentReady ? "" : agentNote ?? "The agent isn't available"}>Agent · reads messy text</button>
               </div>
               <button className="btn" onClick={submit} disabled={busy || run.running || !text.trim() || !question.trim()}>{run.running ? "Agent running…" : busy ? "Building…" : "Build the brief"}</button>
             </div>
+            {agentNote && <p className="muted small" style={{ margin: 0 }}>{agentNote}</p>}
           </div>
         </section>
       </div>

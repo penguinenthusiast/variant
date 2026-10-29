@@ -21,6 +21,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Session */
+        get: operations["session_api_session_get"];
+        put?: never;
+        /**
+         * Sign In
+         * @description Exchange the access token for a session cookie; the cookie never holds the token.
+         */
+        post: operations["sign_in_api_session_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/home": {
         parameters: {
             query?: never;
@@ -30,6 +51,26 @@ export interface paths {
         };
         /** Get Home */
         get: operations["get_home_api_home_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/explainer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Explainer
+         * @description The facts behind the How it works and Architecture pages (Plan 08, D8).
+         */
+        get: operations["get_explainer_api_explainer_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -472,6 +513,38 @@ export interface components {
          * @enum {string}
          */
         ExcludeReason: "near_match" | "wrong_context" | "combination_partner_absent" | "context_missing" | "negation_unverified";
+        /** Explainer */
+        Explainer: {
+            /** Reported */
+            reported: string;
+            /** Canonical */
+            canonical: string;
+            /** Disease */
+            disease: string;
+            /** Window */
+            window: components["schemas"]["Residue"][];
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Exact */
+            exact: components["schemas"]["XRecord"][];
+            /** Named */
+            named: components["schemas"]["XGroup"][];
+            /** Therapies */
+            therapies: components["schemas"]["XTherapy"][];
+            conflict: components["schemas"]["XConflict"] | null;
+            or_profile: components["schemas"]["XProfile"] | null;
+            snapshot: components["schemas"]["XSnapshot"];
+            /** Metrics Good */
+            metrics_good: string[];
+            /** Metrics Zero */
+            metrics_zero: string[];
+            /** Trace */
+            trace: components["schemas"]["TraceStep"][];
+            /** Trace Calls */
+            trace_calls: number;
+        };
         /** Explanation */
         Explanation: {
             /** Key */
@@ -589,6 +662,12 @@ export interface components {
             model: string;
             /** Pending */
             pending: number;
+            /** Spent Usd */
+            spent_usd?: number | null;
+            /** Budget Usd */
+            budget_usd?: number | null;
+            /** Agent Note */
+            agent_note?: string | null;
         };
         /** NotApplicableGroup */
         NotApplicableGroup: {
@@ -836,6 +915,18 @@ export interface components {
             /** Eids */
             eids: number[];
         };
+        /** Session */
+        Session: {
+            /** Required */
+            required: boolean;
+            /** Signed In */
+            signed_in: boolean;
+        };
+        /** SessionIn */
+        SessionIn: {
+            /** Token */
+            token: string;
+        };
         /**
          * Significance
          * @enum {string}
@@ -894,6 +985,72 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** XConflict */
+        XConflict: {
+            /** Therapy */
+            therapy: string;
+            /** Response */
+            response: number[];
+            /** Resistance */
+            resistance: number[];
+            /** No Support */
+            no_support: number[];
+        };
+        /** XGroup */
+        XGroup: {
+            /** Label */
+            label: string;
+            /** Count */
+            count: number;
+        };
+        /** XProfile */
+        XProfile: {
+            /** Eid */
+            eid: number;
+            /** Name */
+            name: string;
+        };
+        /** XRecord */
+        XRecord: {
+            /** Eid */
+            eid: number;
+            /** Level */
+            level: string;
+            /** Label */
+            label: string;
+        };
+        /** XSnapshot */
+        XSnapshot: {
+            /** Release */
+            release: string;
+            /** Release Date */
+            release_date: string;
+            /** Total */
+            total: number;
+            /** In Scope */
+            in_scope: number;
+            /** Dropped */
+            dropped: number;
+            /** Dropped By */
+            dropped_by: {
+                [key: string]: number;
+            };
+            /** By Gene */
+            by_gene: {
+                [key: string]: number;
+            };
+        };
+        /** XTherapy */
+        XTherapy: {
+            /** Name */
+            name: string;
+            /** Level */
+            level: string;
+            /** Finding */
+            finding: string;
+            /** Eids */
+            eids: number[];
+        };
     };
     responses: never;
     parameters: never;
@@ -923,6 +1080,59 @@ export interface operations {
             };
         };
     };
+    session_api_session_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
+                };
+            };
+        };
+    };
+    sign_in_api_session_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_home_api_home_get: {
         parameters: {
             query?: never;
@@ -939,6 +1149,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Home"];
+                };
+            };
+        };
+    };
+    get_explainer_api_explainer_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Explainer"];
                 };
             };
         };

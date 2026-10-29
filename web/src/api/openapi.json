@@ -23,6 +23,59 @@
     }
    }
   },
+  "/api/session": {
+   "get": {
+    "summary": "Session",
+    "operationId": "session_api_session_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Session"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Sign In",
+    "description": "Exchange the access token for a session cookie; the cookie never holds the token.",
+    "operationId": "sign_in_api_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/home": {
    "get": {
     "summary": "Get Home",
@@ -34,6 +87,25 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/Home"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/explainer": {
+   "get": {
+    "summary": "Get Explainer",
+    "description": "The facts behind the How it works and Architecture pages (Plan 08, D8).",
+    "operationId": "get_explainer_api_explainer_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Explainer"
         }
        }
       }
@@ -1225,6 +1297,124 @@
     "title": "ExcludeReason",
     "description": "Why a record must stay out of the main evidence (scope \u00a76, case-format.md \u00a73)."
    },
+   "Explainer": {
+    "properties": {
+     "reported": {
+      "type": "string",
+      "title": "Reported"
+     },
+     "canonical": {
+      "type": "string",
+      "title": "Canonical"
+     },
+     "disease": {
+      "type": "string",
+      "title": "Disease"
+     },
+     "window": {
+      "items": {
+       "$ref": "#/components/schemas/Residue"
+      },
+      "type": "array",
+      "title": "Window"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Counts"
+     },
+     "exact": {
+      "items": {
+       "$ref": "#/components/schemas/XRecord"
+      },
+      "type": "array",
+      "title": "Exact"
+     },
+     "named": {
+      "items": {
+       "$ref": "#/components/schemas/XGroup"
+      },
+      "type": "array",
+      "title": "Named"
+     },
+     "therapies": {
+      "items": {
+       "$ref": "#/components/schemas/XTherapy"
+      },
+      "type": "array",
+      "title": "Therapies"
+     },
+     "conflict": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/XConflict"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "or_profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/XProfile"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "snapshot": {
+      "$ref": "#/components/schemas/XSnapshot"
+     },
+     "metrics_good": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Metrics Good"
+     },
+     "metrics_zero": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Metrics Zero"
+     },
+     "trace": {
+      "items": {
+       "$ref": "#/components/schemas/TraceStep"
+      },
+      "type": "array",
+      "title": "Trace"
+     },
+     "trace_calls": {
+      "type": "integer",
+      "title": "Trace Calls"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reported",
+     "canonical",
+     "disease",
+     "window",
+     "counts",
+     "exact",
+     "named",
+     "therapies",
+     "conflict",
+     "or_profile",
+     "snapshot",
+     "metrics_good",
+     "metrics_zero",
+     "trace",
+     "trace_calls"
+    ],
+    "title": "Explainer"
+   },
    "Explanation": {
     "properties": {
      "key": {
@@ -1552,6 +1742,39 @@
      "pending": {
       "type": "integer",
       "title": "Pending"
+     },
+     "spent_usd": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spent Usd"
+     },
+     "budget_usd": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Budget Usd"
+     },
+     "agent_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Agent Note"
      }
     },
     "type": "object",
@@ -2257,6 +2480,37 @@
     ],
     "title": "SectionHeadline"
    },
+   "Session": {
+    "properties": {
+     "required": {
+      "type": "boolean",
+      "title": "Required"
+     },
+     "signed_in": {
+      "type": "boolean",
+      "title": "Signed In"
+     }
+    },
+    "type": "object",
+    "required": [
+     "required",
+     "signed_in"
+    ],
+    "title": "Session"
+   },
+   "SessionIn": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token"
+    ],
+    "title": "SessionIn"
+   },
    "Significance": {
     "type": "string",
     "enum": [
@@ -2411,6 +2665,182 @@
      "type"
     ],
     "title": "ValidationError"
+   },
+   "XConflict": {
+    "properties": {
+     "therapy": {
+      "type": "string",
+      "title": "Therapy"
+     },
+     "response": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Response"
+     },
+     "resistance": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Resistance"
+     },
+     "no_support": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "No Support"
+     }
+    },
+    "type": "object",
+    "required": [
+     "therapy",
+     "response",
+     "resistance",
+     "no_support"
+    ],
+    "title": "XConflict"
+   },
+   "XGroup": {
+    "properties": {
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "label",
+     "count"
+    ],
+    "title": "XGroup"
+   },
+   "XProfile": {
+    "properties": {
+     "eid": {
+      "type": "integer",
+      "title": "Eid"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "eid",
+     "name"
+    ],
+    "title": "XProfile"
+   },
+   "XRecord": {
+    "properties": {
+     "eid": {
+      "type": "integer",
+      "title": "Eid"
+     },
+     "level": {
+      "type": "string",
+      "title": "Level"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     }
+    },
+    "type": "object",
+    "required": [
+     "eid",
+     "level",
+     "label"
+    ],
+    "title": "XRecord"
+   },
+   "XSnapshot": {
+    "properties": {
+     "release": {
+      "type": "string",
+      "title": "Release"
+     },
+     "release_date": {
+      "type": "string",
+      "title": "Release Date"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "in_scope": {
+      "type": "integer",
+      "title": "In Scope"
+     },
+     "dropped": {
+      "type": "integer",
+      "title": "Dropped"
+     },
+     "dropped_by": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Dropped By"
+     },
+     "by_gene": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "By Gene"
+     }
+    },
+    "type": "object",
+    "required": [
+     "release",
+     "release_date",
+     "total",
+     "in_scope",
+     "dropped",
+     "dropped_by",
+     "by_gene"
+    ],
+    "title": "XSnapshot"
+   },
+   "XTherapy": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "level": {
+      "type": "string",
+      "title": "Level"
+     },
+     "finding": {
+      "type": "string",
+      "title": "Finding"
+     },
+     "eids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Eids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "level",
+     "finding",
+     "eids"
+    ],
+    "title": "XTherapy"
    }
   }
  }

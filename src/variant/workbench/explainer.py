@@ -50,8 +50,14 @@ class XConflict(BaseModel):
     no_support: list[int]
 
 
+class XProfile(BaseModel):
+    eid: int
+    name: str  # e.g. "EGFR S768I OR EGFR G719A OR EGFR L861Q"
+
+
 class XSnapshot(BaseModel):
     release: str
+    release_date: str
     total: int
     in_scope: int
     dropped: int
@@ -69,6 +75,7 @@ class Explainer(BaseModel):
     named: list[XGroup]
     therapies: list[XTherapy]
     conflict: XConflict | None
+    or_profile: XProfile | None  # an exact record whose profile is a logic tree, to draw one
     snapshot: XSnapshot
     metrics_good: list[str]
     metrics_zero: list[str]
@@ -163,8 +170,17 @@ def build_explainer(repo: Path, matcher: Matcher, manifest: dict) -> Explainer:
         named=[XGroup(label=c.label.split(" · ")[0], count=c.count) for c in named],
         therapies=therapies,
         conflict=conflict,
+        or_profile=next(
+            (
+                XProfile(eid=r.eid, name=ev[r.eid].profile_name)
+                for r in exact
+                if " OR " in ev[r.eid].profile_name
+            ),
+            None,
+        ),
         snapshot=XSnapshot(
             release=manifest["release"],
+            release_date=manifest["release_date"],
             total=build["total_records"],
             in_scope=build["in_scope"],
             dropped=sum(build["dropped"].values()),

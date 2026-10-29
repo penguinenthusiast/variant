@@ -19,6 +19,8 @@ export type RunRow = S["RunRow"];
 export type Created = S["Created"];
 export type CaseIn = S["CaseIn"];
 export type Job = S["Job"];
+export type Explainer = S["Explainer"];
+export type Session = S["Session"];
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -36,13 +38,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       /* keep the status text */
     }
+    // A 401 means the workbench wants its access token: the app shows the sign-in screen.
+    if (res.status === 401 && path !== "/api/session") window.dispatchEvent(new Event(SIGN_IN));
     throw new ApiError(res.status, detail);
   }
   return res.json() as Promise<T>;
 }
 
+export const SIGN_IN = "variant:sign-in";
+
 export const api = {
   meta: () => request<Meta>("/api/meta"),
+  session: () => request<Session>("/api/session"),
+  signIn: (token: string) => request<Session>("/api/session", { method: "POST", body: JSON.stringify({ token }) }),
+  explainer: () => request<Explainer>("/api/explainer"),
   home: () => request<Home>("/api/home"),
   read: (gene: string, text: string, cancer: string, signal?: AbortSignal) =>
     request<Reading>("/api/read", { method: "POST", body: JSON.stringify({ gene, text, cancer }), signal }),
