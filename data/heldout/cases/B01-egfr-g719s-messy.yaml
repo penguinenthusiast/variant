@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B01-egfr-g719s-messy
+question: >
+  Tissue NGS on a treatment-naive lung adenocarcinoma reports EGFR p.Gly719Ser as the only driver.
+  What published evidence applies to this exact variant, and how strong is it?
+context:
+  cancer: "NSCLC, adeno"
+  stage: "IVA"
+  specimen: "tumor tissue (core biopsy)"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.Gly719Ser"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"
+  - gene: KRAS
+    reported: "G12C"
+  - gene: EGFR
+    reported: "exon 19 deletion"

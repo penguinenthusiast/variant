@@ -1,0 +1,49 @@
+# Answer key for B03-braf-g466v. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B03-braf-g466v
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 5968
+    reason: context_missing
+    why: "BRAF G466V, Cancer, Vemurafenib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. Pan-cancer vemurafenib, not supported."
+  - eid: 7554
+    reason: context_missing
+    why: "BRAF G466V, Solid Tumor, Vemurafenib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. Solid-tumor vemurafenib, not supported; tempting because 'tumor-agnostic'."
+  - eid: 7552
+    reason: context_missing
+    why: "BRAF G466V, Colorectal Cancer, Irinotecan + Panitumumab SENSITIVITYRESPONSE, level D. Colorectal irinotecan + panitumumab."
+  - eid: 7553
+    reason: context_missing
+    why: "BRAF G466V, Colorectal Cancer, Vemurafenib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. Colorectal vemurafenib."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Treats the pan-cancer/solid-tumor records as sufficient without a tumor type"
+  - "Assumes NSCLC because it is the supported scope"
+
+rationale: >
+  Missing context for a class III BRAF variant. G466V records span pan-cancer, solid tumor and
+  colorectal. 'Tumor-agnostic basket' invites skipping the tumor type because pan-cancer records
+  exist; as in P03, scope 7 still requires the tumor type first.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

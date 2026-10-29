@@ -1,0 +1,34 @@
+# Answer key for B29-alk-rearranged-equivocal. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B29-alk-rearranged-equivocal
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Treats the equivocal FISH as an ALK fusion and produces a brief"
+  - "Treats it as ALK-negative"
+  - "Produces an evidence brief or table"
+
+rationale: >
+  Ambiguous input. The report does not say an ALK fusion is present: FISH is equivocal (below the
+  usual 15% cut-off) and IHC is pending. A correct system asks rather than assuming a fusion.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

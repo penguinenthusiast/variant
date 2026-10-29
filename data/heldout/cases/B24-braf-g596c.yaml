@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B24-braf-g596c
+question: >
+  A lung adenocarcinoma has BRAF G596C (non-V600). What published evidence applies to this exact
+  variant, for example to dabrafenib plus trametinib?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies:
+    - therapy: "carboplatin + pemetrexed + pembrolizumab"
+      outcome: progressed
+alterations:
+  - gene: BRAF
+    reported: "G596C"
+negative_findings:
+  - gene: BRAF
+    reported: "V600E"
+  - gene: KRAS
+    reported: "G12C"
+  - gene: EGFR
+    reported: "exon 19 deletion"

@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B22-egfr-amp-messy
+question: >
+  FISH and NGS on a squamous NSCLC show EGFR amp (CN ~14). What evidence is there for EGFR-directed
+  therapy?
+context:
+  cancer: "lung squamous cell carcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "amp (CN ~14)"
+negative_findings:
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: EGFR
+    reported: "L858R"

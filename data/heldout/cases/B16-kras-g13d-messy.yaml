@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B16-kras-g13d-messy
+question: >
+  Hotspot panel on an FFPE block received without a pathology report: KRAS p.G13D (c.38G>A). What
+  evidence applies, especially for anti-EGFR antibodies?
+context:
+  cancer: null
+  stage: null
+  specimen: "FFPE block"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "p.G13D (c.38G>A)"

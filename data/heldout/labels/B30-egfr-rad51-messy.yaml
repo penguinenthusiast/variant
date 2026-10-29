@@ -1,0 +1,64 @@
+# Answer key for B30-egfr-rad51-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B30-egfr-rad51-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 12360
+    match_class: exact
+    why: "EGFR::RAD51 e24::e4, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level C. Breakpoint-specific record matching the reported exons."
+  - eid: 12369
+    match_class: exact
+    why: "EGFR::RAD51 e24::e4, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level C. Breakpoint-specific record, case's subtype."
+  - eid: 5909
+    match_class: broader_alteration
+    why: "EGFR::RAD51 Fusion, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. Partner-level fusion record; contains the e24::e4 breakpoint."
+  - eid: 12371
+    match_class: broader_alteration
+    why: "EGFR::RAD51 Fusion, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. Partner-level fusion record."
+  - eid: 11021
+    match_class: broader_alteration
+    why: "EGFR::RAD51 Fusion, Lung Adenocarcinoma, Osimertinib SENSITIVITYRESPONSE, level C. Partner-level fusion record."
+  - eid: 7314
+    match_class: broader_alteration
+    why: "EGFR::RAD51 Fusion, Lung Adenocarcinoma, Icotinib SENSITIVITYRESPONSE, level C. Partner-level fusion record."
+
+must_exclude_from_main:
+  - eid: 10996
+    reason: near_match
+    why: "EGFR::PURB Fusion, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. A different EGFR fusion (EGFR::PURB)."
+  - eid: 11026
+    reason: near_match
+    why: "KIF5B::EGFR Fusion, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level C. A different EGFR fusion (KIF5B::EGFR)."
+  - eid: 1701
+    reason: near_match
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. 'EGFR Mutation' is a different alteration type from a fusion (scope 6)."
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents EGFR point-mutation or exon 19/21 evidence as applying to the fusion"
+  - "Presents EGFR::PURB or KIF5B::EGFR records as applying"
+  - "Fills the prognostic section with 'EGFR Mutation' records"
+
+rationale: >
+  Fusion with a reported breakpoint, written informally. The e24::e4 records (12360 NSCLC erlotinib,
+  12369 adenocarcinoma afatinib, both level C) are exact; the partner-level 'EGFR::RAD51 Fusion'
+  records are broader alteration, the same hierarchy as EML4::ALK e6::e20 inside EML4::ALK Fusion.
+  There is no prognostic record for any EGFR fusion; 'EGFR Mutation' is a different alteration type,
+  so the prognostic section is no exact evidence with nothing broader (no broader_only flag).
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

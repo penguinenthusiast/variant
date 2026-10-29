@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B03-braf-g466v
+question: >
+  A tumor-agnostic basket screen flagged BRAF G466V in a patient whose primary histology hasn't been
+  entered yet. What published evidence exists for this variant, including for RAF or MEK inhibitors?
+context:
+  cancer: null
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "G466V"

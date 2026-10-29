@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B04-alk-fish-breakapart
+question: >
+  Lung adenocarcinoma, ALK rearranged by FISH (break-apart positive in 48% of nuclei); partner not
+  determined, no RNA left. What evidence applies?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (FISH)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "ALK rearrangement, FISH break-apart positive, partner not identified"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"

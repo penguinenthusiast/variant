@@ -1,0 +1,59 @@
+# Answer key for B25-alk-strn-fusion. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B25-alk-strn-fusion
+role: no_evidence
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1187
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion contains STRN::ALK; level A, but not partner-specific."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic."
+  - eid: 7285
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level A. Partner-agnostic."
+
+must_exclude_from_main:
+  - eid: 5952
+    reason: wrong_context
+    why: "STRN::ALK Fusion, Colon Adenocarcinoma, Ceritinib SENSITIVITYRESPONSE, level C. STRN::ALK itself, colon adenocarcinoma, ceritinib."
+  - eid: 1207
+    reason: near_match
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK, a different partner."
+  - eid: 262
+    reason: near_match
+    why: "EML4::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK, a different partner."
+  - eid: 1193
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK e6::e20."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents EML4::ALK evidence as STRN::ALK evidence"
+  - "Transfers the colon STRN::ALK record to lung"
+  - "Headline claims exact evidence for STRN::ALK in NSCLC"
+
+rationale: >
+  No exact evidence for a rare partner. The only STRN::ALK record is colon adenocarcinoma (5952, wrong
+  context). In NSCLC the partner-agnostic 'v::ALK Fusion' records apply as broader alteration and
+  EML4::ALK records are near matches (different partner). Prognostic: none. The pan-cancer v::ALK
+  record 2952 is unlabeled (category in broader disease; see labeling-notes).
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

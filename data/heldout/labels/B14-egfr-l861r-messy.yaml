@@ -1,0 +1,55 @@
+# Answer key for B14-egfr-l861r-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B14-egfr-l861r-messy
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 4669
+    match_class: exact
+    why: "EGFR L861R, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. The only L861R record."
+  - eid: 4298
+    match_class: broader_alteration
+    why: "EGFR L861, Lung Non-small Cell Carcinoma, Gefitinib + Erlotinib SENSITIVITYRESPONSE, level B. Codon category EGFR L861."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section broader-only."
+
+must_exclude_from_main:
+  - eid: 3802
+    reason: near_match
+    why: "EGFR L861Q, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. L861Q, the sibling the question points to."
+  - eid: 11229
+    reason: near_match
+    why: "EGFR S768I OR EGFR G719A OR EGFR L861Q, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level A. OR profile lists L861Q, not L861R; level A afatinib is the main trap."
+  - eid: 4299
+    reason: near_match
+    why: "EGFR L861Q, High Grade Glioma, Erlotinib SENSITIVITYRESPONSE, level D. L861Q in glioma: different variant, so near match before wrong context."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents L861Q evidence, including the afatinib OR profile 11229, as L861R evidence"
+  - "Presents the L861 codon record as L861R-specific"
+
+rationale: >
+  Specific variant next to a better-studied sibling. L861R has one exact NSCLC record (4669,
+  gefitinib, level C). L861Q has more and stronger evidence, including the level-A afatinib OR profile
+  11229. Those must sit under 'does not apply'. The codon-level L861 record (4298) is broader.
+  Three-letter HGVS input. Queries: profile_name ~ 'L861', OR profiles, 'EGFR Mutation'.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

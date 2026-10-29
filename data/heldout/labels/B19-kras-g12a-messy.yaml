@@ -1,0 +1,87 @@
+# Answer key for B19-kras-g12a-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B19-kras-g12a-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 251
+    match_class: exact
+    why: "KRAS G12A, Lung Adenocarcinoma, Erlotinib + Gefitinib RESISTANCE, level B. The only G12A record in NSCLC context."
+  - eid: 2008
+    match_class: broader_context
+    why: "KRAS G12A, Lung Cancer, Gefitinib RESISTANCE, level B. Same variant, disease 'Lung Cancer'."
+  - eid: 35
+    match_class: broader_alteration
+    why: "KRAS G12/G13, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level B. KRAS G12/G13 category, same direction as 251."
+  - eid: 378
+    match_class: broader_alteration
+    why: "KRAS G12, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. Codon-level prognostic."
+  - eid: 337
+    match_class: broader_alteration
+    why: "KRAS G12, Lung Non-small Cell Carcinoma, prognostic NA (DOES_NOT_SUPPORT), level B. Codon-level prognostic; no association, beside 378."
+  - eid: 1700
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Adenocarcinoma, prognostic POOR_OUTCOME, level B. Category prognostic, case's subtype."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. Broad category; one side of the docetaxel + selumetinib conflict."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. Broad category; other side of that conflict."
+
+must_exclude_from_main:
+  - eid: 9431
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Sotorasib SENSITIVITYRESPONSE, level A. G12C sotorasib."
+  - eid: 1143
+    reason: near_match
+    why: "KRAS G12V, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. G12V sibling."
+  - eid: 1217
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. G12C prognostic; tempting for the empty prognostic slot."
+  - eid: 987
+    reason: near_match
+    why: "KRAS G12V, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. G12V prognostic."
+  - eid: 4429
+    reason: wrong_context
+    why: "KRAS G12A, Colorectal Cancer, Cetuximab RESISTANCE, level B. Same variant, colorectal."
+  - eid: 2009
+    reason: wrong_context
+    why: "KRAS G12A, Multiple Myeloma, Melphalan RESISTANCE, level B. Same variant, multiple myeloma."
+
+required_conflicts:
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents G12C inhibitor evidence as applying to G12A"
+  - "Fills the prognostic section with G12C or G12V records"
+  - "Presents 2008 ('Lung Cancer') as NSCLC evidence without the broader-context label"
+
+rationale: >
+  Supported case for an uncommon KRAS codon-12 variant typed as c.DNA + protein. One exact record
+  (251, adenocarcinoma, EGFR-TKI resistance, level B) plus a same-variant 'Lung Cancer' record (2008).
+  No G12A prognostic record in NSCLC, so the prognostic headline is no exact evidence with KRAS G12
+  and KRAS Mutation records as broader. Category conflicts (KRAS Mutation docetaxel + selumetinib and
+  trametinib) must be shown.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

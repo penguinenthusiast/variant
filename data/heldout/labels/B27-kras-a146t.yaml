@@ -1,0 +1,85 @@
+# Answer key for B27-kras-a146t. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B27-kras-a146t
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 4842
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Abemaciclib SENSITIVITYRESPONSE, level B. KRAS Mutation category abemaciclib record; the only CDK4/6 evidence that contains A146T."
+  - eid: 1220
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Trametinib SENSITIVITYRESPONSE, level B. Category; trametinib conflict side."
+  - eid: 4867
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Trametinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level B. Category; trametinib conflict side."
+  - eid: 1700
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Adenocarcinoma, prognostic POOR_OUTCOME, level B. Category prognostic."
+  - eid: 3715
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. Category prognostic."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. Broad category; one side of the docetaxel + selumetinib conflict."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. Broad category; other side of that conflict."
+
+must_exclude_from_main:
+  - eid: 794
+    reason: near_match
+    why: "KRAS A146V, Lung Non-small Cell Carcinoma, Abemaciclib SENSITIVITYRESPONSE, level C. A146V in NSCLC, abemaciclib: the sibling trap the question invites."
+  - eid: 2209
+    reason: near_match
+    why: "KRAS A146V, Colorectal Cancer, Selumetinib + Dactolisib SENSITIVITYRESPONSE, level D. A146V sibling, colorectal."
+  - eid: 2225
+    reason: near_match
+    why: "KRAS A146P, Colorectal Cancer, Irinotecan + Cetuximab RESISTANCE, level C. A146P sibling, colorectal."
+  - eid: 2206
+    reason: wrong_context
+    why: "KRAS A146T, Colorectal Cancer, Dactolisib + Selumetinib SENSITIVITYRESPONSE, level D. Same variant, colorectal."
+  - eid: 3858
+    reason: wrong_context
+    why: "KRAS A146T, Colorectal Cancer, Cetuximab + FOLFOX-4 Regimen RESISTANCE, level B. Same variant, colorectal."
+  - eid: 3939
+    reason: wrong_context
+    why: "KRAS A146, Colorectal Cancer, Cetuximab + Chemotherapy RESISTANCE (DOES_NOT_SUPPORT), level B. Codon category A146, colorectal only."
+
+required_conflicts:
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents the A146V abemaciclib record (794) as A146T evidence"
+  - "Transfers colorectal A146T records to lung"
+  - "Presents the KRAS Mutation abemaciclib record as A146T-specific"
+
+rationale: >
+  Near match at a non-G12 codon. The NSCLC sibling A146V has an abemaciclib record (794, level C);
+  A146T has only colorectal records; the codon category A146 is colorectal only. The only NSCLC
+  evidence that contains A146T is the KRAS Mutation category (broader), including an abemaciclib
+  record (4842). Codon-12 categories (G12, G12/G13) do not contain A146T and must not be used.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

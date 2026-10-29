@@ -1,0 +1,226 @@
+# Held-out candidates · snapshot 2026-10-01
+
+Mined from evidence.jsonl only. Development variants excluded: ALK R1275Q, BRAF V600E, EGFR A763_Y764insFQEA, EGFR L858R, EGFR T790M, KRAS G12D.
+
+## Variants with NSCLC evidence (supported candidates)
+
+- **KRAS Mutation**: 21 NSCLC records, 23 elsewhere
+- **v::ALK Fusion**: 23 NSCLC records, 13 elsewhere
+- **BRAF V600**: 1 NSCLC records, 21 elsewhere
+- **EGFR Exon 19 Deletion**: 18 NSCLC records, 0 elsewhere
+- **KRAS G12C**: 4 NSCLC records, 13 elsewhere
+- **EGFR Mutation**: 14 NSCLC records, 3 elsewhere
+- **KRAS G12/G13**: 1 NSCLC records, 11 elsewhere
+- **KRAS G12V**: 3 NSCLC records, 9 elsewhere
+- **EGFR Amplification**: 5 NSCLC records, 6 elsewhere
+- **KRAS G12A**: 1 NSCLC records, 8 elsewhere
+- **EGFR Overexpression**: 3 NSCLC records, 6 elsewhere
+- **EML4::ALK Fusion**: 7 NSCLC records, 1 elsewhere
+- **EML4::ALK e6::e20**: 7 NSCLC records, 1 elsewhere
+- **ALK I1171**: 7 NSCLC records, 0 elsewhere
+- **EGFR Exon 20 Insertion**: 7 NSCLC records, 0 elsewhere
+- **EGFR::RAD51 Fusion**: 7 NSCLC records, 0 elsewhere
+- **KRAS G12**: 2 NSCLC records, 3 elsewhere
+- **EGFR S768I**: 4 NSCLC records, 1 elsewhere
+- **EGFR Expression**: 1 NSCLC records, 4 elsewhere
+- **EGFR G719S**: 3 NSCLC records, 1 elsewhere
+- **EML4::ALK e20::e20**: 3 NSCLC records, 0 elsewhere
+- **EGFR E746_A750del**: 2 NSCLC records, 1 elsewhere
+- **KRAS A146V**: 1 NSCLC records, 1 elsewhere
+- **EML4::ALK e2::e20**: 1 NSCLC records, 1 elsewhere
+- **EGFR G719**: 2 NSCLC records, 0 elsewhere
+- **EGFR G719A**: 2 NSCLC records, 0 elsewhere
+- **EGFR L861Q**: 1 NSCLC records, 1 elsewhere
+- **EGFR L747_P753delinsS**: 1 NSCLC records, 1 elsewhere
+- **EGFR A767_V769dupASV**: 2 NSCLC records, 0 elsewhere
+- **EGFR Rare Exon 18-21 Mutation**: 2 NSCLC records, 0 elsewhere
+- **EGFR::RAD51 e24::e4**: 2 NSCLC records, 0 elsewhere
+- **EGFR Exon 18 Overexpression**: 1 NSCLC records, 0 elsewhere
+- **EGFR Y1092 PHOSPHORYLATION**: 1 NSCLC records, 0 elsewhere
+- **EGFR C797S**: 1 NSCLC records, 0 elsewhere
+- **ALK Mutation**: 1 NSCLC records, 0 elsewhere
+- **BRAF G596C**: 1 NSCLC records, 0 elsewhere
+- **EGFR D761Y**: 1 NSCLC records, 0 elsewhere
+- **EGFR S720**: 1 NSCLC records, 0 elsewhere
+- **EGFR K757R**: 1 NSCLC records, 0 elsewhere
+- **EGFR E746G**: 1 NSCLC records, 0 elsewhere
+- **EGFR V769_D770insASV**: 1 NSCLC records, 0 elsewhere
+- **EGFR Wildtype**: 1 NSCLC records, 0 elsewhere
+- **EGFR V742A**: 1 NSCLC records, 0 elsewhere
+- **EGFR E746_T751>I**: 1 NSCLC records, 0 elsewhere
+- **EGFR G719D**: 1 NSCLC records, 0 elsewhere
+- **EGFR L747P**: 1 NSCLC records, 0 elsewhere
+- **EGFR V774A**: 1 NSCLC records, 0 elsewhere
+- **EGFR V774M**: 1 NSCLC records, 0 elsewhere
+- **EGFR K806E**: 1 NSCLC records, 0 elsewhere
+- **EGFR N826Y**: 1 NSCLC records, 0 elsewhere
+- **EGFR V834I**: 1 NSCLC records, 0 elsewhere
+- **EGFR L838P**: 1 NSCLC records, 0 elsewhere
+- **EGFR N842S**: 1 NSCLC records, 0 elsewhere
+- **EGFR T847I**: 1 NSCLC records, 0 elsewhere
+- **EGFR V851I**: 1 NSCLC records, 0 elsewhere
+- **EGFR D770_N771insSVD**: 1 NSCLC records, 0 elsewhere
+- **EGFR H773_V774insH**: 1 NSCLC records, 0 elsewhere
+- **EGFR L861**: 1 NSCLC records, 0 elsewhere
+- **EGFR R776C**: 1 NSCLC records, 0 elsewhere
+- **EGFR H773_V774insNPH**: 1 NSCLC records, 0 elsewhere
+- **EGFR D770_N771insGL**: 1 NSCLC records, 0 elsewhere
+- **EGFR A864T**: 1 NSCLC records, 0 elsewhere
+- **EGFR N826S**: 1 NSCLC records, 0 elsewhere
+- **EGFR D770_N771insGT**: 1 NSCLC records, 0 elsewhere
+- **EGFR L747_S752delinsQ**: 1 NSCLC records, 0 elsewhere
+- **EGFR L861R**: 1 NSCLC records, 0 elsewhere
+- **EGFR M766_A767insAI**: 1 NSCLC records, 0 elsewhere
+- **EGFR Y764_V765insHH**: 1 NSCLC records, 0 elsewhere
+- **EGFR D770delinsGY**: 1 NSCLC records, 0 elsewhere
+- **EGFR P772_H773insYNP**: 1 NSCLC records, 0 elsewhere
+- **EGFR P772_V774insPHV**: 1 NSCLC records, 0 elsewhere
+- **EGFR Gain-of-function**: 1 NSCLC records, 0 elsewhere
+- **EGFR M766_A767insASV**: 1 NSCLC records, 0 elsewhere
+- **EGFR D770_N771insNPG**: 1 NSCLC records, 0 elsewhere
+- **EGFR R705K**: 1 NSCLC records, 0 elsewhere
+- **EGFR Rare Mutation**: 1 NSCLC records, 0 elsewhere
+- **EGFR N771_P772insL**: 1 NSCLC records, 0 elsewhere
+- **EGFR D770_N771insG**: 1 NSCLC records, 0 elsewhere
+- **EGFR S768_D770dup**: 1 NSCLC records, 0 elsewhere
+- **EGFR::PURB Fusion**: 1 NSCLC records, 0 elsewhere
+- **KIF5B::EGFR Fusion**: 1 NSCLC records, 0 elsewhere
+
+## Variants with evidence only outside NSCLC (no-evidence / missing-context)
+
+- **AGAP3::BRAF Fusion**: 1 records · Skin Melanoma
+- **AGK::BRAF Fusion**: 3 records · Melanoma
+- **ALK Alternative Transcript (ATI)**: 2 records · Mucosal Melanoma; Skin Melanoma
+- **ALK Exon 4-11 Deletion**: 1 records · Neuroblastoma
+- **ALK F1174L**: 7 records · Neuroblastoma
+- **ALK F1245C**: 2 records · Neuroblastoma
+- **ALK F1245V**: 1 records · Neuroblastoma
+- **ALK I1171T**: 1 records · Neuroblastoma
+- **BRAF A598V**: 1 records · Melanoma
+- **BRAF Amplification**: 1 records · Colorectal Cancer
+- **BRAF D594A**: 1 records · Skin Melanoma
+- **BRAF D594G**: 8 records · Cancer; Colorectal Cancer; Skin Melanoma
+- **BRAF D594K**: 2 records · Colorectal Cancer
+- **BRAF D594V**: 1 records · Skin Melanoma
+- **BRAF Exon 15 Mutation**: 2 records · Gastrointestinal Stromal Tumor
+- **BRAF G464V**: 1 records · Cancer
+- **BRAF G466V**: 4 records · Cancer; Colorectal Cancer; Solid Tumor
+- **BRAF G469**: 1 records · Melanoma
+- **BRAF G469A**: 1 records · Cancer
+- **BRAF G469E**: 2 records · Skin Melanoma
+- **BRAF G496A**: 1 records · Cancer
+- **BRAF G596R**: 2 records · Cancer; Colorectal Cancer
+- **BRAF G606E**: 1 records · Cancer
+- **BRAF K483M**: 1 records · Skin Melanoma
+- **BRAF K601E**: 1 records · Skin Melanoma
+- **BRAF L485_P490del**: 1 records · Cancer
+- **BRAF L505H**: 2 records · Melanoma
+- **BRAF L525R**: 1 records · Solid Tumor
+- **BRAF L597Q**: 3 records · Cancer; Skin Melanoma
+- **BRAF L597R**: 2 records · Melanoma; Skin Melanoma
+- **BRAF L597S**: 2 records · Skin Melanoma
+- **BRAF L597V**: 1 records · Skin Melanoma
+- **BRAF Mutation**: 12 records · Cancer; Colorectal Cancer
+- **BRAF N486_P490del**: 1 records · Pancreatic Cancer
+- **BRAF N581S**: 1 records · Cancer
+- **BRAF Non-V600**: 2 records · Colorectal Cancer; Solid Tumor
+- **BRAF P731T**: 1 records · Cancer
+- **BRAF T599dup**: 1 records · Ganglioglioma
+- **BRAF V600D**: 5 records · Melanoma
+- **BRAF V600K**: 10 records · Melanoma; Skin Melanoma
+- **BRAF V600_K601>E**: 1 records · Melanoma
+- **BRAF Wildtype**: 1 records · Melanoma
+- **BRAF intron 10 rearrangement**: 2 records · Cancer; Melanoma
+- **BRAF intron 9 rearrangement**: 2 records · Cancer; Melanoma
+- **BRAF::CUL1 Fusion**: 1 records · Ovarian Serous Carcinoma
+- **CAD::ALK Fusion**: 1 records · Colorectal Cancer
+- **CLTC::ALK Fusion**: 3 records · Diffuse Large B-cell Lymphoma
+- **CUX1::BRAF Fusion**: 1 records · Pancreatic Cancer
+- **DCTN1::ALK Fusion**: 1 records · Inflammatory Myofibroblastic Tumor
+- **EGFR A289V**: 1 records · High Grade Glioma
+- **EGFR C797Y**: 1 records · Cancer
+- **EGFR Copy Number Variation**: 1 records · Head And Neck Squamous Cell Carcinoma
+- **EGFR E734Q**: 1 records · Cancer
+- **EGFR E868G**: 1 records · Cancer
+- **EGFR Exon 4 Deletion**: 1 records · Epithelial Ovarian Cancer
+- **EGFR G465R**: 2 records · Colorectal Cancer
+- **EGFR G598V**: 1 records · Cancer
+- **EGFR G724S**: 1 records · Colorectal Cancer
+- **EGFR K467T**: 2 records · Colorectal Cancer
+- **EGFR L838V**: 1 records · Cancer
+- **EGFR P753S**: 1 records · Skin Squamous Cell Carcinoma
+- **EGFR R108K**: 1 records · High Grade Glioma
+- **EGFR R451C**: 1 records · Colorectal Cancer
+- **EGFR R831H**: 1 records · Cancer
+- **EGFR S492R**: 4 records · Colorectal Cancer
+- **EGFR T263P**: 1 records · High Grade Glioma
+- **EGFR T785A**: 1 records · Cancer
+- **EGFR V441F**: 1 records · Colorectal Cancer
+- **EGFR VIII**: 6 records · Brain Glioma; Glioblastoma; Head And Neck Squamous Cell Carcinoma; High Grade Glioma
+- **EGFR W731L**: 1 records · Cancer
+- **EGFR Y801H**: 1 records · Cancer
+- **KANK4::ALK Fusion**: 1 records · Pancreatic Acinar Cell Adenocarcinoma
+- **KIAA1549::BRAF Fusion**: 9 records · Childhood Low-grade Glioma; Childhood Pilocytic Astrocytoma; Skin Melanoma; Spindle Cell Sarcoma
+- **KRAS A146**: 1 records · Colorectal Cancer
+- **KRAS A146P**: 1 records · Colorectal Cancer
+- **KRAS A146T**: 3 records · Colorectal Cancer
+- **KRAS Amplification**: 3 records · Endometrial Cancer; Melanoma; Skin Melanoma
+- **KRAS Exon 2 Mutation**: 11 records · Colorectal Cancer; Pancreatic Cancer; Pancreatic Carcinoma; Rectum Cancer
+- **KRAS G12R**: 5 records · Colorectal Cancer; Pancreatic Cancer
+- **KRAS G12S**: 8 records · Colorectal Cancer; Lung Cancer; Multiple Myeloma
+- **KRAS G13**: 1 records · Multiple Myeloma
+- **KRAS G13D**: 14 records · Breast Cancer; Colorectal Cancer
+- **KRAS G13V**: 1 records · Colorectal Cancer
+- **KRAS Q22***: 1 records · Colon Mucinous Adenocarcinoma
+- **KRAS Q61**: 2 records · Colorectal Cancer; Multiple Myeloma
+- **KRAS Q61H**: 2 records · Colorectal Cancer
+- **KRAS Q61K**: 1 records · Colorectal Cancer
+- **KRAS Q61L**: 1 records · Colorectal Cancer
+- **KRAS Q61R**: 1 records · Colorectal Cancer
+- **KRAS RS61764370**: 2 records · Epithelial Ovarian Cancer; Head And Neck Squamous Cell Carcinoma
+- **KRAS Wildtype**: 1 records · Colorectal Cancer
+- **MACF1::BRAF Fusion**: 1 records · Cancer
+- **NPM1::ALK Fusion**: 3 records · Anaplastic Large Cell Lymphoma; Cancer
+- **NRF1::BRAF Fusion**: 1 records · Transitional Cell Carcinoma
+- **PAPSS1::BRAF Fusion**: 2 records · Melanoma
+- **PPFIBP2::BRAF Fusion**: 1 records · Skin Melanoma
+- **RANBP2::ALK Fusion**: 1 records · Inflammatory Myofibroblastic Tumor
+- **STRN::ALK Fusion**: 1 records · Colon Adenocarcinoma
+- **TRIM24::BRAF Fusion**: 2 records · Melanoma; Skin Melanoma
+- **ZKSCAN1::BRAF Fusion**: 1 records · Melanoma
+
+## Codons with more than one substitution (near-match candidates)
+
+- ALK F1245: F1245C, F1245V
+- BRAF D594: D594A, D594G, D594K, D594V
+- BRAF G469: G469A, G469E
+- BRAF G596: G596C, G596R
+- BRAF L597: L597Q, L597R, L597S, L597V
+- BRAF V600: V600D, V600E, V600K
+- EGFR C797: C797S, C797Y
+- EGFR G719: G719A, G719D, G719S
+- EGFR L838: L838P, L838V
+- EGFR L861: L861Q, L861R
+- EGFR N826: N826S, N826Y
+- EGFR V774: V774A, V774M
+- KRAS A146: A146P, A146T, A146V
+- KRAS G12: G12A, G12C, G12D, G12R, G12S, G12V
+- KRAS G13: G13D, G13V
+- KRAS Q61: Q61H, Q61K, Q61L, Q61R
+
+## NSCLC conflict groups (same profile and therapies, opposite significance)
+
+- **EGFR S768I** · Erlotinib
+  - EID 1394 · EGFR S768I · Lung Adenocarcinoma (nsclc_subtype) · predictive SENSITIVITYRESPONSE SUPPORTS · level C · Erlotinib
+  - EID 2906 · EGFR S768I · Lung Non-small Cell Carcinoma (nsclc) · predictive SENSITIVITYRESPONSE DOES_NOT_SUPPORT · level C · Erlotinib
+  - EID 4273 · EGFR S768I · Lung Adenocarcinoma (nsclc_subtype) · predictive RESISTANCE SUPPORTS · level C · Erlotinib
+- **EGFR T790M** · Afatinib (dev variant)
+  - EID 1863 · EGFR T790M · Lung Non-small Cell Carcinoma (nsclc) · predictive RESISTANCE SUPPORTS · level B · Afatinib
+  - EID 2163 · EGFR T790M · Lung Non-small Cell Carcinoma (nsclc) · predictive SENSITIVITYRESPONSE SUPPORTS · level D · Afatinib
+  - EID 2164 · EGFR T790M · Lung Non-small Cell Carcinoma (nsclc) · predictive SENSITIVITYRESPONSE SUPPORTS · level D · Afatinib
+- **EGFR T790M** · Dacomitinib (dev variant)
+  - EID 240 · EGFR T790M · Lung Non-small Cell Carcinoma (nsclc) · predictive RESISTANCE SUPPORTS · level B · Dacomitinib
+  - EID 2161 · EGFR T790M · Lung Non-small Cell Carcinoma (nsclc) · predictive SENSITIVITYRESPONSE SUPPORTS · level D · Dacomitinib
+- **KRAS Mutation** · Docetaxel + Selumetinib
+  - EID 999 · KRAS Mutation · Lung Non-small Cell Carcinoma (nsclc) · predictive SENSITIVITYRESPONSE SUPPORTS · level B · Selumetinib + Docetaxel
+  - EID 2998 · KRAS Mutation · Lung Non-small Cell Carcinoma (nsclc) · predictive RESISTANCE SUPPORTS · level A · Selumetinib + Docetaxel

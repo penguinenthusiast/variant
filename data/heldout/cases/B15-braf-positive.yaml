@@ -1,0 +1,13 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B15-braf-positive
+question: >
+  Outside pathology report for a lung adenocarcinoma just says BRAF positive. What evidence applies?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: null
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "BRAF positive"

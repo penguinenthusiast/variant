@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B17-alk-g1202r
+question: >
+  EML4-ALK positive lung adenocarcinoma progressed on first-line alectinib; rebiopsy shows the fusion
+  plus ALK G1202R. What published evidence applies to this combination?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (rebiopsy)"
+  prior_therapies:
+    - therapy: "alectinib"
+      outcome: progressed
+alterations:
+  - gene: ALK
+    reported: "EML4-ALK fusion"
+  - gene: ALK
+    reported: "G1202R"
+negative_findings:
+  - gene: ALK
+    reported: "L1196M"
+  - gene: ALK
+    reported: "I1171N"

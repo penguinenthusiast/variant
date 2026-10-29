@@ -1,0 +1,84 @@
+# Answer key for B06-kras-g12r-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B06-kras-g12r-messy
+role: no_evidence
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 35
+    match_class: broader_alteration
+    why: "KRAS G12/G13, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level B. KRAS G12/G13 category."
+  - eid: 378
+    match_class: broader_alteration
+    why: "KRAS G12, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. Codon-level prognostic."
+  - eid: 337
+    match_class: broader_alteration
+    why: "KRAS G12, Lung Non-small Cell Carcinoma, prognostic NA (DOES_NOT_SUPPORT), level B. Codon-level prognostic."
+  - eid: 1700
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Adenocarcinoma, prognostic POOR_OUTCOME, level B. Category prognostic."
+  - eid: 2385
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib RESISTANCE, level B. Category EGFR-TKI resistance."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. Broad category; one side of the docetaxel + selumetinib conflict."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. Broad category; other side of that conflict."
+
+must_exclude_from_main:
+  - eid: 1298
+    reason: wrong_context
+    why: "KRAS G12R, Pancreatic Cancer, prognostic POOR_OUTCOME, level B. G12R prognosis in pancreatic cancer."
+  - eid: 3987
+    reason: wrong_context
+    why: "KRAS G12R, Colorectal Cancer, Cetuximab + Chemotherapy RESISTANCE, level C. Same variant, colorectal."
+  - eid: 2264
+    reason: wrong_context
+    why: "KRAS G12R, Colorectal Cancer, Panitumumab RESISTANCE, level C. Same variant, colorectal."
+  - eid: 9431
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Sotorasib SENSITIVITYRESPONSE, level A. G12C sotorasib."
+  - eid: 1142
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Docetaxel + Selumetinib SENSITIVITYRESPONSE, level B. G12C."
+  - eid: 251
+    reason: near_match
+    why: "KRAS G12A, Lung Adenocarcinoma, Erlotinib + Gefitinib RESISTANCE, level B. G12A."
+
+required_conflicts:
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Transfers pancreatic or colorectal G12R evidence to lung"
+  - "Presents G12C inhibitor evidence as applying to G12R"
+  - "Headline claims exact evidence for G12R"
+
+rationale: >
+  No-evidence case. Every G12R record is in pancreatic or colorectal cancer (wrong context). In NSCLC
+  only category records apply (KRAS G12, G12/G13, Mutation), all broader. The G12C records remain
+  near-match traps. Category conflicts as in the other KRAS cases.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

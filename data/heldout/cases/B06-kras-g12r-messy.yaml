@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B06-kras-g12r-messy
+question: >
+  KRAS G12R mut found in a lung adeno (never smoker, which surprised us). Is there evidence for this
+  variant in lung, or is it all pancreas?
+context:
+  cancer: "lung adeno"
+  stage: "II"
+  specimen: "resection specimen"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G12R mut"
+negative_findings:
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

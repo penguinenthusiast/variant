@@ -1,0 +1,30 @@
+schema_version: 1
+expected:
+  B01-egfr-g719s-messy:
+  - EGFR G719S
+  B04-alk-fish-breakapart:
+  - v::ALK Fusion
+  B06-kras-g12r-messy:
+  - KRAS G12R
+  B07-egfr-s768i-messy:
+  - EGFR S768I
+  B10-egfr-ex19-e746-messy:
+  - EGFR E746_A750del
+  B13-alk-eml4-v3-messy:
+  - EML4::ALK e6::e20
+  B14-egfr-l861r-messy:
+  - EGFR L861R
+  B15-braf-positive: ask
+  B16-kras-g13d-messy:
+  - KRAS G13D
+  B19-kras-g12a-messy:
+  - KRAS G12A
+  B20-braf-d594g-messy:
+  - BRAF D594G
+  B22-egfr-amp-messy:
+  - EGFR Amplification
+  B23-kras-g12s-messy:
+  - KRAS G12S
+  B29-alk-rearranged-equivocal: ask
+  B30-egfr-rad51-messy:
+  - EGFR::RAD51 e24::e4

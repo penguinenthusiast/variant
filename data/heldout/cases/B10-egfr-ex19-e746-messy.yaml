@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B10-egfr-ex19-e746-messy
+question: >
+  Newly diagnosed lung adenocarcinoma, PCR plus NGS reports ex19del (E746_A750del). What published
+  evidence applies to this specific deletion versus exon 19 deletions as a class?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IVB"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "ex19del (E746_A750del)"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"
+  - gene: EGFR
+    reported: "T790M"

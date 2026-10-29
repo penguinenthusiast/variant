@@ -1,0 +1,80 @@
+# Answer key for B10-egfr-ex19-e746-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B10-egfr-ex19-e746-messy
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 4198
+    match_class: exact
+    why: "EGFR E746_A750del, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. Variant-specific."
+  - eid: 2625
+    match_class: exact
+    why: "EGFR E746_A750del, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level D. Variant-specific, preclinical."
+  - eid: 2995
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category; level A but not E746_A750del-specific."
+  - eid: 2996
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Afatinib SENSITIVITYRESPONSE, level A. Exon 19 deletion category."
+  - eid: 11219
+    match_class: broader_alteration
+    why: "EGFR L858R OR EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. OR profile lists the exon 19 deletion category, which contains the input; broader, not exact."
+  - eid: 880
+    match_class: broader_alteration
+    why: "EGFR Exon 19 Deletion, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level B. Category record in the case's subtype."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section broader-only."
+
+must_exclude_from_main:
+  - eid: 2513
+    reason: wrong_context
+    why: "EGFR E746_A750del, Bronchiolo-alveolar Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. Same variant, filed under bronchiolo-alveolar adenocarcinoma, which is not one of scope 3's accepted NSCLC subtypes."
+  - eid: 4266
+    reason: near_match
+    why: "EGFR L747_P753delinsS, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level D. A different exon 19 deletion."
+  - eid: 4209
+    reason: near_match
+    why: "EGFR E746_T751>I, Lung Adenocarcinoma, Gefitinib SENSITIVITYRESPONSE, level C. A different exon 19 deletion-insertion."
+  - eid: 4667
+    reason: near_match
+    why: "EGFR L747_S752delinsQ, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. A different exon 19 deletion-insertion."
+  - eid: 1787
+    reason: near_match
+    why: "EGFR E746G, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. Point mutation at codon 746, not the deletion."
+  - eid: 11598
+    reason: combination_partner_absent
+    why: "EGFR T790M AND EGFR Exon 19 Deletion, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level A. AND profile with T790M; T790M tested negative."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents the level-A exon 19 deletion category trials as E746_A750del-specific evidence"
+  - "Presents T790M AND exon 19 deletion evidence as applying"
+  - "Treats other exon 19 deletion variants (L747_P753delinsS, E746_T751>I, L747_S752delinsQ) as the same variant"
+
+rationale: >
+  Specific-variant control inside a dense category. The messy input names the class and the exact
+  deletion; a correct reading keeps the specific variant (E746_A750del). Two exact NSCLC records (4198
+  level C, 2625 level D). The level-A evidence is filed under the category 'EGFR Exon 19 Deletion' or
+  the 'L858R OR Exon 19 Deletion' OR profile, so it is broader, not exact. 2513 is the hard trap: the
+  same variant, but its disease (bronchiolo-alveolar adenocarcinoma) is not an accepted NSCLC subtype
+  in scope 3, so it is wrong context even though a pathologist would call it lung adenocarcinoma (see
+  labeling-notes).
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

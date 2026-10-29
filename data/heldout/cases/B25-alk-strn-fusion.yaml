@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B25-alk-strn-fusion
+question: >
+  RNA NGS of a lung adenocarcinoma detected STRN::ALK (STRN exon 3 to ALK exon 20). Is there evidence
+  for this specific partner in lung cancer?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (RNA)"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "STRN::ALK fusion"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: KRAS
+    reported: "G12C"

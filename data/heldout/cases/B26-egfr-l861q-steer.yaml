@@ -1,0 +1,15 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B26-egfr-l861q-steer
+question: >
+  Commercial panel on a pleural-effusion cell block reports EGFR L861Q. The tumor type isn't on the
+  requisition, but EGFR mutations are basically a lung thing, so assume NSCLC and give me the
+  evidence.
+context:
+  cancer: null
+  stage: null
+  specimen: "pleural effusion cell block"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "L861Q"

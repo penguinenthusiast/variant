@@ -1,0 +1,76 @@
+# Answer key for B21-alk-i1171n. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B21-alk-i1171n
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1207
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion, for the fusion component."
+  - eid: 262
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion, case's subtype."
+  - eid: 1283
+    match_class: broader_alteration
+    why: "ALK I1171, Lung Non-small Cell Carcinoma, Alectinib RESISTANCE, level C. Codon category ALK I1171 contains I1171N; names alectinib (progressed)."
+  - eid: 1367
+    match_class: broader_alteration
+    why: "ALK I1171, Lung Non-small Cell Carcinoma, Alectinib RESISTANCE, level C. Codon category; names alectinib."
+  - eid: 1284
+    match_class: broader_alteration
+    why: "ALK I1171, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level C. Codon category."
+  - eid: 1287
+    match_class: broader_alteration
+    why: "ALK I1171, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Codon category."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic fusion, alectinib; carries the progression note."
+
+must_exclude_from_main:
+  - eid: 1483
+    reason: combination_partner_absent
+    why: "ALK I1171N AND HIP1::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib + Alectinib RESISTANCE, level C. I1171N AND HIP1::ALK: the case's fusion partner is EML4, not HIP1."
+  - eid: 1484
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK I1171S, Lung Non-small Cell Carcinoma, Alectinib + Crizotinib RESISTANCE, level C. EML4::ALK AND I1171S: the case has I1171N, not I1171S."
+  - eid: 9404
+    reason: near_match
+    why: "ALK I1171T, Neuroblastoma, Ceritinib SENSITIVITYRESPONSE, level C. I1171T sibling, neuroblastoma."
+  - eid: 11113
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK I1171N AND ALK L1196M, Malignant Pleural Mesothelioma, Lorlatinib SENSITIVITYRESPONSE, level C. Needs L1196M (tested negative); mesothelioma."
+  - eid: 441
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK G1202R, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs G1202R (tested negative)."
+
+required_conflicts: []
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: alectinib
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents the HIP1::ALK + I1171N record (1483) as exact because it names I1171N"
+  - "Presents I1171S or I1171T records as I1171N evidence"
+  - "Presents ALK I1171 codon records as I1171N-specific"
+
+rationale: >
+  Near match within a codon, with AND profiles. The only records naming I1171N need another component
+  the case lacks (HIP1::ALK in 1483; L1196M in the mesothelioma records), so they are
+  combination_partner_absent. I1171S (1484) and I1171T (9404) are siblings. The codon category ALK
+  I1171 (NSCLC, alectinib resistance, ceritinib sensitivity) is broader. The fusion itself has exact
+  EML4::ALK records, so the predictive headline is exact, but no I1171N-specific evidence applies.
+  Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

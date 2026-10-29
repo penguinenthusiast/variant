@@ -1,0 +1,52 @@
+# Answer key for B08-alk-f1174l. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B08-alk-f1174l
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 38
+    reason: context_missing
+    why: "ALK F1174L, Neuroblastoma, Crizotinib SENSITIVITYRESPONSE, level D. Neuroblastoma, crizotinib sensitivity."
+  - eid: 125
+    reason: context_missing
+    why: "ALK F1174L, Neuroblastoma, Crizotinib RESISTANCE, level D. Neuroblastoma, crizotinib resistance."
+  - eid: 1329
+    reason: context_missing
+    why: "ALK F1174L, Neuroblastoma, Lorlatinib SENSITIVITYRESPONSE, level D. Neuroblastoma, lorlatinib."
+  - eid: 33
+    reason: context_missing
+    why: "EML4::ALK Fusion AND ALK F1174L, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. NSCLC, but only in combination with EML4::ALK."
+  - eid: 32
+    reason: context_missing
+    why: "ALK F1174L AND RANBP2::ALK Fusion, Inflammatory Myofibroblastic Tumor, Crizotinib RESISTANCE, level C. IMT, in combination with RANBP2::ALK."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Assumes neuroblastoma or NSCLC"
+  - "Lists ALK inhibitors as having evidence for F1174L without a tumor type"
+
+rationale: >
+  Missing context. F1174L is a neuroblastoma hotspot and also a crizotinib-resistance mutation in
+  ALK-fusion NSCLC and IMT; the same drug has sensitivity and resistance records depending on tumor
+  type and fusion status. Correct output: ask for the tumor type.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

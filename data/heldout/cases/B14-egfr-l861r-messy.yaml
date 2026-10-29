@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B14-egfr-l861r-messy
+question: >
+  A lung adenocarcinoma has EGFR p.Leu861Arg. Most published uncommon-mutation data are for L861Q.
+  What evidence applies to this variant itself?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "p.Leu861Arg"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"
+  - gene: KRAS
+    reported: "G12C"

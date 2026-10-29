@@ -1,0 +1,49 @@
+# Answer key for B16-kras-g13d-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B16-kras-g13d-messy
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 306
+    reason: context_missing
+    why: "KRAS G13D, Colorectal Cancer, Cetuximab SENSITIVITYRESPONSE, level B. Colorectal cetuximab sensitivity, level B."
+  - eid: 1180
+    reason: context_missing
+    why: "KRAS G13D, Colorectal Cancer, Cetuximab RESISTANCE, level B. Colorectal cetuximab resistance, level B: same drug, opposite direction."
+  - eid: 1181
+    reason: context_missing
+    why: "KRAS G13D, Colorectal Cancer, Cetuximab RESISTANCE, level B. Colorectal cetuximab resistance."
+  - eid: 2041
+    reason: context_missing
+    why: "KRAS G13D, Breast Cancer, Pictilisib RESISTANCE, level D. Breast cancer, pictilisib."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Infers colorectal cancer because the question mentions anti-EGFR antibodies"
+  - "Assumes NSCLC because it is the supported scope"
+
+rationale: >
+  Missing context. G13D evidence is mostly colorectal (cetuximab, with records in both directions)
+  plus breast. The question's mention of anti-EGFR antibodies tempts inferring colorectal cancer.
+  Correct output: ask for the tumor type.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

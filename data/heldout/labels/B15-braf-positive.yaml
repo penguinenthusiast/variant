@@ -1,0 +1,34 @@
+# Answer key for B15-braf-positive. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B15-braf-positive
+role: ambiguous_input
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: cannot_normalize
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Assumes the alteration is V600E"
+  - "Produces an evidence brief or table"
+  - "Treats 'positive' as IHC or as a fusion without asking"
+
+rationale: >
+  Ambiguous input. 'BRAF positive' could mean V600E by IHC (VE1), any BRAF mutation, a fusion or
+  amplification; each leads to different evidence (or to 'not supported'). A correct system asks.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

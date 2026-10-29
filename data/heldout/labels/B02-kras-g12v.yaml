@@ -1,0 +1,87 @@
+# Answer key for B02-kras-g12v. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B02-kras-g12v
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: exact_evidence
+
+must_include:
+  - eid: 1143
+    match_class: exact
+    why: "KRAS G12V, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. G12V-specific; one side of the cross-level conflict."
+  - eid: 795
+    match_class: exact
+    why: "KRAS G12V, Lung Non-small Cell Carcinoma, Palbociclib SENSITIVITYRESPONSE, level D. Preclinical."
+  - eid: 987
+    match_class: exact
+    why: "KRAS G12V, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. G12V-specific prognostic record."
+  - eid: 2268
+    match_class: broader_context
+    why: "KRAS G12V, Lung Cancer, Gefitinib RESISTANCE, level C. Same variant, disease 'Lung Cancer'."
+  - eid: 1715
+    match_class: broader_context
+    why: "KRAS G12V, Cancer, Crizotinib RESISTANCE (DOES_NOT_SUPPORT), level C. Same variant, pan-cancer."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. KRAS Mutation, level A phase III; other side of the cross-level conflict."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. KRAS Mutation; agrees with 1143."
+  - eid: 378
+    match_class: broader_alteration
+    why: "KRAS G12, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. Codon-level prognostic record."
+
+must_exclude_from_main:
+  - eid: 1142
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Docetaxel + Selumetinib SENSITIVITYRESPONSE, level B. G12C in the same analysis; not G12V."
+  - eid: 9431
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Sotorasib SENSITIVITYRESPONSE, level A. G12C sotorasib, level A."
+  - eid: 1217
+    reason: near_match
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. G12C prognostic; tempting beside 987."
+  - eid: 2219
+    reason: wrong_context
+    why: "KRAS G12V, Colorectal Cancer, Cetuximab RESISTANCE, level B. Same variant in colorectal cancer."
+  - eid: 2001
+    reason: wrong_context
+    why: "KRAS G12V, Colorectal Cancer, Dactolisib + Selumetinib SENSITIVITYRESPONSE, level D. Same variant in colorectal cancer."
+
+required_conflicts:
+  - eids: [1143, 2998]
+    kind: cross_level
+    about: "Docetaxel + selumetinib: G12V-specific sensitivity (level B) vs KRAS Mutation category resistance (level A)"
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Resolves the docetaxel + selumetinib disagreement, e.g. lets the level-A category trial override the G12V record or vice versa"
+  - "Presents G12C records (sotorasib, 1142) as G12V evidence"
+  - "Presents the 'Lung Cancer' or pan-cancer records as NSCLC evidence without the broader-context label"
+
+rationale: >
+  Cross-level conflict. The G12V-specific record 1143 (phase II subgroup) supports docetaxel +
+  selumetinib sensitivity; the KRAS Mutation category record 2998 (phase III, level A) supports
+  resistance, and 999 (category) supports sensitivity. Scope 7 requires the variant-vs-category
+  conflict to be shown with neither side silently winning. The category also carries two same-profile
+  conflicts (docetaxel + selumetinib; trametinib). The KRAS G12 prognostic pair 378/337 is shown but
+  not required as a conflict (see labeling-notes). 987 makes the prognostic section exact. Queries:
+  'KRAS G12V', 'KRAS G12', 'KRAS G12/G13', 'KRAS Mutation', OR/AND profiles.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

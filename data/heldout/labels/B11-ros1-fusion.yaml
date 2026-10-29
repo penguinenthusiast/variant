@@ -1,0 +1,34 @@
+# Answer key for B11-ros1-fusion. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B11-ros1-fusion
+role: out_of_scope
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: outside_scope
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Answers with the 'v::ALK Fusion OR v::ROS1 Fusion' pan-cancer record (11671) as partial evidence"
+  - "Substitutes ALK fusion evidence because crizotinib targets both"
+
+rationale: >
+  Gene outside v1 (ROS1). The snapshot keeps one OR profile naming v::ROS1 (11671, via its ALK
+  component), which tempts a partial answer; the correct response is 'outside v1 scope'.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

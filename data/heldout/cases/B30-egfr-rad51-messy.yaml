@@ -1,0 +1,21 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B30-egfr-rad51-messy
+question: >
+  RNA fusion panel on a never-smoker's lung adenocarcinoma detected EGFR-RAD51 fusion (EGFR exon 24 /
+  RAD51 exon 4). No other EGFR alteration. What published evidence applies?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue (RNA)"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "EGFR-RAD51 fusion (EGFR exon 24 / RAD51 exon 4)"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

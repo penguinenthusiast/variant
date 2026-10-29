@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B08-alk-f1174l
+question: >
+  ctDNA panel found ALK F1174L at 3% VAF. The ordering form left the diagnosis blank. Which ALK
+  inhibitors have evidence for this variant?
+context:
+  cancer: null
+  stage: null
+  specimen: "plasma ctDNA"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "F1174L"

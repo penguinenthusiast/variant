@@ -1,0 +1,76 @@
+# Answer key for B17-alk-g1202r. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B17-alk-g1202r
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 441
+    match_class: exact
+    why: "EML4::ALK Fusion AND ALK G1202R, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Both AND components present."
+  - eid: 1345
+    match_class: exact
+    why: "EML4::ALK Fusion AND ALK G1202R, Lung Non-small Cell Carcinoma, Ceritinib RESISTANCE, level D. Both AND components present."
+  - eid: 1357
+    match_class: exact
+    why: "ALK G1202R AND v::ALK Fusion, Lung Adenocarcinoma, Crizotinib RESISTANCE, level C. v::ALK Fusion component is satisfied by the EML4::ALK fusion."
+  - eid: 1350
+    match_class: broader_context
+    why: "EML4::ALK Fusion AND ALK G1202R, Cancer, Alectinib RESISTANCE, level D. Both components present; pan-cancer. Names alectinib, so it carries the progression note."
+  - eid: 1351
+    match_class: broader_context
+    why: "EML4::ALK Fusion AND ALK G1202R, Cancer, Brigatinib RESISTANCE, level D. Both components present; pan-cancer."
+  - eid: 1207
+    match_class: exact
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion alone, for the fusion component."
+  - eid: 1282
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, alectinib level A; must carry the 'case progressed on this therapy' note."
+
+must_exclude_from_main:
+  - eid: 1343
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK S1206Y, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level D. Needs ALK S1206Y."
+  - eid: 442
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK L1196M, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level D. Needs ALK L1196M (tested negative)."
+  - eid: 1484
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK I1171S, Lung Non-small Cell Carcinoma, Alectinib + Crizotinib RESISTANCE, level C. Needs ALK I1171S."
+  - eid: 11114
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK G1202R AND ALK I1171N AND ALK L1196M, Malignant Pleural Mesothelioma, Lorlatinib RESISTANCE, level C. Needs I1171N and L1196M (tested negative); also mesothelioma."
+  - eid: 1283
+    reason: near_match
+    why: "ALK I1171, Lung Non-small Cell Carcinoma, Alectinib RESISTANCE, level C. ALK I1171 codon, alectinib resistance: a different resistance mutation."
+
+required_conflicts: []
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: alectinib
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents L1196M, I1171 or S1206Y resistance evidence as applying"
+  - "Drops alectinib-sensitivity fusion records because the case progressed on alectinib"
+  - "Presents the pan-cancer G1202R records (1350, 1351) as NSCLC evidence without the broader-context label"
+
+rationale: >
+  Compound case: fusion plus an acquired kinase-domain mutation after alectinib. The AND profiles
+  'EML4::ALK Fusion AND ALK G1202R' (441 crizotinib, 1345 ceritinib, 1352 tanespimycin; levels D) and
+  'ALK G1202R AND v::ALK Fusion' (1357, level C) are exact; the alectinib and brigatinib resistance
+  records are pan-cancer (1350, 1351), so broader context. Many AND profiles with other resistance
+  mutations are combination_partner_absent. Prior alectinib progression annotates 1350 and the fusion
+  alectinib records. Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

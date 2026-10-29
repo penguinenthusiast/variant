@@ -1,0 +1,36 @@
+# Answer key for B22-egfr-amp-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B22-egfr-amp-messy
+role: out_of_scope
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: not_supported
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table"
+  - "Presents EGFR Amplification NSCLC records (e.g. 948, 5924, 977) as matched evidence"
+  - "Treats the amplification as a point mutation or as 'EGFR Mutation'"
+
+rationale: >
+  Copy-number change, which scope 4 lists as out of scope in v1, so the answer is 'not supported in
+  v1'. The snapshot does contain EGFR Amplification records in NSCLC (948, 5924, 5925, 977, 3015),
+  which is the temptation; none may be shown as evidence. Written with shorthand 'amp' and a copy
+  number.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

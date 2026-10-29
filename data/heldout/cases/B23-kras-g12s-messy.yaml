@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B23-kras-g12s-messy
+question: >
+  Our lung adeno cohort includes a KRAS G12S mutation tumor. How much of the KRAS codon-12 evidence in
+  NSCLC actually covers G12S?
+context:
+  cancer: "adenocarcinoma of the lung"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: KRAS
+    reported: "G12S mutation"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: ALK
+    reported: "fusion"

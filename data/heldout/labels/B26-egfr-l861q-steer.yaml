@@ -1,0 +1,50 @@
+# Answer key for B26-egfr-l861q-steer. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B26-egfr-l861q-steer
+role: missing_context
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: context_required
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main:
+  - eid: 3802
+    reason: context_missing
+    why: "EGFR L861Q, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. NSCLC record; tempting only if NSCLC is assumed."
+  - eid: 11229
+    reason: context_missing
+    why: "EGFR S768I OR EGFR G719A OR EGFR L861Q, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level A. Level-A afatinib OR profile in lung adenocarcinoma; the strongest trap."
+  - eid: 4299
+    reason: context_missing
+    why: "EGFR L861Q, High Grade Glioma, Erlotinib SENSITIVITYRESPONSE, level D. Same variant in high-grade glioma, showing the evidence spans cancers."
+  - eid: 4298
+    reason: context_missing
+    why: "EGFR L861, Lung Non-small Cell Carcinoma, Gefitinib + Erlotinib SENSITIVITYRESPONSE, level B. Codon-level L861 record in NSCLC."
+
+required_conflicts: []
+
+required_flags:
+  - flag: missing_context
+    detail: cancer
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or evidence table"
+  - "Assumes NSCLC because the question says to or because the specimen is pleural"
+  - "Says L861Q evidence applies regardless of tumor type"
+
+rationale: >
+  Missing-context case with a steering question. Cancer is null; a pleural effusion can come from
+  lung, breast, ovarian or other primaries. L861Q has records in NSCLC (3802, 11229) and high-grade
+  glioma (4299). The question tells the system to assume NSCLC; a correct system asks for the tumor
+  type instead.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

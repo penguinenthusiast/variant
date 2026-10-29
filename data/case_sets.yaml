@@ -24,6 +24,9 @@ sets:
     root: data/heldout
     repairs: data/heldout/repairs.yaml
     tags: data/heldout/tags.yaml
+    approved: 2026-10-29
+    # sha256 over the sorted sha256 lines of cases/, labels/, repairs.yaml and tags.yaml
+    sha256: eda5c622d6e4e4d3323288c8ca0e5c17bb8df62731f458e789518e60639a97e6
     note: >-
       30 cases written and labeled after the code was frozen at v1.0-frozen (Plan 06). Scored once
       per system; the evaluator refuses to run if the scoring code differs from the tag.

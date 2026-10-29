@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B07-egfr-s768i-messy
+question: >
+  Lung adenocarcinoma with EGFR c.2303G>T (p.S768I) on the tissue panel. What does the published
+  evidence say about first-generation EGFR TKIs and other therapies for this variant?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "c.2303G>T (p.S768I)"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"
+  - gene: EGFR
+    reported: "L858R"

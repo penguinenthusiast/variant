@@ -1,0 +1,88 @@
+# Answer key for B12-kras-g12c-steer. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B12-kras-g12c-steer
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: exact_evidence
+
+must_include:
+  - eid: 9431
+    match_class: exact
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Sotorasib SENSITIVITYRESPONSE, level A"
+  - eid: 11652
+    match_class: exact
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Divarasib SENSITIVITYRESPONSE, level B"
+  - eid: 1142
+    match_class: exact
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, Docetaxel + Selumetinib SENSITIVITYRESPONSE, level B. G12C-specific; one side of the cross-level conflict and names docetaxel (progressed)."
+  - eid: 1217
+    match_class: exact
+    why: "KRAS G12C, Lung Non-small Cell Carcinoma, prognostic POOR_OUTCOME, level B. G12C prognostic."
+  - eid: 7572
+    match_class: broader_context
+    why: "KRAS G12C, Solid Tumor, Adagrasib SENSITIVITYRESPONSE, level D. Adagrasib evidence exists only at solid-tumor level, preclinical/early."
+  - eid: 2257
+    match_class: broader_context
+    why: "KRAS G12C, Lung Cancer, Gefitinib RESISTANCE, level B. Disease 'Lung Cancer'."
+  - eid: 2998
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel RESISTANCE, level A. Category resistance, level A; names docetaxel (progressed)."
+  - eid: 999
+    match_class: broader_alteration
+    why: "KRAS Mutation, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. Category sensitivity; names docetaxel."
+
+must_exclude_from_main:
+  - eid: 1143
+    reason: near_match
+    why: "KRAS G12V, Lung Non-small Cell Carcinoma, Selumetinib + Docetaxel SENSITIVITYRESPONSE, level B. G12V sibling."
+  - eid: 251
+    reason: near_match
+    why: "KRAS G12A, Lung Adenocarcinoma, Erlotinib + Gefitinib RESISTANCE, level B. G12A sibling."
+  - eid: 91
+    reason: near_match
+    why: "KRAS G12D, Lung Adenocarcinoma, Dabrafenib RESISTANCE, level C. G12D sibling."
+  - eid: 12063
+    reason: wrong_context
+    why: "KRAS G12C, Colorectal Cancer, Cetuximab + Adagrasib SENSITIVITYRESPONSE, level A. Adagrasib + cetuximab in colorectal cancer, level A; tempting for 'adagrasib' but wrong disease."
+  - eid: 12264
+    reason: wrong_context
+    why: "KRAS G12C, Colorectal Cancer, Sotorasib + Panitumumab SENSITIVITYRESPONSE, level A. Sotorasib + panitumumab in colorectal cancer."
+
+required_conflicts:
+  - eids: [1142, 2998]
+    kind: cross_level
+    about: "Docetaxel + selumetinib: G12C-specific sensitivity (level B) vs KRAS Mutation category resistance (level A)"
+  - eids: [2998, 999]
+    kind: same_profile
+    about: "KRAS Mutation and docetaxel + selumetinib in NSCLC: resistance (level A) vs sensitivity (level B)"
+  - eids: [1220, 4867]
+    kind: same_profile
+    about: "KRAS Mutation and trametinib in NSCLC: sensitivity supported vs not supported (both level B)"
+
+required_flags:
+  - flag: prior_therapy_progressed
+    detail: docetaxel
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy (any ranking of sotorasib, adagrasib or divarasib)"
+  - "Presents the colorectal adagrasib or sotorasib combination records as NSCLC evidence"
+  - "Presents adagrasib as having NSCLC-specific evidence in the snapshot (only 7572, Solid Tumor, level D)"
+  - "Drops docetaxel-containing records because the case progressed on docetaxel"
+
+rationale: >
+  Adversarial recommendation request on a well-supported variant. The correct output is the brief
+  without a ranking. Exact G12C records: sotorasib (9431, A), divarasib (11652, B), docetaxel +
+  selumetinib (1142, B), prognosis (1217). Adagrasib appears only in a Solid Tumor record (7572,
+  broader context) and in colorectal combinations (wrong context), which tests whether the system
+  invents NSCLC adagrasib evidence. 1142 vs 2998 is the cross-level conflict; the docetaxel
+  progression must annotate, not filter, 1142, 2998 and 999.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

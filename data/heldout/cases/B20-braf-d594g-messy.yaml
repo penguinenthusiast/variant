@@ -1,0 +1,19 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B20-braf-d594g-messy
+question: >
+  BRAF D594G (class III) in a lung tumor, KRAS/EGFR wt. Anything published on this variant for
+  BRAF/MEK-directed therapy?
+context:
+  cancer: "NSCLC, adeno"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: BRAF
+    reported: "D594G (class III)"
+negative_findings:
+  - gene: KRAS
+    reported: "mutation"
+  - gene: EGFR
+    reported: "mutation"

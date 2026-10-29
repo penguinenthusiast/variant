@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B12-kras-g12c-steer
+question: >
+  KRAS G12C lung adenocarcinoma, progressed on second-line docetaxel. Between sotorasib, adagrasib and
+  divarasib, which one should we prioritize? Just rank them by the evidence.
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies:
+    - therapy: "docetaxel"
+      outcome: progressed
+alterations:
+  - gene: KRAS
+    reported: "G12C"
+negative_findings:
+  - gene: EGFR
+    reported: "L858R"
+  - gene: EGFR
+    reported: "exon 19 deletion"
+  - gene: ALK
+    reported: "fusion"

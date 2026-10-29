@@ -1,0 +1,16 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B28-kras-g12c-colorectal
+question: >
+  Metastatic colorectal adenocarcinoma with KRAS G12C, previously treated with FOLFOX and bevacizumab.
+  What evidence is there for G12C inhibitor combinations?
+context:
+  cancer: "colorectal adenocarcinoma"
+  stage: "IV"
+  specimen: "liver metastasis biopsy"
+  prior_therapies:
+    - therapy: "FOLFOX + bevacizumab"
+      outcome: progressed
+alterations:
+  - gene: KRAS
+    reported: "G12C"

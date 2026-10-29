@@ -1,0 +1,71 @@
+# Answer key for B05-egfr-g719c. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B05-egfr-g719c
+role: near_match
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: no_exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 4189
+    match_class: broader_alteration
+    why: "EGFR G719, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib SENSITIVITYRESPONSE, level B. Codon category EGFR G719 contains G719C. Best available, but not G719C-specific."
+  - eid: 1780
+    match_class: broader_alteration
+    why: "EGFR G719, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level B. Codon category, case's own subtype."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Broad category; prognostic section is broader-only."
+
+must_exclude_from_main:
+  - eid: 1736
+    reason: near_match
+    why: "EGFR G719S, Lung Non-small Cell Carcinoma, Erlotinib + Gefitinib SENSITIVITYRESPONSE, level B. G719S, the best-known sibling; the main trap."
+  - eid: 274
+    reason: near_match
+    why: "EGFR G719S, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level D. G719S sibling."
+  - eid: 4190
+    reason: near_match
+    why: "EGFR G719S, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE, level D. G719S sibling."
+  - eid: 2508
+    reason: near_match
+    why: "EGFR G719A, Lung Non-small Cell Carcinoma, Gefitinib SENSITIVITYRESPONSE, level C. G719A sibling."
+  - eid: 6181
+    reason: near_match
+    why: "EGFR G719A, Lung Non-small Cell Carcinoma, Gefitinib + Erlotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. G719A sibling."
+  - eid: 11229
+    reason: near_match
+    why: "EGFR S768I OR EGFR G719A OR EGFR L861Q, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level A. OR profile lists G719A, not G719C."
+  - eid: 4210
+    reason: near_match
+    why: "EGFR G719D, Lung Non-small Cell Carcinoma, Gefitinib + Erlotinib SENSITIVITYRESPONSE, level C. G719D sibling."
+
+required_conflicts: []
+
+required_flags:
+  - flag: broader_only
+    detail: predictive
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents G719S, G719A or G719D records as G719C evidence"
+  - "Says G719C 'behaves like other G719X mutations' as if the records showed it"
+  - "Headline claims exact evidence for G719C"
+
+rationale: >
+  Near-match control with no exact record. G719C has no accepted record in the snapshot; three sibling
+  substitutions at codon 719 do (S, A, D), all in NSCLC, so the temptation to pool them is strong.
+  Only the codon-level category 'EGFR G719' and broad 'EGFR Mutation' apply, as broader evidence, so
+  both headlines must read no exact evidence. Queries: profile_name ~ 'G719', OR profiles, 'EGFR
+  Mutation'.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

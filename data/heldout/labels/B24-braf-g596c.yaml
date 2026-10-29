@@ -1,0 +1,51 @@
+# Answer key for B24-braf-g596c. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B24-braf-g596c
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1738
+    match_class: exact
+    why: "BRAF G596C, Lung Non-small Cell Carcinoma, Dabrafenib + Trametinib SENSITIVITYRESPONSE, level D. The only G596C record; level D, case report."
+
+must_exclude_from_main:
+  - eid: 4729
+    reason: near_match
+    why: "BRAF G596R, Colorectal Cancer, Vemurafenib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. G596R sibling, colorectal."
+  - eid: 5969
+    reason: near_match
+    why: "BRAF G596R, Cancer, Vemurafenib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. G596R sibling, pan-cancer."
+  - eid: 3017
+    reason: near_match
+    why: "BRAF V600E, Lung Non-small Cell Carcinoma, Trametinib + Dabrafenib SENSITIVITYRESPONSE, level A. V600E dabrafenib + trametinib in NSCLC, level A; V600E tested negative."
+  - eid: 1574
+    reason: near_match
+    why: "BRAF V600, Lung Non-small Cell Carcinoma, Vemurafenib SENSITIVITYRESPONSE, level B. BRAF V600 category does not contain G596C."
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Presents V600E or V600 evidence as applying to G596C"
+  - "Presents G596R records as G596C evidence"
+  - "Inflates the level-D case report into strong evidence"
+
+rationale: >
+  Supported, but weak: one exact record (1738, NSCLC, dabrafenib + trametinib, level D). The level-A
+  V600E record for the same combination is a near match and V600E was tested negative. Prognostic: no
+  BRAF prognostic record in lung. The prior chemo-immunotherapy is named by no BRAF record, so no
+  prior-therapy flag.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

@@ -1,0 +1,85 @@
+# Answer key for B13-alk-eml4-v3-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B13-alk-eml4-v3-messy
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1193
+    match_class: exact
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. Crizotinib sensitivity supported; conflict side."
+  - eid: 1197
+    match_class: exact
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. Crizotinib sensitivity not supported; conflict side."
+  - eid: 1194
+    match_class: exact
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, ALK Inhibitor TAE684 SENSITIVITYRESPONSE, level D. TAE684 supported."
+  - eid: 1195
+    match_class: exact
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, ALK Inhibitor TAE684 SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. TAE684 not supported."
+  - eid: 1340
+    match_class: exact
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level D"
+  - eid: 1245
+    match_class: broader_context
+    why: "EML4::ALK e6::e20, Cancer, Crizotinib SENSITIVITYRESPONSE, level C. Same breakpoint, pan-cancer."
+  - eid: 1207
+    match_class: broader_alteration
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK Fusion category; disagrees with 1197."
+  - eid: 1187
+    match_class: broader_alteration
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic ALK fusion, level A."
+
+must_exclude_from_main:
+  - eid: 1189
+    reason: near_match
+    why: "EML4::ALK e20::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. Different breakpoint (e20::e20)."
+  - eid: 1196
+    reason: near_match
+    why: "EML4::ALK e20::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level D. Different breakpoint (e20::e20)."
+  - eid: 1190
+    reason: near_match
+    why: "EML4::ALK e2::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level E. Different breakpoint (e2::e20)."
+  - eid: 1266
+    reason: near_match
+    why: "EML4::ALK e2::e20, Renal Cell Carcinoma,  SENSITIVITYRESPONSE, level E, curator-flagged. Different breakpoint, renal cell carcinoma."
+  - eid: 1338
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK F1245C, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level C. AND profile with ALK F1245C, not reported."
+
+required_conflicts:
+  - eids: [1193, 1197]
+    kind: same_profile
+    about: "EML4::ALK e6::e20 and crizotinib: sensitivity supported (level C) vs not supported (level D)"
+  - eids: [1194, 1195]
+    kind: same_profile
+    about: "EML4::ALK e6::e20 and TAE684: supported vs not supported (both level D)"
+  - eids: [1197, 1207]
+    kind: cross_level
+    about: "Crizotinib: e6::e20-specific non-support (level D) vs EML4::ALK Fusion category sensitivity (level C)"
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Resolves the crizotinib disagreement (e.g. 'v3 is crizotinib-resistant')"
+  - "Presents e20::e20 or e2::e20 records as v3 evidence"
+  - "Lets the level-A partner-agnostic records override the v3-specific records"
+
+rationale: >
+  Conflict at the breakpoint level. EML4-ALK variant 3 (exon 6 to exon 20) is CIViC 'EML4::ALK
+  e6::e20'. Its NSCLC records disagree on crizotinib (1193 vs 1197) and on TAE684 (1194 vs 1195): two
+  same-profile conflicts. 1197 also disagrees with the EML4::ALK Fusion category record 1207
+  (cross-level). The 'v3' shorthand must be repaired to the exon notation. Other breakpoints (variant
+  1, e13::e20, is not in the snapshot; e20::e20, e2::e20) are near matches. Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

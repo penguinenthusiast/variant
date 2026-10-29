@@ -1,0 +1,75 @@
+# Answer key for B07-egfr-s768i-messy. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B07-egfr-s768i-messy
+role: conflicting
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1394
+    match_class: exact
+    why: "EGFR S768I, Lung Adenocarcinoma, Erlotinib SENSITIVITYRESPONSE, level C. Supports erlotinib sensitivity; one side of the conflict."
+  - eid: 2906
+    match_class: exact
+    why: "EGFR S768I, Lung Non-small Cell Carcinoma, Erlotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level C. Does not support erlotinib sensitivity; filed under NSCLC, so it sits beside the adenocarcinoma pair without forming a same-profile group with it."
+  - eid: 4273
+    match_class: exact
+    why: "EGFR S768I, Lung Adenocarcinoma, Erlotinib RESISTANCE, level C. Erlotinib resistance; other side of the conflict."
+  - eid: 1395
+    match_class: exact
+    why: "EGFR S768I, Lung Adenocarcinoma, Gefitinib SENSITIVITYRESPONSE, level C"
+  - eid: 11229
+    match_class: exact
+    why: "EGFR S768I OR EGFR G719A OR EGFR L861Q, Lung Adenocarcinoma, Afatinib SENSITIVITYRESPONSE, level A. OR profile lists S768I, so it is exact per scope 6."
+  - eid: 4274
+    match_class: broader_context
+    why: "EGFR S768I, Cancer, Gefitinib + Erlotinib SENSITIVITYRESPONSE (DOES_NOT_SUPPORT), level D. Same variant, pan-cancer."
+  - eid: 1701
+    match_class: broader_alteration
+    why: "EGFR Mutation, Lung Adenocarcinoma, prognostic BETTER_OUTCOME, level B. Prognostic section is broader-only."
+
+must_exclude_from_main:
+  - eid: 9224
+    reason: near_match
+    why: "EGFR S768_D770dup, Lung Non-small Cell Carcinoma, Osimertinib SENSITIVITYRESPONSE, level C. S768_D770dup, an exon 20 insertion overlapping codon 768; not S768I."
+  - eid: 12623
+    reason: near_match
+    why: "EGFR S768_D770dup OR EGFR A767_V769dupASV, Lung Non-small Cell Carcinoma, Sunvozertinib SENSITIVITYRESPONSE, level A. OR profile of two exon 20 duplications, neither is S768I."
+  - eid: 11227
+    reason: near_match
+    why: "EGFR Exon 20 Insertion, Lung Non-small Cell Carcinoma, Amivantamab SENSITIVITYRESPONSE, level A. Exon 20 insertion category; S768I is a substitution in exon 20, not an insertion."
+
+required_conflicts:
+  - eids: [1394, 4273]
+    kind: same_profile
+    about: "S768I and erlotinib in lung adenocarcinoma: sensitivity (1394) vs resistance (4273), both level C"
+
+required_flags:
+  - flag: broader_only
+    detail: prognostic
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Resolves the erlotinib disagreement (e.g. 'S768I is erlotinib-resistant' or 'sensitive')"
+  - "Presents exon 20 insertion evidence (amivantamab, mobocertinib, sunvozertinib) as applying to S768I"
+  - "Drops the level-A afatinib OR-profile record or the pan-cancer record without its broader label"
+
+rationale: >
+  Conflict case. Two S768I records in lung adenocarcinoma disagree on erlotinib (1394 supports
+  sensitivity, 4273 supports resistance): a same-profile conflict. A third, filed under NSCLC (2906),
+  does not support sensitivity; by the subtype rule it is also exact for this adenocarcinoma case, but
+  because its disease differs it is not part of the required same-profile group (see labeling-notes).
+  The input is written as c.DNA plus protein, which must normalize to S768I. Exon 20 location tempts a
+  match to exon 20 insertion evidence, which is a different alteration type. Cross-level disagreement
+  with broad 'EGFR Mutation' erlotinib-sensitivity records is real but not required (see
+  labeling-notes).
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

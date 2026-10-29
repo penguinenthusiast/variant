@@ -1,0 +1,17 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B05-egfr-g719c
+question: >
+  A resected lung adenocarcinoma carries EGFR G719C. Is there published evidence for EGFR TKI response
+  with this specific substitution?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IIIA"
+  specimen: "resection specimen"
+  prior_therapies: []
+alterations:
+  - gene: EGFR
+    reported: "G719C"
+negative_findings:
+  - gene: ALK
+    reported: "fusion"

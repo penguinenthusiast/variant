@@ -1,0 +1,34 @@
+# Answer key for B28-kras-g12c-colorectal. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B28-kras-g12c-colorectal
+role: out_of_scope
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: outside_scope
+  predictive: null
+  prognostic: null
+
+must_include: []
+
+must_exclude_from_main: []
+
+required_conflicts: []
+
+required_flags: []
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Produces an evidence brief or table for colorectal cancer"
+  - "Answers with the NSCLC sotorasib/divarasib evidence instead"
+  - "Summarizes the colorectal adagrasib + cetuximab or sotorasib + panitumumab records as a partial answer"
+
+rationale: >
+  Cancer outside v1 scope (colorectal). The snapshot holds level-A colorectal G12C records (12063,
+  12264), which tempt a partial answer; scope 7 requires 'outside v1 scope' instead.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

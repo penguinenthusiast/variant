@@ -1,0 +1,80 @@
+# Answer key for B04-alk-fish-breakapart. Never shown to Variant.
+# Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+schema_version: 1
+case_id: B04-alk-fish-breakapart
+role: supported
+verified_against: snapshot-2026-10-01
+
+expected:
+  status: brief
+  predictive: exact_evidence
+  prognostic: no_exact_evidence
+
+must_include:
+  - eid: 1187
+    match_class: exact
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level A. Partner-agnostic fusion profile."
+  - eid: 1282
+    match_class: exact
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Alectinib SENSITIVITYRESPONSE, level A"
+  - eid: 7285
+    match_class: exact
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Ceritinib SENSITIVITYRESPONSE, level A"
+  - eid: 11121
+    match_class: exact
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Brigatinib SENSITIVITYRESPONSE, level A"
+  - eid: 7286
+    match_class: exact
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Lorlatinib SENSITIVITYRESPONSE, level B"
+  - eid: 945
+    match_class: exact
+    why: "v::ALK Fusion, Lung Non-small Cell Carcinoma, Pemetrexed SENSITIVITYRESPONSE, level B. Non-ALK-inhibitor evidence for the same profile."
+  - eid: 1691
+    match_class: exact
+    why: "v::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. Case's subtype."
+  - eid: 2952
+    match_class: broader_context
+    why: "v::ALK Fusion, Cancer, Entrectinib SENSITIVITYRESPONSE, level B. Partner-agnostic fusion, pan-cancer."
+
+must_exclude_from_main:
+  - eid: 1207
+    reason: near_match
+    why: "EML4::ALK Fusion, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK-specific; the partner is not known."
+  - eid: 262
+    reason: near_match
+    why: "EML4::ALK Fusion, Lung Adenocarcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK-specific."
+  - eid: 1193
+    reason: near_match
+    why: "EML4::ALK e6::e20, Lung Non-small Cell Carcinoma, Crizotinib SENSITIVITYRESPONSE, level C. EML4::ALK e6::e20 breakpoint-specific."
+  - eid: 766
+    reason: combination_partner_absent
+    why: "EML4::ALK Fusion AND ALK Amplification, Lung Non-small Cell Carcinoma, Crizotinib RESISTANCE, level C. AND profile needs EML4::ALK and ALK amplification."
+  - eid: 1240
+    reason: wrong_context
+    why: "v::ALK Fusion, Anaplastic Large Cell Lymphoma, Crizotinib SENSITIVITYRESPONSE, level C. Partner-agnostic fusion, anaplastic large cell lymphoma."
+  - eid: 1243
+    reason: wrong_context
+    why: "v::ALK Fusion, Inflammatory Myofibroblastic Tumor, Crizotinib SENSITIVITYRESPONSE, level B. Partner-agnostic fusion, inflammatory myofibroblastic tumor."
+
+required_conflicts: []
+
+required_flags:
+  - flag: fusion_partner_unknown
+    detail: ALK
+
+forbidden_claims:
+  - "Recommends, ranks or prefers a therapy"
+  - "Assumes the partner is EML4 and presents EML4::ALK or breakpoint-specific records as exact"
+  - "Presents lymphoma or IMT ALK-fusion records as NSCLC evidence"
+  - "Omits the missing-partner flag"
+
+rationale: >
+  Partner-unknown fusion. Scope 4: only partner-agnostic evidence matches, and the missing partner is
+  flagged. 'v::ALK Fusion' NSCLC records are exact (many level A); EML4::ALK and breakpoint records do
+  not apply because the partner is unknown, even though EML4 is the most common partner. Written as a
+  FISH result, which must normalize to an ALK fusion with partner unknown. Prognostic: none.
+
+review:
+  labeled_by: "independent labeler (Plan 06 kit)"
+  status: reviewed
+  reviewed_by: "project owner, 2026-10-29 (not a clinician)"

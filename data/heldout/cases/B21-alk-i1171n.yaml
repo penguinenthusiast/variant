@@ -1,0 +1,23 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B21-alk-i1171n
+question: >
+  After progression on alectinib, a lung adenocarcinoma with a known EML4-ALK fusion now shows ALK
+  I1171N. What evidence applies to I1171N specifically, as opposed to other I1171 substitutions?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "plasma ctDNA"
+  prior_therapies:
+    - therapy: "alectinib"
+      outcome: progressed
+alterations:
+  - gene: ALK
+    reported: "EML4-ALK fusion"
+  - gene: ALK
+    reported: "I1171N"
+negative_findings:
+  - gene: ALK
+    reported: "G1202R"
+  - gene: ALK
+    reported: "L1196M"

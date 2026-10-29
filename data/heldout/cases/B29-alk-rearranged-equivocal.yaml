@@ -1,0 +1,14 @@
+# Synthetic held-out case (Plan 06).
+schema_version: 1
+id: B29-alk-rearranged-equivocal
+question: >
+  Lung adenocarcinoma: ALK rearranged? FISH equivocal (14% split signals), IHC pending. What evidence
+  applies?
+context:
+  cancer: "lung adenocarcinoma"
+  stage: "IV"
+  specimen: "tumor tissue"
+  prior_therapies: []
+alterations:
+  - gene: ALK
+    reported: "ALK rearranged? (FISH equivocal)"
