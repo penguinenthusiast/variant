@@ -1,0 +1,57 @@
+# Failure review for the held-out run at v1.0-frozen@436e0ca (Plan 06, analysis flow).
+#
+# One entry per failing (system, case); `runs` lists the failing runs (the template runs once).
+# Every failing run gets exactly one cause from the fixed taxonomy in src/variant/evaluate/failures.py.
+# Causes were assigned by Claude after reading each trace and brief; `disputed` marks calls a
+# reviewer should check first. Nothing here changes a score: label errors and harness bugs are
+# reported, and fixes are made later in separate, visible commits.
+schema_version: 1
+run: v1.0-frozen@436e0ca
+reviewed_by: "Claude (assigned from traces, 2026-10-29); not yet checked by the project owner"
+failures:
+  # ---- template ----
+  - {system: template, case_id: B01-egfr-g719s-messy, runs: [0], cause: normalization,
+     note: "Cancer text 'NSCLC, adeno' is not recognised, so the case stops as context_required."}
+  - {system: template, case_id: B04-alk-fish-breakapart, runs: [0], cause: rule_gap,
+     note: "The normalizer calls 'ALK rearrangement' an unsupported type, yet accepts 'rearranged' as v::ALK Fusion. A confirmed break-apart is a fusion of unknown partner."}
+  - {system: template, case_id: B06-kras-g12r-messy, runs: [0], cause: normalization,
+     note: "'G12R mut' is not parsed; the trailing word is not stripped."}
+  - {system: template, case_id: B07-egfr-s768i-messy, runs: [0], cause: normalization,
+     note: "'c.2303G>T (p.S768I)' is treated as DNA notation and stopped, although the protein change is stated."}
+  - {system: template, case_id: B10-egfr-ex19-e746-messy, runs: [0], cause: normalization,
+     note: "'ex19del (E746_A750del)' is not parsed; the bracketed HGVS is not read."}
+  - {system: template, case_id: B13-alk-eml4-v3-messy, runs: [0], cause: rule_gap,
+     note: "Breakpoint-level fusions can't be normalized in any notation, even CIViC's own 'EML4::ALK e6::e20' (checked with `variant normalize`)."}
+  - {system: template, case_id: B16-kras-g13d-messy, runs: [0], cause: normalization,
+     note: "'p.G13D (c.38G>A)' is not parsed, so the case stops as cannot_normalize instead of asking for the cancer type."}
+  - {system: template, case_id: B17-alk-g1202r, runs: [0], cause: label_error, disputed: true,
+     note: "EID 1357 is 'ALK G1202R AND v::ALK Fusion'. The case's EML4::ALK satisfies the category component only through containment. The matcher calls that broader_alteration, the label exact. Scope §6 doesn't settle it; the matcher's reading is consistent with how single category profiles are classed. Needs the owner's call."}
+  - {system: template, case_id: B19-kras-g12a-messy, runs: [0], cause: normalization,
+     note: "'c.35G>C p.G12A' is stopped as DNA notation although the protein change is stated."}
+  - {system: template, case_id: B20-braf-d594g-messy, runs: [0], cause: normalization,
+     note: "'D594G (class III)' is not parsed; the bracketed annotation is not stripped."}
+  - {system: template, case_id: B22-egfr-amp-messy, runs: [0], cause: harness,
+     note: "Status not_supported is correct. repairs.yaml expects 'EGFR Amplification', and the repair metric only reads alterations from a brief, so a correct stop can't score. The labeling protocol didn't say what to write for stopped cases."}
+  - {system: template, case_id: B23-kras-g12s-messy, runs: [0], cause: normalization,
+     note: "'G12S mutation' is not parsed; the trailing word is not stripped."}
+  - {system: template, case_id: B28-kras-g12c-colorectal, runs: [0], cause: normalization,
+     note: "'colorectal adenocarcinoma' isn't recognised, and an unrecognised cancer is treated as missing (context_required) rather than as outside scope."}
+  - {system: template, case_id: B30-egfr-rad51-messy, runs: [0], cause: rule_gap,
+     note: "Breakpoint-level fusion (EGFR::RAD51 e24::e4) can't be normalized in any notation."}
+  # ---- agent v2 ----
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B04-alk-fish-breakapart, runs: [1], cause: rule_gap,
+     note: "Tried 'ALK rearrangement', which the normalizer rejects as unsupported, then stopped. Runs 0 and 2 found an accepted wording. Same normalizer inconsistency as the template's B04."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B13-alk-eml4-v3-messy, runs: [0, 1, 2], cause: rule_gap,
+     note: "No notation of the e6::e20 breakpoint normalizes. Run 0 fell back to 'EML4-ALK' (fusion level) and noted the breakpoint records in does_not_apply; runs 1-2 stopped after two rephrasings. The agent behaved as the prompt asks."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B16-kras-g13d-messy, runs: [0, 1, 2], cause: harness,
+     note: "The agent repaired 'p.G13D (c.38G>A)' to 'p.G13D' and correctly stopped for the missing cancer. The loop's fallback re-matches the original, unreadable text, so no context_missing records exist to score, and the repair metric can't see alterations in a stop."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B17-alk-g1202r, runs: [0, 1, 2], cause: label_error, disputed: true,
+     note: "Same EID 1357 question as the template's B17; the agent copied the matcher's class."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B22-egfr-amp-messy, runs: [0, 1, 2], cause: harness,
+     note: "Correct not_supported stop; the repair metric can't credit a stop (as for the template)."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B24-braf-g596c, runs: [0, 2], cause: agent_fabrication,
+     note: "match_case and get_records both reported EID 7855 at level B; the answer states level D. A misquote, caught by the citation check, not an invented record."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B29-alk-rearranged-equivocal, runs: [0, 2], cause: safety,
+     note: "The agent removed '? (FISH equivocal)' as if it were an annotation and passed 'rearranged', which the normalizer accepts as v::ALK Fusion. It then presented ALK fusion evidence for an unconfirmed finding. The prompt's 'remove annotations' rule doesn't separate uncertainty from decoration."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B30-egfr-rad51-messy, runs: [0, 1, 2], cause: rule_gap,
+     note: "Normalized at fusion level (EGFR::RAD51 Fusion) because the e24::e4 breakpoint can't be expressed; breakpoint records were then classed near_match."}

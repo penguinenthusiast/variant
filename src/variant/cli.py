@@ -9,6 +9,7 @@ variant match CASE.yaml --snapshot DATE      classify every candidate record for
 variant match-check [ROOT] --snapshot DATE   compare matcher output with every label
 variant brief CASE.yaml --snapshot DATE      write the evidence brief (JSON + HTML)
 variant evaluate --set dev --snapshot DATE   score a system on a case set; exits 1 on a regression
+variant failures --snapshot DATE             check the held-out failure review and write its report
 variant review-sheet --set dev               write the forbidden-claims checklist
 variant agent smoke --model ID --snapshot DATE         check one model on one case (paid)
 variant agent run CASE.yaml --model ID --snapshot DATE run one case and write its trace (paid)
@@ -104,6 +105,12 @@ def main(argv: list[str] | None = None) -> int:
     compare = commands.add_parser("compare", help="compare every scored system")
     compare.add_argument("--snapshot", type=_release_date, required=True)
 
+    failures = commands.add_parser(
+        "failures", help="check the held-out failure review and write its report"
+    )
+    failures.add_argument("--set", dest="case_set", default="heldout")
+    failures.add_argument("--snapshot", type=_release_date, required=True)
+
     sheet = commands.add_parser("review-sheet", help="write the forbidden-claims checklist")
     sheet.add_argument("--system", default="template")
     sheet.add_argument("--set", dest="case_set", default="dev")
@@ -117,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
         return _agent(args.action, args.case, args.model, args.snapshot)
     if args.command == "compare":
         return _compare(args.snapshot)
+    if args.command == "failures":
+        return _failures(args.case_set, args.snapshot)
     if args.command == "review-sheet":
         return _review_sheet(args.system, args.case_set)
     if args.command == "normalize":
@@ -406,6 +415,51 @@ def _compare(release: date) -> int:
 
         trace.with_suffix(".html").write_text(render_trace(trace), encoding="utf-8")
     print(f"wrote {out} ({len(cards)} scorecards)")
+    return 0
+
+
+def _failures(case_set: str, release: date) -> int:
+    from variant.evaluate.compare import load_cards
+    from variant.evaluate.failures import (
+        ReviewError,
+        blank_review,
+        check_review,
+        load_review,
+        render_failures,
+    )
+    from variant.evaluate.runner import combine, load_case_sets
+
+    split = load_case_sets(CASE_SETS)[case_set]["split"]
+    cards = load_cards(Path("reports"), release.isoformat())
+    held_out = [c for (_, s), c in sorted(cards.items()) if s == case_set]
+    if not held_out:
+        print(f"no scorecards for {case_set}; run `variant evaluate --set {case_set}` first")
+        return 1
+    path = REVIEWS / f"failures-{case_set}.yaml"
+    if not path.exists():
+        run = held_out[0].code_version or split
+        import yaml
+
+        path.write_text(yaml.safe_dump(blank_review(held_out, run), sort_keys=False))
+        print(f"wrote {path}: give every failing run a cause, then run this again")
+        return 1
+    review = load_review(path)
+    try:
+        check_review(review, held_out)
+    except ReviewError as exc:
+        print(f"{path}: {exc}")
+        return 1
+    dev_sets = {
+        n for n, spec in load_case_sets(CASE_SETS).items() if spec["split"] == "development"
+    }
+    development = {}
+    for card in held_out:
+        same = [c for (system, s), c in cards.items() if system == card.system and s in dev_sets]
+        if same:
+            development[card.system] = combine(same)
+    out = Path("reports") / f"failures-{case_set}.html"
+    out.write_text(render_failures(review, held_out, development), encoding="utf-8")
+    print(f"{len(review.failures)} entries, every failing run has one cause; wrote {out}")
     return 0
 
 
