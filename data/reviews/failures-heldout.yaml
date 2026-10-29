@@ -24,8 +24,8 @@ failures:
      note: "Breakpoint-level fusions can't be normalized in any notation, even CIViC's own 'EML4::ALK e6::e20' (checked with `variant normalize`)."}
   - {system: template, case_id: B16-kras-g13d-messy, runs: [0], cause: normalization,
      note: "'p.G13D (c.38G>A)' is not parsed, so the case stops as cannot_normalize instead of asking for the cancer type."}
-  - {system: template, case_id: B17-alk-g1202r, runs: [0], cause: label_error, disputed: true,
-     note: "EID 1357 is 'ALK G1202R AND v::ALK Fusion'. The case's EML4::ALK satisfies the category component only through containment. The matcher calls that broader_alteration, the label exact. Scope §6 doesn't settle it; the matcher's reading is consistent with how single category profiles are classed. Needs the owner's call."}
+  - {system: template, case_id: B17-alk-g1202r, runs: [0], cause: label_error,
+     note: "Resolved 2026-10-29: the owner agreed with the matcher and the label was corrected (correction 1 in case_sets.yaml). EID 1357 is 'ALK G1202R AND v::ALK Fusion'. The case's EML4::ALK satisfies the category component only through containment. The matcher calls that broader_alteration, the label exact. Scope §6 doesn't settle it; the matcher's reading is consistent with how single category profiles are classed."}
   - {system: template, case_id: B19-kras-g12a-messy, runs: [0], cause: normalization,
      note: "'c.35G>C p.G12A' is stopped as DNA notation although the protein change is stated."}
   - {system: template, case_id: B20-braf-d594g-messy, runs: [0], cause: normalization,
@@ -45,8 +45,8 @@ failures:
      note: "No notation of the e6::e20 breakpoint normalizes. Run 0 fell back to 'EML4-ALK' (fusion level) and noted the breakpoint records in does_not_apply; runs 1-2 stopped after two rephrasings. The agent behaved as the prompt asks."}
   - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B16-kras-g13d-messy, runs: [0, 1, 2], cause: harness,
      note: "The agent repaired 'p.G13D (c.38G>A)' to 'p.G13D' and correctly stopped for the missing cancer. The loop's fallback re-matches the original, unreadable text, so no context_missing records exist to score, and the repair metric can't see alterations in a stop."}
-  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B17-alk-g1202r, runs: [0, 1, 2], cause: label_error, disputed: true,
-     note: "Same EID 1357 question as the template's B17; the agent copied the matcher's class."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B17-alk-g1202r, runs: [0, 1, 2], cause: label_error,
+     note: "Same EID 1357 label as the template's B17; the agent copied the matcher's class. Resolved: label corrected (correction 1)."}
   - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B22-egfr-amp-messy, runs: [0, 1, 2], cause: harness,
      note: "Correct not_supported stop; the repair metric can't credit a stop (as for the template)."}
   - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v2", case_id: B24-braf-g596c, runs: [0, 2], cause: agent_fabrication,

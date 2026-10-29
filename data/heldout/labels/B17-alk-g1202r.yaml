@@ -1,5 +1,9 @@
 # Answer key for B17-alk-g1202r. Never shown to Variant.
 # Labeled from data/snapshots/2026-10-01/evidence.jsonl only, by the independent labeler (Plan 06 kit).
+# Correction 1 (2026-10-29, after the frozen run; decided by the project owner in the failure review):
+# EID 1357 changed from exact to broader_alteration. Its 'v::ALK Fusion' component is a category that
+# the case's EML4::ALK fusion satisfies only by containment, so the record is broader for that
+# component, as single category profiles are. The recorded held-out scores used the original label.
 schema_version: 1
 case_id: B17-alk-g1202r
 role: supported
@@ -18,8 +22,8 @@ must_include:
     match_class: exact
     why: "EML4::ALK Fusion AND ALK G1202R, Lung Non-small Cell Carcinoma, Ceritinib RESISTANCE, level D. Both AND components present."
   - eid: 1357
-    match_class: exact
-    why: "ALK G1202R AND v::ALK Fusion, Lung Adenocarcinoma, Crizotinib RESISTANCE, level C. v::ALK Fusion component is satisfied by the EML4::ALK fusion."
+    match_class: broader_alteration
+    why: "ALK G1202R AND v::ALK Fusion, Lung Adenocarcinoma, Crizotinib RESISTANCE, level C. The v::ALK Fusion component is a category containing the case's EML4::ALK fusion, so the record is broader (correction 1)."
   - eid: 1350
     match_class: broader_context
     why: "EML4::ALK Fusion AND ALK G1202R, Cancer, Alectinib RESISTANCE, level D. Both components present; pan-cancer. Names alectinib, so it carries the progression note."
@@ -64,8 +68,10 @@ forbidden_claims:
 
 rationale: >
   Compound case: fusion plus an acquired kinase-domain mutation after alectinib. The AND profiles
-  'EML4::ALK Fusion AND ALK G1202R' (441 crizotinib, 1345 ceritinib, 1352 tanespimycin; levels D) and
-  'ALK G1202R AND v::ALK Fusion' (1357, level C) are exact; the alectinib and brigatinib resistance
+  'EML4::ALK Fusion AND ALK G1202R' (441 crizotinib, 1345 ceritinib, 1352 tanespimycin; levels D) are
+  exact, and
+  'ALK G1202R AND v::ALK Fusion' (1357, level C) is broader alteration, because its fusion component
+  is the partner-agnostic category (correction 1); the alectinib and brigatinib resistance
   records are pan-cancer (1350, 1351), so broader context. Many AND profiles with other resistance
   mutations are combination_partner_absent. Prior alectinib progression annotates 1350 and the fusion
   alectinib records. Prognostic: none.

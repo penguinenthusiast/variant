@@ -27,6 +27,13 @@ sets:
     approved: 2026-10-29
     # sha256 over the sorted sha256 lines of cases/, labels/, repairs.yaml and tags.yaml
     sha256: eda5c622d6e4e4d3323288c8ca0e5c17bb8df62731f458e789518e60639a97e6
+    # Label corrections after the frozen run. Recorded scores keep the approved set above; re-scores
+    # of the saved briefs against the corrected labels are written as reports/*.corrected.json.
+    corrections:
+    - date: 2026-10-29
+      case: B17-alk-g1202r
+      change: EID 1357 exact -> broader_alteration (owner's call in the failure review)
+      sha256: 5ffd580c86a6baa3559e1c6fd325b058af2e1b7d506ce1fc1ad78d072e25cf12
     note: >-
       30 cases written and labeled after the code was frozen at v1.0-frozen (Plan 06). Scored once
       per system; the evaluator refuses to run if the scoring code differs from the tag.
