@@ -169,9 +169,9 @@ class Store:
         if decision not in ("approved", "rejected"):
             raise ValueError(f"decision must be approved or rejected, not {decision!r}")
         if not reviewer.strip():
-            raise ReviewNoteMissing("a review needs the reviewer's name")
+            raise ReviewNoteMissing("Add the reviewer's name.")
         if not note.strip():
-            raise ReviewNoteMissing("a review needs a note saying why")
+            raise ReviewNoteMissing("Add a note saying why.")
         if self.run(run_id) is None:
             raise KeyError(run_id)
         with self.db:

@@ -62,3 +62,52 @@
 .rerun { display: flex; flex-wrap: wrap; gap: 8px; }
 .rerun .btn { height: 36px; padding: 0 14px; font-size: 13px; }
 .error { color: var(--conflict-fg); background: var(--conflict-bg); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+
+/* F-10: lanes size to their own content instead of stretching to the tallest one. */
+.lanes { align-items: start; }
+.bdot.exact { background: var(--primary); }
+.insp-anchor { scroll-margin-top: 84px; }
+
+/* F-18: the agent's own words, labelled and clamped. Sits on the dark question card. */
+.agent-summary { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #3a3648; padding-top: 12px; }
+.agent-summary .eyebrow { color: #b2a5f0; }
+.agent-summary p { font-size: 15px; line-height: 1.6; color: #d9d3e4; }
+.agent-summary p.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* F-20: add the missing tumor type and re-run, on the dark question card. */
+.add-tumor { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.add-tumor .field { flex: 1 1 240px; color: #d9d3e4; }
+.add-tumor input { background: #f4efe6; color: #1e1b2e; }
+.add-tumor .error, .add-tumor .job { flex-basis: 100%; }
+.add-tumor .job { background: #282435; border-color: #3a3648; color: #eee9f4; }
+
+/* F-13 / F-15: marked fields, and the decision once made. */
+.field-err { color: var(--signal); font-size: 13px; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--signal); box-shadow: 0 0 0 2px color-mix(in srgb, var(--signal) 22%, transparent); }
+.decided { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.decided p { font-size: 15px; line-height: 1.55; }
+
+/* F-19: the agent's steps as readable lines. */
+.trace-steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.trace-steps li { display: flex; flex-direction: column; gap: 2px; }
+.trace-io { font-size: 14px; }
+
+/* F-26: export as a real button. */
+.small-btn { align-self: flex-start; min-height: 36px; padding: 0 14px; font-size: 13px; display: inline-flex; align-items: center; }
+
+/* F-24: on phones a bar at the bottom leads to the review panel. */
+.review-bar { display: none; }
+@media (max-width: 760px) {
+  .review-bar {
+    display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+    align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(30, 27, 46, 0.18); text-decoration: none;
+  }
+  .brief-page { padding-bottom: 88px; }
+}
+.trace-miss .trace-io { color: var(--muted); }
+@media (max-width: 760px) {
+  .review-bar { transition: transform 0.2s var(--ease), opacity 0.2s var(--ease); }
+  .review-bar.away { transform: translateY(140%); opacity: 0; pointer-events: none; }
+}

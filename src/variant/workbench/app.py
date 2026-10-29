@@ -34,6 +34,22 @@ NOT_BUILT = """<!doctype html><meta charset="utf-8"><title>Variant</title>
 <p>or run <code>npm run dev</code> in <code>web/</code> for hot reload.</p></body>"""
 
 
+class ProgressClient:
+    """Wraps the chat client and reports each tool call the model makes; the agent is unchanged."""
+
+    def __init__(self, inner: Any, on_step: Callable[[str, str], None]) -> None:
+        self.inner, self.on_step = inner, on_step
+
+    def chat(self, *args: Any, **kwargs: Any) -> Any:
+        result = self.inner.chat(*args, **kwargs)
+        for call in result.tool_calls or []:
+            self.on_step(call.name, call.arguments)
+        return result
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.inner, name)
+
+
 def create_app(
     db: Path,
     snapshot: Path,
@@ -48,7 +64,9 @@ def create_app(
     repo = snapshot.parents[2]
     app = FastAPI(title="Variant workbench", docs_url=None, redoc_url=None)
 
-    def run_system(case: CaseFile, system: str) -> int:
+    def run_system(
+        case: CaseFile, system: str, on_step: Callable[[str, str], None] | None = None
+    ) -> int:
         if system == "template":
             brief = build_brief(case, matcher.match(case), matcher.evidence, manifest)
             return store.add_run(brief, "template")
@@ -59,7 +77,10 @@ def create_app(
             raise RuntimeError("the agent needs an OpenRouter client")
         name = f"agent:{model}@{AGENT_VERSION}"
         index = sum(1 for r in store.runs(case.id) if r.system == name)
-        outcome = run_agent(case, model, client_factory(), matcher, manifest, index)
+        client = client_factory()
+        if on_step is not None:
+            client = ProgressClient(client, on_step)
+        outcome = run_agent(case, model, client, matcher, manifest, index)
         brief = outcome.brief or _failed_brief(
             case, Context(matcher, manifest), name, outcome.error or "failed"
         )

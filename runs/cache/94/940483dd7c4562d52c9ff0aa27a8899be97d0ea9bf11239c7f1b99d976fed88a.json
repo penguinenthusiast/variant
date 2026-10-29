@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-ad33c0d477c015b8",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"EGFR\", \"text\": \"S768I\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2729,
+ "completion_tokens": 112,
+ "cost_usd": 9.6246e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

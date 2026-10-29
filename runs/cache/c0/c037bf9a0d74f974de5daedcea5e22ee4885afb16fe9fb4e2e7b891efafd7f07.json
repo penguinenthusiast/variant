@@ -1,0 +1,15 @@
+{
+ "content": "Let me verify the key records before presenting them.",
+ "tool_calls": [
+  {
+   "id": "call_3cf97669a1d54c1d8fccacec",
+   "name": "get_records",
+   "arguments": "{\"eids\":[11229,1394,1395,2906,4273,4274,1701,3792]}"
+  }
+ ],
+ "prompt_tokens": 6451,
+ "completion_tokens": 123,
+ "cost_usd": 0.000737484,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

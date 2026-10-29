@@ -45,10 +45,15 @@ export type Frame = {
 export const CAPTIONS: [number, number, string, string][] = [
   [0, 0.15, "1 · Read", "The case is read against the reference protein, residue by residue."],
   [0.17, 0.29, "2 · Sort", "Every CIViC record is sorted by what it is actually about."],
-  [0.31, 0.62, "3 · Set aside", "The strongest record in lung cancer for this gene is about a different variant. Here is exactly why it does not apply."],
+  [0.31, 0.62, "3 · Set aside", "A level {level} record in lung cancer for this gene is about a different variant. Here is exactly why it does not apply."],
   [0.64, 0.82, "4 · Disagree", "Two records ask the same question and answer it differently. Here is how Variant knows."],
   [0.84, 1.0, "5 · Brief", "What remains becomes the brief: the exact evidence, everything else labelled."],
 ];
+
+/** Fills the spotlight's level into a caption; the record's level comes from the data (F-2). */
+export function captionText(text: string, level: string): string {
+  return level ? text.replace("{level}", level) : text.replace("A level {level} record", "A record");
+}
 
 function rowsFor(ex: Explanation | null | undefined, full: boolean): Row[] {
   if (!ex) return [];
@@ -217,7 +222,9 @@ export function frame(p: number, W: number, H: number, BH: number, scene: Scene)
     return { n: r.n, aa: r.at && !resolved ? (scene.typed.match(/p\.([A-Z][a-z]{2})/)?.[1]?.[0] ?? r.aa) : r.aa, state };
   });
 
-  const captions = CAPTIONS.map(([a, b, kicker, text], k) => {
+  const level = scene.spotlight?.label.split(" · ").pop() ?? "";
+  const captions = CAPTIONS.map(([a, b, kicker, raw], k) => {
+    const text = captionText(raw, level);
     const fin = k === 0 ? 1 : clamp((p - a) / 0.02), fout = k === CAPTIONS.length - 1 ? 1 : clamp((b - p) / 0.02);
     return { kicker, text, opacity: Math.min(fin, fout), dy: (1 - fin) * 12 - (1 - fout) * 12 };
   });

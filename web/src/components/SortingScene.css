@@ -1,4 +1,4 @@
-.scene-section { position: relative; height: 5400px; }
+.scene-section { position: relative; height: 4200px; }
 .scene-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .scene-row { height: 100%; display: flex; gap: 44px; align-items: stretch; padding-top: 92px; padding-bottom: 24px; }
 .scene-copy { flex: 0 0 300px; display: flex; flex-direction: column; justify-content: center; gap: 22px; min-width: 0; }
@@ -75,3 +75,7 @@
 .brief-card { position: absolute; z-index: 2; box-sizing: border-box; background: var(--surface); border: 1.5px solid var(--primary); box-shadow: 0 18px 44px rgba(74, 59, 140, 0.2); overflow: hidden; }
 .brief-inner { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .brief-body { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+/* F-1: a way out of the walkthrough for people who want to get to the cases. */
+.scene-skip { align-self: flex-start; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; }
+.scene-skip:hover, .scene-skip:focus-visible { color: var(--primary); }

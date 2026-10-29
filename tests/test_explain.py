@@ -87,3 +87,32 @@ def test_unknown_outcome_fails_loudly(p02):
     _, matcher = p02
     with pytest.raises(ExplainError, match="no explanation"):
         explain_record(91, "mystery", "KRAS G12D", "Lung Adenocarcinoma", matcher.evidence[91])
+
+
+def run_pilot(matcher, name):
+    case, _ = load_case(PILOT / "cases" / name)
+    return build_brief(case, matcher.match(case), matcher.evidence, read_manifest(SNAPSHOT))
+
+
+def test_sibling_alterations_say_why_they_are_set_aside(p02):
+    mp, _ = p02
+    texts = [e.why for e in mp.explanations.values()]
+    assert any("was not reported for this case" in t and "set aside" in t for t in texts)
+
+
+def test_exact_lane_is_capped_with_a_more_chip(p02):
+    _, matcher = p02
+    brief = run_pilot(matcher, "P01-egfr-l858r-t790m.yaml")
+    mp = build_map(brief, matcher.evidence, max_exact=3)
+    exact = next(lane for lane in mp.lanes if lane.key == "exact")
+    if exact.count > 3:
+        assert len(exact.chips) == 4 and exact.chips[-1].key == "group:exact-more"
+        assert "group:exact-more" in mp.explanations
+
+
+def test_records_waiting_on_the_tumor_are_grouped_by_disease(p02):
+    _, matcher = p02
+    brief = run_pilot(matcher, "P03-braf-v600e-no-tumor.yaml")
+    mp = build_map(brief, matcher.evidence)
+    waiting = [c.key for lane in mp.lanes for c in lane.chips if c.key.startswith("group:waiting:")]
+    assert waiting and len(waiting) <= 6

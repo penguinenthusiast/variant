@@ -217,10 +217,13 @@ def explain_record(
             why = "Same codon, different amino acid. It is a different alteration, so it is set aside with that reason."
         elif mc and mr:
             rows.append(Row(label="Codon", a=mc["pos"], b=mr["pos"], mark="≠"))
-            why = "A different codon of the same gene, so it is a different alteration and is set aside."
+            why = (
+                f"{profile} was not reported for this case. It sits at codon {mr['pos']}, not {mc['pos']}, "
+                f"so it is a different alteration from {canonical} and is set aside."
+            )
         else:
             rows.append(Row(label="Alteration", a=canonical, b=profile, mark="≠"))
-            why = f"A different {gene} alteration from {canonical}, so it is set aside."
+            why = f"{profile} was not reported for this case. It is a different {gene} alteration from {canonical}, so it is set aside."
         rows.append(_disease_row(case_disease, rec))
         return Explanation(
             **base,
@@ -343,7 +346,7 @@ def _rank(rec: EvidenceRecord, canonical: str = "") -> tuple:
 
 
 def build_map(
-    brief: Brief, evidence: dict[int, EvidenceRecord], max_groups: int = 6
+    brief: Brief, evidence: dict[int, EvidenceRecord], max_groups: int = 6, max_exact: int = 6
 ) -> EvidenceMap:
     """Three lanes, the chips in each, and an explanation for every chip."""
     canonical = ", ".join(a.canonical for a in brief.summary.alterations) or "the case"
@@ -366,10 +369,35 @@ def build_map(
 
     exact = [r for r in shown if r.outcome == MatchClass.EXACT]
     broader = [r for r in shown if r.outcome != MatchClass.EXACT]
+    ranked_exact = sorted(exact, key=lambda r: _rank(evidence[r.eid]))
     exact_chips = [
         Chip(key=str(r.eid), label=f"EID {r.eid} · {evidence[r.eid].level.value}", tone="exact")
-        for r in sorted(exact, key=lambda r: _rank(evidence[r.eid]))
+        for r in ranked_exact[:max_exact]
     ]
+    more_exact = ranked_exact[max_exact:]
+    if more_exact:
+        key = "group:exact-more"
+        rep = more_exact[0].eid
+        base = explanations[str(rep)]
+        levels = sorted({evidence[r.eid].level.value for r in more_exact})
+        explanations[key] = base.model_copy(
+            update={
+                "key": key,
+                "eids": sorted(r.eid for r in more_exact),
+                "col_b": f"EID {rep}, e.g.",
+                "title": f"{len(more_exact)} more exact records",
+                "facts": [
+                    f"{len(more_exact)} records",
+                    f"Levels {', '.join(levels)}",
+                    "All listed in the therapy table",
+                ],
+            }
+        )
+        exact_chips.append(
+            Chip(
+                key=key, label=f"{len(more_exact)} more exact", tone="exact", count=len(more_exact)
+            )
+        )
     featured = sorted(broader, key=lambda r: (r.eid not in in_conflict, _rank(evidence[r.eid])))[:5]
     broader_chips = [
         Chip(
@@ -385,14 +413,26 @@ def build_map(
     for r in aside:
         key = (
             r.outcome,
-            evidence[r.eid].profile_name if r.outcome == ExcludeReason.NEAR_MATCH else "",
+            evidence[r.eid].profile_name
+            if r.outcome == ExcludeReason.NEAR_MATCH
+            else evidence[r.eid].disease
+            if r.outcome == ExcludeReason.CONTEXT_MISSING
+            else "",
         )
         buckets[key].append(r.eid)
     near = sorted(
         [(k, v) for k, v in buckets.items() if k[0] == ExcludeReason.NEAR_MATCH],
         key=lambda kv: -len(kv[1]),
     )
-    others = [(k, v) for k, v in buckets.items() if k[0] != ExcludeReason.NEAR_MATCH]
+    waiting = sorted(
+        [(k, v) for k, v in buckets.items() if k[0] == ExcludeReason.CONTEXT_MISSING],
+        key=lambda kv: -len(kv[1]),
+    )
+    others = [
+        (k, v)
+        for k, v in buckets.items()
+        if k[0] not in (ExcludeReason.NEAR_MATCH, ExcludeReason.CONTEXT_MISSING)
+    ]
     keep = (
         max(0, min(len(near), max_groups - len(others) - 1))
         if len(near) > max_groups - len(others)
@@ -410,6 +450,12 @@ def build_map(
         ExcludeReason.NEGATION_UNVERIFIED: "Untested conditions",
         ExcludeReason.CONTEXT_MISSING: "Waiting on tumor type",
     }
+    # Records waiting on the tumor type, by the disease they were filed under (shows why it matters).
+    for (_, disease), eids in waiting[: max_groups - 1]:
+        groups.append((f"group:waiting:{disease}", f"{disease} · {len(eids)}", eids))
+    later = [e for _, eids in waiting[max_groups - 1 :] for e in eids]
+    if later:
+        groups.append(("group:waiting:other", f"Other diseases · {len(later)}", later))
     for (reason, _), eids in others:
         groups.append(
             (f"group:{reason.value}", f"{names.get(reason, reason.value)} · {len(eids)}", eids)
@@ -424,7 +470,8 @@ def build_map(
                 "key": key,
                 "eids": sorted(eids),
                 "col_b": f"EID {rep}, e.g.",
-                "title": f"{label} records set aside",
+                "title": f"{label} records "
+                + ("waiting on the tumor type" if key.startswith("group:waiting") else "set aside"),
                 "facts": base.facts + [f"{len(eids)} records in this group"],
             }
         )
@@ -435,7 +482,13 @@ def build_map(
         raise ExplainError("set-aside groups do not cover every set-aside record exactly once")
 
     lanes = [
-        Lane(key="exact", label="Exact", count=len(exact), chips=exact_chips, groups=[]),
+        Lane(
+            key="exact",
+            label="Exact",
+            count=len(exact),
+            chips=exact_chips,
+            groups=[("group:exact-more", len(more_exact))] if more_exact else [],
+        ),
         Lane(
             key="broader",
             label="Broader",

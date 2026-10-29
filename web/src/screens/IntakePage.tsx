@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { useSearchParams } from "react-router";
 import { motion } from "motion/react";
 import { api, type Preview, type Reading } from "../api/client";
+import { JobPanel, useRun } from "../components/AgentJob";
 import "./Intake.css";
 
 const EXAMPLES = [
@@ -20,11 +21,12 @@ const CANCER: Record<Reading["cancer"]["kind"], [string, string]> = {
 };
 
 export default function IntakePage() {
-  const nav = useNavigate();
-  const [gene, setGene] = useState("KRAS");
-  const [text, setText] = useState("G12D");
-  const [cancer, setCancer] = useState("lung adenocarcinoma");
-  const [question, setQuestion] = useState("What evidence applies to this alteration?");
+  const [params] = useSearchParams();
+  // Starts empty (F-6), or with a case passed in the URL from the home page (F-4).
+  const [gene, setGene] = useState(params.get("gene") ?? "EGFR");
+  const [text, setText] = useState(params.get("text") ?? "");
+  const [cancer, setCancer] = useState(params.get("cancer") ?? "");
+  const [question, setQuestion] = useState(params.get("q") ?? "");
   const [negative, setNegative] = useState("");
   const [progressed, setProgressed] = useState("");
   const [stage, setStage] = useState("");
@@ -36,6 +38,8 @@ export default function IntakePage() {
   const [typing, setTyping] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const run = useRun();
+  const [agentPreview, setAgentPreview] = useState<Preview | null>(null);
   const timer = useRef<number>(0);
 
   useEffect(() => { api.meta().then((m) => setAgentReady(m.agent)).catch(() => setAgentReady(false)); }, []);
@@ -49,6 +53,15 @@ export default function IntakePage() {
     return () => { window.clearTimeout(t); ctl.abort(); };
   }, [gene, text, cancer]);
   useEffect(() => () => window.clearInterval(timer.current), []);
+  // With the agent chosen, preview the protein change the agent would read from messy text (F-16).
+  const guess = reading?.status === "agent" && reading.ref && reading.pos && reading.alt ? `${reading.ref}${reading.pos}${reading.alt}` : "";
+  useEffect(() => {
+    if (system !== "agent" || !guess) { setAgentPreview(null); return; }
+    const ctl = new AbortController();
+    api.preview(gene, guess, cancer, ctl.signal).then(setAgentPreview).catch(() => setAgentPreview(null));
+    return () => ctl.abort();
+  }, [system, guess, gene, cancer]);
+
 
   const play = (ex: (typeof EXAMPLES)[number]) => {
     window.clearInterval(timer.current);
@@ -73,7 +86,8 @@ export default function IntakePage() {
         negatives: negative.trim() ? [{ gene: negative.trim().split(" ")[0].toUpperCase(), reported: negative.trim().split(" ").slice(1).join(" ") || negative.trim() }] : [],
         prior: progressed.trim() ? [{ therapy: progressed.trim(), outcome: "progressed" }] : [],
       });
-      nav(`/briefs/${created.run_id}`);
+      run.follow(created);
+      if (created.job_id) setBusy(false);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
@@ -91,19 +105,24 @@ export default function IntakePage() {
     { k: "Change to", v: has ? `${r!.alt} · ${r!.alt_name ?? ""}` : "—", on: has, warn: false },
   ];
   const level = r?.cancer.level ?? -1;
-  const total = preview ? preview.exact + preview.broader + preview.set_aside : 0;
+  const shown = agentPreview ?? preview;
+  const total = shown ? shown.exact + shown.broader + shown.set_aside : 0;
   const lanes = [
-    { label: "Exact", n: preview?.exact, cls: "exact" },
-    { label: "Broader", n: preview?.broader, cls: "broader" },
-    { label: "Set aside", n: preview?.set_aside, cls: "aside" },
+    { label: "Exact", n: shown?.exact, cls: "exact" },
+    { label: "Broader", n: shown?.broader, cls: "broader" },
+    { label: "Set aside", n: shown?.set_aside, cls: "aside" },
   ];
-  const forecast = !preview ? "Counts appear as soon as the alteration is read."
+  const forecast = agentPreview && agentPreview.status === "brief"
+    ? `If the agent reads it as ${guess}: ${agentPreview.exact} exact, ${agentPreview.broader} broader and ${agentPreview.set_aside} set aside.`
+    : agentPreview ? `If the agent reads it as ${guess}, the brief will stop: ${agentPreview.message ?? agentPreview.status.replace("_", " ")}`
+    : !preview ? "Counts appear as soon as the alteration is read."
     : preview.status === "brief" ? `From the snapshot: ${preview.exact} exact, ${preview.broader} broader and ${preview.set_aside} set aside, each with its reason.`
       : preview.status === "context_required" ? "The brief will stop and ask for the tumor type, and list the records waiting on it."
-        : `The brief will stop here: ${preview.message ?? preview.status.replace("_", " ")}.`;
+        : reading?.status === "agent" && system !== "agent" ? "The rules stop at this notation. Choose the agent to read it."
+          : `The brief will stop here. ${preview.message ?? preview.status.replace("_", " ")}`;
 
   return (
-    <main className="wrap intake">
+    <main id="main" className="wrap intake">
       <div className="intake-head">
         <div>
           <h1 className="serif">Enter a case</h1>
@@ -121,7 +140,7 @@ export default function IntakePage() {
         <form className="card form" onSubmit={submit}>
           <fieldset className="pane">
             <legend className="eyebrow">The question</legend>
-            <label className="field">What do you want to know?<textarea rows={2} value={question} onChange={(e) => setQuestion(e.target.value)} required /></label>
+            <label className="field">What do you want to know?<textarea rows={2} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Which EGFR TKIs have evidence for this variant?" required /></label>
           </fieldset>
           <fieldset className="pane">
             <legend className="eyebrow">The alteration</legend>
@@ -188,19 +207,21 @@ export default function IntakePage() {
               {lanes.map((l) => (
                 <div key={l.label} className="bar-row">
                   <span className={`bar-label ${l.cls}`}>{l.label}</span>
-                  <span className="bar"><motion.span className={l.cls} animate={{ width: total && l.n !== undefined ? `${Math.max(2, (100 * l.n) / Math.max(1, preview!.set_aside, preview!.broader, preview!.exact))}%` : "0%" }} transition={{ duration: 0.48, ease: [0.2, 0, 0, 1] }} /></span>
-                  <b className={`serif bar-n ${l.cls}`}>{preview?.status === "brief" ? l.n : "–"}</b>
+                  <span className="bar"><motion.span className={l.cls} animate={{ width: total && l.n !== undefined ? `${Math.max(2, (100 * l.n) / Math.max(1, shown!.set_aside, shown!.broader, shown!.exact))}%` : "0%" }} transition={{ duration: 0.48, ease: [0.2, 0, 0, 1] }} /></span>
+                  <b className={`serif bar-n ${l.cls}`}>{shown?.status === "brief" ? l.n : "–"}</b>
                 </div>
               ))}
             </div>
             <p className="reader-msg">{forecast}</p>
             {error && <p role="alert" className="error">{error}</p>}
+            {run.error && <p role="alert" className="error">{run.error}</p>}
+            <JobPanel job={run.job} />
             <div className="run-row">
               <div role="radiogroup" aria-label="Run with" className="switch">
                 <button type="button" role="radio" aria-checked={system === "template"} className={system === "template" ? "on" : ""} onClick={() => setSystem("template")}>Rules · instant</button>
                 <button type="button" role="radio" aria-checked={system === "agent"} className={system === "agent" ? "on" : ""} onClick={() => setSystem("agent")} disabled={!agentReady} title={agentReady ? "" : "Needs an OpenRouter key"}>Agent · reads messy text</button>
               </div>
-              <button className="btn" onClick={submit} disabled={busy || !text.trim() || !question.trim()}>{busy ? "Building…" : "Build the brief"}</button>
+              <button className="btn" onClick={submit} disabled={busy || run.running || !text.trim() || !question.trim()}>{run.running ? "Agent running…" : busy ? "Building…" : "Build the brief"}</button>
             </div>
           </div>
         </section>

@@ -4,6 +4,7 @@ The live reading of the intake also lives here: it asks the normalizer and the m
 hint the page shows is the same verdict the brief would reach.
 """
 
+import json
 import re
 from typing import Literal
 
@@ -21,6 +22,76 @@ from variant.workbench.explain import AMINO, EvidenceMap, Explanation
 _PROTEIN = re.compile(
     r"(?:p\.)?\(?((?:[A-Z][a-z]{2}|[A-Z])\d{1,4}(?:[A-Z][a-z]{2}|[A-Z]))\)?(?![a-z0-9])"
 )
+
+
+_HUMAN = [
+    (
+        re.compile(r"^'(?P<t>[^']*)' is DNA-level notation.*$"),
+        "“{t}” is DNA notation. Give the protein change, such as p.S768I.",
+    ),
+    (
+        re.compile(r"^'(?P<t>[^']*)': not a protein change this parser understands.*$"),
+        "“{t}” isn't a protein change Variant can read. Try a form like L858R or p.Leu858Arg.",
+    ),
+    (
+        re.compile(
+            r"^'[^']*': (?P<g>\w+) position (?P<p>\d+) is (?P<r>\w) on ENST[\d.]+, not (?P<x>\w)$"
+        ),
+        "{g} position {p} is {r} on the reference protein, not {x}.",
+    ),
+    (
+        re.compile(r"^'(?P<t>[^']*)' is an alteration type v1 does not support.*$"),
+        "“{t}” is an alteration type Variant doesn't cover yet (it covers substitutions, small insertions and deletions, and fusions).",
+    ),
+    (
+        re.compile(r"^'(?P<t>[^']*)' looks like a fusion but its partners can't be read$"),
+        "“{t}” looks like a fusion, but its partners can't be read. Name both genes, such as EML4-ALK.",
+    ),
+    (
+        re.compile(r"^cancer type '(?P<t>[^']*)' is not recognised.*$"),
+        "“{t}” isn't a cancer type Variant recognises. Try “lung adenocarcinoma” or “NSCLC”.",
+    ),
+    (
+        re.compile(r"^'(?P<t>[^']*)' is not NSCLC; v1 covers NSCLC only$"),
+        "“{t}” is not NSCLC, and Variant covers NSCLC only.",
+    ),
+    (
+        re.compile(r"^(?P<g>\w+) is outside the v1 genes.*$"),
+        "{g} is outside the four genes Variant covers (EGFR, KRAS, BRAF and ALK).",
+    ),
+    (re.compile(r"^the case gives no cancer type$"), "The case gives no cancer type."),
+]
+_ENUMS = {
+    "SENSITIVITYRESPONSE": "response",
+    "REDUCED_SENSITIVITY": "reduced response",
+    "RESISTANCE": "resistance",
+    "ADVERSE_RESPONSE": "adverse response",
+    "BETTER_OUTCOME": "better outcome",
+    "POOR_OUTCOME": "poor outcome",
+    "DOES_NOT_SUPPORT": "does not support",
+    "SUPPORTS": "supports",
+    "PREDICTIVE": "predictive",
+    "PROGNOSTIC": "prognostic",
+}
+
+
+def humanize(message: str | None) -> str | None:
+    """Turn a normalizer or matcher message into a sentence for people (F-7)."""
+    if not message:
+        return message
+    for pattern, template in _HUMAN:
+        if m := pattern.match(message.strip()):
+            return template.format(**m.groupdict())
+    text = re.sub(r"\s+on ENST[\d.]+", " on the reference protein", message.strip())
+    text = re.sub(r"\s*\(scope §\d+\)", "", text)
+    text = text[0].upper() + text[1:]
+    return text if text.endswith((".", "?", "!")) else text + "."
+
+
+def humanize_enums(text: str) -> str:
+    """Agent sentences sometimes quote raw CIViC enum values; say them in words (F-18)."""
+    pattern = r"\b(" + "|".join(sorted(_ENUMS, key=len, reverse=True)) + r")\b"
+    return re.sub(pattern, lambda m: _ENUMS[m.group(1)], text)
 
 
 class Residue(BaseModel):
@@ -91,7 +162,9 @@ def read_cancer(text: str, matcher: Matcher) -> CancerReading:
                 disease=None,
                 message="Not NSCLC. Variant covers non-small cell lung cancer today, so the brief will say so.",
             )
-        return CancerReading(kind="unrecognised", level=-1, disease=None, message=result.message)
+        return CancerReading(
+            kind="unrecognised", level=-1, disease=None, message=humanize(result.message) or ""
+        )
     disease, context = result
     level = {
         DiseaseContext.NSCLC_SUBTYPE: 3,
@@ -166,7 +239,7 @@ def read_case(gene: str, text: str, cancer: str, matcher: Matcher) -> Reading:
             status="mismatch" if problem else "agent",
             gene=gene,
             cancer=c,
-            message=result.message,
+            message=humanize(result.message) or "",
             ref=change.ref_start,
             pos=change.start,
             alt=change.alt,
@@ -176,10 +249,10 @@ def read_case(gene: str, text: str, cancer: str, matcher: Matcher) -> Reading:
             window=_window(matcher, gene, change.start, None if problem else change.alt),
         )
         if not problem:
-            out.message = f"The rules stop here ({result.message.split(': ', 1)[-1]}). The agent can read {change.canonical} from it."
+            out.message = f"The rules stop here: {humanize(result.message)} The agent can read {change.canonical} from it."
         return out
     status = "unsupported" if result.status is Status.NOT_SUPPORTED else "unread"
-    return Reading(status=status, gene=gene, cancer=c, message=result.message)
+    return Reading(status=status, gene=gene, cancer=c, message=humanize(result.message) or "")
 
 
 def preview(gene: str, text: str, cancer: str, negatives: list[dict], matcher: Matcher) -> Preview:
@@ -204,7 +277,7 @@ def preview(gene: str, text: str, cancer: str, negatives: list[dict], matcher: M
     shown = sum(1 for r in result.records if isinstance(r.outcome, MatchClass))
     return Preview(
         status=result.status.value,
-        message=result.message,
+        message=humanize(result.message),
         exact=exact,
         broader=shown - exact,
         set_aside=len(result.records) - shown,
@@ -223,7 +296,29 @@ def question_fact(brief: Brief, mp: EvidenceMap) -> str | None:
             if len(short) > 2 and short in question:
                 ex = mp.explanations[chip.key]
                 return f"All {chip.count} {profile} records are set aside ({ex.verdict.lower()}). {ex.why.split('.')[0]}."
-    return None
+    return therapy_fact(brief)
+
+
+def therapy_fact(brief: Brief) -> str | None:
+    """Which therapies the exact records name, with level and finding (F-8). Facts, not advice."""
+    rows = [r for r in brief.therapy_rows if r.exact]
+    if not rows:
+        return None
+
+    def best(r):
+        return min(r.exact, key=lambda e: ("ABCDE".index(e.level.value), e.eid))
+
+    ranked = sorted(
+        rows, key=lambda r: ("ABCDE".index(best(r).level.value), " + ".join(r.therapies))
+    )
+    items = [
+        f"{' + '.join(r.therapies).lower()} ({best(r).level.value}, {humanize_enums(best(r).significance.value)})"
+        for r in ranked[:5]
+    ]
+    more = len(rows) - len(items)
+    tail = f", and {more} more in the therapy table." if more > 0 else "."
+    noun = "therapy or combination" if len(rows) == 1 else "therapies or combinations"
+    return f"Exact records name {len(rows)} {noun}. By evidence level: {', '.join(items)}{tail}"
 
 
 class ReviewEvent(BaseModel):
@@ -233,7 +328,73 @@ class ReviewEvent(BaseModel):
     note: str | None
 
 
+class TraceStep(BaseModel):
+    label: str
+    detail: str
+    ok: bool = True
+
+
+def _json(value: object) -> dict:
+    if isinstance(value, dict):
+        return value
+    try:
+        out = json.loads(value) if isinstance(value, str) else {}
+    except json.JSONDecodeError:
+        return {}
+    return out if isinstance(out, dict) else {}
+
+
+def trace_steps(trace: list[dict] | None) -> list[TraceStep]:
+    """The agent's tool calls as sentences (F-19): what it was given, what came back."""
+    steps = []
+    for s in trace or []:
+        if s.get("kind") != "tool":
+            continue
+        name, args, out = s.get("name"), _json(s.get("arguments")), _json(s.get("result"))
+        ok = out.get("ok", True) is not False
+        if name == "normalize_alteration":
+            text = args.get("text", "")
+            detail = (
+                f"“{text}” → {out.get('canonical')}"
+                if ok
+                else humanize(out.get("message")) or f"“{text}” could not be read."
+            )
+            steps.append(TraceStep(label="Read the alteration", detail=detail, ok=ok))
+        elif name == "normalize_cancer":
+            text = args.get("text", "")
+            detail = (
+                f"“{text}” → {out.get('disease')}"
+                if ok
+                else humanize(out.get("message")) or f"“{text}” was not recognised."
+            )
+            steps.append(TraceStep(label="Placed the tumor", detail=detail, ok=ok))
+        elif name == "match_case":
+            status = str(out.get("status", "")).replace("_", " ")
+            detail = (
+                "Every record sorted; a brief can be built."
+                if status == "brief"
+                else f"Stopped: {status}."
+            )
+            steps.append(TraceStep(label="Sorted the records", detail=detail, ok=status == "brief"))
+        elif name == "get_records":
+            eids = args.get("eids") or []
+            steps.append(
+                TraceStep(
+                    label="Checked the records",
+                    detail=f"{len(eids)} records read in full: EID {', '.join(map(str, eids))}.",
+                )
+            )
+        elif name == "submit_answer":
+            steps.append(TraceStep(label="Wrote the brief", detail="Answer submitted and checked."))
+        else:
+            steps.append(TraceStep(label=str(name), detail=""))
+    return steps
+
+
 class BriefView(BaseModel):
+    message: str | None = None  # the stop reason, phrased for people
+    trace_steps: list[TraceStep] = []
+    agent_summary: str | None = None  # the agent's own headline, labelled as such in the UI
     run_id: int
     case_id: str
     system: str
@@ -269,6 +430,7 @@ class SceneChip(BaseModel):
 
 
 class Scene(BaseModel):
+    headline: str
     typed: str
     canonical: str
     window: list[Residue]

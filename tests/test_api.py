@@ -3,6 +3,8 @@
 Agent runs use the scripted oracle model, so nothing touches the network.
 """
 
+import time
+
 import pytest
 from conftest import PILOT
 from fake_llm import OracleClient
@@ -47,6 +49,7 @@ def test_home_scene_is_built_from_the_matcher(api):
     assert scene["typed"] == "KRAS p.Gly12Asp" and scene["canonical"] == "KRAS G12D"
     assert scene["counts"] == {"exact": 2, "broader": 30, "set_aside": 157}
     assert scene["spotlight"]["eid"] == 9431
+    assert scene["headline"].startswith("Exact evidence exists, and it is weak")
     assert sorted(c["eid"] for c in scene["conflict"]) == [999, 2998]
     assert next(r for r in scene["window"] if r["at"])["aa"] == "D"
 
@@ -108,14 +111,35 @@ def test_review_needs_a_note_and_the_log_grows(api):
         "approved",
     ]
     assert api.get("/api/queue").json() == []
-    export = api.get(f"/api/briefs/{run_id}/export").json()
+    res = api.get(f"/api/briefs/{run_id}/export")
+    assert "attachment" in res.headers["content-disposition"]
+    export = res.json()
     assert export["workbench"]["review"]["note"] == "Checked."
+    assert export["evidence_map"]["lanes"]
+
+
+def wait_for(api, job_id):
+    for _ in range(200):
+        job = api.get(f"/api/jobs/{job_id}").json()
+        if job["state"] != "running":
+            return job
+        time.sleep(0.02)
+    raise AssertionError("the agent job never finished")
 
 
 def test_agent_run_and_refusal_without_key(api, tmp_path):
     run = api.post("/api/cases", json={**CASE, "system": "agent"}).json()
-    view = api.get(f"/api/briefs/{run['run_id']}").json()
+    assert run["run_id"] is None and run["job_id"]
+    job = wait_for(api, run["job_id"])
+    assert job["state"] == "done", job
+    assert job["steps"][0] == "Reading the alteration: G12D"
+    assert "Writing the brief" in job["steps"]
+    view = api.get(f"/api/briefs/{job['run_id']}").json()
     assert view["system"].startswith("agent:") and view["trace"]
+    assert view["agent_summary"] and "PREDICTIVE" not in view["agent_summary"]
+    steps = view["trace_steps"]
+    assert steps[0] == {"label": "Read the alteration", "detail": "“G12D” → KRAS G12D", "ok": True}
+    assert "Sorted the records" in [s["label"] for s in steps]
     no_key = TestClient(create_app(tmp_path / "b.sqlite", SNAPSHOT, REFERENCE, client_factory=None))
     refused = no_key.post("/api/cases", json={**CASE, "system": "agent"})
     assert refused.status_code == 400 and "OpenRouter key" in refused.json()["detail"]
@@ -148,3 +172,52 @@ def test_unbuilt_app_explains_how_to_build(tmp_path):
         create_app(tmp_path / "w.sqlite", SNAPSHOT, REFERENCE, web=tmp_path / "none")
     )
     assert "npm run build" in client.get("/").text
+
+
+def test_case_id_uses_the_canonical_alteration(api):
+    made = api.post("/api/cases", json={**CASE, "text": "p.Gly12Asp"}).json()
+    assert "g12d" in made["case_id"].lower() and "gly" not in made["case_id"].lower()
+
+
+def test_unknown_job_is_a_404(api):
+    assert api.get("/api/jobs/nope").status_code == 404
+
+
+def test_adding_the_tumor_type_reruns_as_a_new_case(api):
+    first = api.post("/api/cases", json={**CASE, "cancer": ""}).json()
+    view = api.get(f"/api/briefs/{first['run_id']}").json()
+    assert view["brief"]["status"] != "brief"
+    again = api.post(
+        f"/api/cases/{first['case_id']}/context", json={"cancer": "lung adenocarcinoma"}
+    ).json()
+    assert again["case_id"] != first["case_id"]
+    view = api.get(f"/api/briefs/{again['run_id']}").json()
+    assert view["brief"]["status"] == "brief"
+    blank = api.post(f"/api/cases/{first['case_id']}/context", json={"cancer": " "})
+    assert blank.status_code == 400
+    assert api.post("/api/cases/none/context", json={"cancer": "x"}).status_code == 404
+
+
+def test_stop_messages_are_in_plain_words(api):
+    made = api.post("/api/cases", json={**CASE, "cancer": ""}).json()
+    view = api.get(f"/api/briefs/{made['run_id']}").json()
+    assert view["message"] and "_" not in view["message"]
+
+
+def test_failed_tool_calls_read_as_sentences():
+    from variant.workbench.views import trace_steps
+
+    trace = [
+        {
+            "kind": "tool",
+            "name": "normalize_alteration",
+            "arguments": '{"gene":"EGFR","text":"c.2303G>T (p.S768I)"}',
+            "result": {
+                "ok": False,
+                "message": "'c.2303G>T (p.S768I)' is DNA-level notation; "
+                "give the protein change (scope §4)",
+            },
+        }
+    ]
+    (step,) = trace_steps(trace)
+    assert not step.ok and "§" not in step.detail and step.detail.startswith("“c.2303G>T")

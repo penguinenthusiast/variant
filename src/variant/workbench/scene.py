@@ -16,6 +16,15 @@ from variant.workbench.views import Home, Results, Scene, SceneChip, _window
 SCENE_CASE = Path("data/pilot/cases/P02-kras-g12d.yaml")
 
 
+def _headline(levels: list[str]) -> str:
+    """The scene card's verdict, from the exact records' evidence levels (F-3). A and B are strong."""
+    if not levels:
+        return "No exact evidence was found."
+    best = levels[0]
+    strength = "strong" if best in ("A", "B") else "weak"
+    return f"Exact evidence exists, and it is {strength}."
+
+
 def build_scene(repo: Path, matcher: Matcher, manifest: dict) -> Scene | None:
     case, _ = load_case(repo / SCENE_CASE)
     if case is None:
@@ -34,12 +43,15 @@ def build_scene(repo: Path, matcher: Matcher, manifest: dict) -> Scene | None:
     spot_eid = int(spot_ex.col_b.split()[1].rstrip(",")) if spot_ex else None
     conflict = brief.conflicts[0].eids if brief.conflicts else []
     ev = matcher.evidence
+    exact = [c for c in lanes["exact"].chips if c.key.isdigit()]
+    levels = sorted(ev[int(c.key)].level.value for c in exact)
     return Scene(
+        headline=_headline(levels),
         typed=f"{gene} p.{AMINO[ref]}{pos}{AMINO[new]}",
         canonical=alt.canonical,
         window=_window(matcher, gene, pos, new, span=10),
         counts={lane.key: lane.count for lane in mp.lanes},
-        exact=[SceneChip(eid=int(c.key), label=c.label) for c in lanes["exact"].chips],
+        exact=[SceneChip(eid=int(c.key), label=c.label) for c in exact],
         conflict=[SceneChip(eid=e, label=f"{e} · {ev[e].level.value}") for e in conflict],
         spotlight=SceneChip(
             eid=spot_eid,

@@ -107,6 +107,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cases/{case_id}/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Context
+         * @description The missing tumor type, added from the brief (F-20). A new case; IDs are never reused.
+         */
+        post: operations["add_context_api_cases__case_id__context_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Job */
+        get: operations["get_job_api_jobs__job_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/queue": {
         parameters: {
             query?: never;
@@ -165,7 +202,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Export */
+        /**
+         * Export
+         * @description The brief, its review history and every explanation, as a download (F-27).
+         */
         get: operations["export_api_briefs__run_id__export_get"];
         put?: never;
         post?: never;
@@ -191,69 +231,6 @@ export interface components {
             civic_variant_id: number | null;
             /** Containing */
             containing: string[];
-        };
-        /** Body_create_case_cases_post */
-        Body_create_case_cases_post: {
-            /** Question */
-            question: string;
-            /**
-             * Cancer
-             * @default
-             */
-            cancer: string;
-            /**
-             * Stage
-             * @default
-             */
-            stage: string;
-            /**
-             * Specimen
-             * @default
-             */
-            specimen: string;
-            /**
-             * Alterations
-             * @default
-             */
-            alterations: string;
-            /**
-             * Negatives
-             * @default
-             */
-            negatives: string;
-            /**
-             * Prior
-             * @default
-             */
-            prior: string;
-            /**
-             * System
-             * @default template
-             */
-            system: string;
-        };
-        /** Body_rerun_cases__case_id__runs_post */
-        Body_rerun_cases__case_id__runs_post: {
-            /**
-             * System
-             * @default template
-             */
-            system: string;
-        };
-        /** Body_review_briefs__run_id__review_post */
-        Body_review_briefs__run_id__review_post: {
-            /** Decision */
-            decision: string;
-            /**
-             * Reviewer
-             * @default
-             */
-            reviewer: string;
-            /**
-             * Note
-             * @default
-             */
-            note: string;
         };
         /** Brief */
         Brief: {
@@ -294,6 +271,15 @@ export interface components {
         };
         /** BriefView */
         BriefView: {
+            /** Message */
+            message?: string | null;
+            /**
+             * Trace Steps
+             * @default []
+             */
+            trace_steps: components["schemas"]["TraceStep"][];
+            /** Agent Summary */
+            agent_summary?: string | null;
             /** Run Id */
             run_id: number;
             /** Case Id */
@@ -416,12 +402,25 @@ export interface components {
             /** Sentence */
             sentence: string;
         };
+        /** ContextIn */
+        ContextIn: {
+            /** Cancer */
+            cancer: string;
+            /**
+             * System
+             * @default template
+             * @enum {string}
+             */
+            system: "template" | "agent";
+        };
         /** Created */
         Created: {
-            /** Run Id */
-            run_id: number;
             /** Case Id */
             case_id: string;
+            /** Run Id */
+            run_id?: number | null;
+            /** Job Id */
+            job_id?: string | null;
         };
         /**
          * Direction
@@ -531,6 +530,24 @@ export interface components {
         Home: {
             scene: components["schemas"]["Scene"] | null;
             results: components["schemas"]["Results"] | null;
+        };
+        /** Job */
+        Job: {
+            /** Job Id */
+            job_id: string;
+            /** Case Id */
+            case_id: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "running" | "done" | "failed";
+            /** Steps */
+            steps: string[];
+            /** Run Id */
+            run_id?: number | null;
+            /** Error */
+            error?: string | null;
         };
         /** Lane */
         Lane: {
@@ -784,6 +801,8 @@ export interface components {
         };
         /** Scene */
         Scene: {
+            /** Headline */
+            headline: string;
             /** Typed */
             typed: string;
             /** Canonical */
@@ -849,6 +868,18 @@ export interface components {
             broader: components["schemas"]["EvidenceEntry"][];
             /** Notes */
             notes?: string[];
+        };
+        /** TraceStep */
+        TraceStep: {
+            /** Label */
+            label: string;
+            /** Detail */
+            detail: string;
+            /**
+             * Ok
+             * @default true
+             */
+            ok: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -1075,6 +1106,72 @@ export interface operations {
             };
         };
     };
+    add_context_api_cases__case_id__context_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContextIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Created"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_job_api_jobs__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Job"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     queue_api_queue_get: {
         parameters: {
             query?: never;
@@ -1178,9 +1275,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

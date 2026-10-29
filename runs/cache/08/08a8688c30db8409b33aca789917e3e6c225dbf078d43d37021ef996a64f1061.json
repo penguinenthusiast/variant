@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-805c55056b18038a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"S768I\"}"
+  },
+  {
+   "id": "chatcmpl-tool-8b76f246fba18128",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2530,
+ "completion_tokens": 218,
+ "cost_usd": 0.0002861,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

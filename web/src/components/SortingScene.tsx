@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import type { Scene } from "../api/client";
-import { CAPTIONS, frame, pickRef, type Ref } from "./sceneLayout";
+import { CAPTIONS, captionText, frame, pickRef, type Ref } from "./sceneLayout";
 import "./SortingScene.css";
 
 const MARK = { "=": "ok", "≈": "near", "≠": "diff", "·": "info" } as const;
@@ -57,7 +57,8 @@ export default function SortingScene({ scene }: { scene: Scene }) {
               ))}
             </div>
             <span className="muted scene-hint">{progress < 0.02 ? "Scroll slowly. Scroll back up to replay it." : ""}</span>
-            <p className="sr-only">{CAPTIONS.map((c) => c[3]).join(" ")}</p>
+            <p className="sr-only">{CAPTIONS.map((c) => captionText(c[3], scene.spotlight?.label.split(" · ").pop() ?? "")).join(" ")}</p>
+            <a className="scene-skip" href="#cases">Skip the walkthrough</a>
           </div>
 
           <div className="scene-area" ref={area}>
@@ -112,7 +113,7 @@ export default function SortingScene({ scene }: { scene: Scene }) {
               <div className="brief-card" style={{ left: f.card.x, top: f.card.y, width: f.card.w, height: f.card.h, opacity: f.card.opacity, borderRadius: f.card.radius }}>
                 <div className="brief-inner" style={{ left: f.card.pad, top: f.card.pad, right: f.card.padRight, bottom: f.card.padBottom, opacity: f.card.content, transform: `translateY(${(1 - f.card.content) * 8}px)` }}>
                   {f.card.kicker && <span className="eyebrow">Brief · predictive</span>}
-                  <b className="serif" style={{ fontSize: f.card.fontSize, lineHeight: 1.15 }}>Exact evidence exists, and it is weak.</b>
+                  <b className="serif" style={{ fontSize: f.card.fontSize, lineHeight: 1.15 }}>{scene.headline}</b>
                   {f.card.body && <span className="brief-body">{scene.exact.length} exact records. {scene.counts.broader} broader records shown apart; {scene.counts.set_aside} set aside, each with its reason.</span>}
                 </div>
               </div>

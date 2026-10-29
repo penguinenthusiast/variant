@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { api } from "../api/client";
+import { api, QUEUE_CHANGED } from "../api/client";
 import "./Nav.css";
 
 export default function Nav() {
@@ -10,7 +10,10 @@ export default function Nav() {
   const overlay = pathname === "/";
 
   useEffect(() => {
-    api.meta().then((m) => setPending(m.pending)).catch(() => setPending(null));
+    const load = () => api.meta().then((m) => setPending(m.pending)).catch(() => setPending(null));
+    load();
+    window.addEventListener(QUEUE_CHANGED, load);
+    return () => window.removeEventListener(QUEUE_CHANGED, load);
   }, [pathname]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -20,6 +23,8 @@ export default function Nav() {
   }, []);
 
   return (
+    <>
+    <a className="skip-link" href="#main">Skip to content</a>
     <header className={`nav ${overlay ? "overlay" : ""} ${scrolled || !overlay ? "solid" : ""}`}>
       <nav className="wrap nav-row" aria-label="Main">
         <Link to="/" className="brand serif">Variant</Link>
@@ -32,5 +37,6 @@ export default function Nav() {
         <Link to="/cases/new" className="btn nav-cta">Enter a case</Link>
       </nav>
     </header>
+    </>
   );
 }

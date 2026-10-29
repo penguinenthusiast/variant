@@ -77,10 +77,10 @@ function Hero() {
 }
 
 const CASES = [
-  { tag: "Near match", tone: "na", title: "KRAS G12D, asked about G12C drugs", body: "The G12C records are set aside, each with its reason, and the weak G12D evidence is shown as it is.", foot: "17 G12C records · set aside" },
-  { tag: "Needs context", tone: "context", title: "BRAF V600E, no tumor type", body: "The evidence differs between melanoma, colorectal and lung, so it asks instead of guessing.", foot: "status · context required" },
-  { tag: "Conflict", tone: "conflict", title: "EGFR exon 20 FQEA on erlotinib", body: "The variant's own record says sensitive; its category says resistant. Both are shown together.", foot: "EID 4497 vs 4650" },
-  { tag: "No exact evidence", tone: "broader", title: "ALK R1275Q without a fusion", body: "It says so plainly, and the one broader record stays labelled as broader.", foot: "EID 1237 · broader only" },
+  { tag: "Near match", tone: "na", title: "KRAS G12D, asked about G12C drugs", q: { gene: "KRAS", text: "G12D", cancer: "lung adenocarcinoma", q: "Does the KRAS G12C inhibitor evidence extend to G12D?" }, body: "The G12C records are set aside, each with its reason, and the weak G12D evidence is shown as it is.", foot: "17 G12C records · set aside" },
+  { tag: "Needs context", tone: "context", title: "BRAF V600E, no tumor type", q: { gene: "BRAF", text: "V600E", cancer: "", q: "What evidence is there for BRAF V600E?" }, body: "The evidence differs between melanoma, colorectal and lung, so it asks instead of guessing.", foot: "status · context required" },
+  { tag: "Conflict", tone: "conflict", title: "EGFR exon 20 FQEA on erlotinib", q: { gene: "EGFR", text: "A763_Y764insFQEA", cancer: "lung adenocarcinoma", q: "Is this exon 20 insertion sensitive to erlotinib?" }, body: "The variant's own record says sensitive; its category says resistant. Both are shown together.", foot: "EID 4497 vs 4650" },
+  { tag: "No exact evidence", tone: "broader", title: "ALK R1275Q without a fusion", q: { gene: "ALK", text: "R1275Q", cancer: "lung adenocarcinoma", q: "Is there evidence for ALK R1275Q in lung cancer?" }, body: "It says so plainly, and the one broader record stays labelled as broader.", foot: "EID 1237 · broader only" },
 ];
 
 function CaseTrack() {
@@ -122,9 +122,9 @@ function TrackCard({ c, k, cw, progress, shift, vw }: { c: (typeof CASES)[number
   return (
     <motion.article className="track-card" style={{ marginTop: [10, 46, 0, 34][k], rotate, scale }}>
       <span className={`chip ${c.tone}`}>{c.tag}</span>
-      <h3 className="serif">{c.title}</h3>
+      <h3 className="serif"><Link className="track-link" to={`/cases/new?${new URLSearchParams(c.q)}`}>{c.title}</Link></h3>
       <p>{c.body}</p>
-      <span className="mono foot">{c.foot}</span>
+      <span className="track-foot"><span className="mono foot">{c.foot}</span><span className="track-try" aria-hidden="true">Try this case →</span></span>
     </motion.article>
   );
 }
@@ -168,7 +168,7 @@ function ResultsBand({ r }: { r: Results }) {
 export default function HomePage() {
   const { data, error } = useLoad<Home>(() => api.home(), []);
   return (
-    <main className="home">
+    <main id="main" className="home">
       <Hero />
       {error && <p className="wrap muted" role="alert" style={{ padding: 32 }}>Could not load the scene: {error}</p>}
       {data?.scene && <SortingScene scene={data.scene} />}

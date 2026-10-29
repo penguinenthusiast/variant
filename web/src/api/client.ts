@@ -18,6 +18,7 @@ export type Row = S["Row"];
 export type RunRow = S["RunRow"];
 export type Created = S["Created"];
 export type CaseIn = S["CaseIn"];
+export type Job = S["Job"];
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -50,6 +51,13 @@ export const api = {
   createCase: (body: CaseIn) => request<Created>("/api/cases", { method: "POST", body: JSON.stringify(body) }),
   rerun: (caseId: string, system: "template" | "agent") =>
     request<Created>(`/api/cases/${encodeURIComponent(caseId)}/runs?system=${system}`, { method: "POST" }),
+  job: (id: string) => request<Job>(`/api/jobs/${encodeURIComponent(id)}`),
+  addContext: (caseId: string, cancer: string, system: "template" | "agent") =>
+    request<Created>(`/api/cases/${encodeURIComponent(caseId)}/context`, {
+      method: "POST",
+      body: JSON.stringify({ cancer, system }),
+    }),
+  exportUrl: (id: string | number) => `/api/briefs/${encodeURIComponent(String(id))}/export`,
   library: () => request<RunRow[]>("/api/cases"),
   queue: () => request<RunRow[]>("/api/queue"),
   brief: (id: string) => request<BriefView>(`/api/briefs/${encodeURIComponent(id)}`),
@@ -59,3 +67,7 @@ export const api = {
       body: JSON.stringify({ decision, reviewer, note }),
     }),
 };
+
+/** Tell the nav (and anything else) that the review queue may have changed (F-14). */
+export const QUEUE_CHANGED = "variant:queue-changed";
+export const queueChanged = () => window.dispatchEvent(new Event(QUEUE_CHANGED));

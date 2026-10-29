@@ -256,6 +256,95 @@
     }
    }
   },
+  "/api/cases/{case_id}/context": {
+   "post": {
+    "summary": "Add Context",
+    "description": "The missing tumor type, added from the brief (F-20). A new case; IDs are never reused.",
+    "operationId": "add_context_api_cases__case_id__context_post",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Case Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ContextIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Created"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/jobs/{job_id}": {
+   "get": {
+    "summary": "Get Job",
+    "operationId": "get_job_api_jobs__job_id__get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Job"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/queue": {
    "get": {
     "summary": "Queue",
@@ -369,6 +458,7 @@
   "/api/briefs/{run_id}/export": {
    "get": {
     "summary": "Export",
+    "description": "The brief, its review history and every explanation, as a download (F-27).",
     "operationId": "export_api_briefs__run_id__export_get",
     "parameters": [
      {
@@ -386,11 +476,7 @@
       "description": "Successful Response",
       "content": {
        "application/json": {
-        "schema": {
-         "type": "object",
-         "additionalProperties": true,
-         "title": "Response Export Api Briefs  Run Id  Export Get"
-        }
+        "schema": {}
        }
       }
      },
@@ -453,88 +539,6 @@
      "containing"
     ],
     "title": "AlterationOut"
-   },
-   "Body_create_case_cases_post": {
-    "properties": {
-     "question": {
-      "type": "string",
-      "title": "Question"
-     },
-     "cancer": {
-      "type": "string",
-      "title": "Cancer",
-      "default": ""
-     },
-     "stage": {
-      "type": "string",
-      "title": "Stage",
-      "default": ""
-     },
-     "specimen": {
-      "type": "string",
-      "title": "Specimen",
-      "default": ""
-     },
-     "alterations": {
-      "type": "string",
-      "title": "Alterations",
-      "default": ""
-     },
-     "negatives": {
-      "type": "string",
-      "title": "Negatives",
-      "default": ""
-     },
-     "prior": {
-      "type": "string",
-      "title": "Prior",
-      "default": ""
-     },
-     "system": {
-      "type": "string",
-      "title": "System",
-      "default": "template"
-     }
-    },
-    "type": "object",
-    "required": [
-     "question"
-    ],
-    "title": "Body_create_case_cases_post"
-   },
-   "Body_rerun_cases__case_id__runs_post": {
-    "properties": {
-     "system": {
-      "type": "string",
-      "title": "System",
-      "default": "template"
-     }
-    },
-    "type": "object",
-    "title": "Body_rerun_cases__case_id__runs_post"
-   },
-   "Body_review_briefs__run_id__review_post": {
-    "properties": {
-     "decision": {
-      "type": "string",
-      "title": "Decision"
-     },
-     "reviewer": {
-      "type": "string",
-      "title": "Reviewer",
-      "default": ""
-     },
-     "note": {
-      "type": "string",
-      "title": "Note",
-      "default": ""
-     }
-    },
-    "type": "object",
-    "required": [
-     "decision"
-    ],
-    "title": "Body_review_briefs__run_id__review_post"
    },
    "Brief": {
     "properties": {
@@ -666,6 +670,36 @@
    },
    "BriefView": {
     "properties": {
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "trace_steps": {
+      "items": {
+       "$ref": "#/components/schemas/TraceStep"
+      },
+      "type": "array",
+      "title": "Trace Steps",
+      "default": []
+     },
+     "agent_summary": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Agent Summary"
+     },
      "run_id": {
       "type": "integer",
       "title": "Run Id"
@@ -1000,20 +1034,59 @@
     ],
     "title": "ConflictStatement"
    },
-   "Created": {
+   "ContextIn": {
     "properties": {
-     "run_id": {
-      "type": "integer",
-      "title": "Run Id"
-     },
-     "case_id": {
+     "cancer": {
       "type": "string",
-      "title": "Case Id"
+      "title": "Cancer"
+     },
+     "system": {
+      "type": "string",
+      "enum": [
+       "template",
+       "agent"
+      ],
+      "title": "System",
+      "default": "template"
      }
     },
     "type": "object",
     "required": [
-     "run_id",
+     "cancer"
+    ],
+    "title": "ContextIn"
+   },
+   "Created": {
+    "properties": {
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "run_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run Id"
+     },
+     "job_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Id"
+     }
+    },
+    "type": "object",
+    "required": [
      "case_id"
     ],
     "title": "Created"
@@ -1328,6 +1401,64 @@
      "results"
     ],
     "title": "Home"
+   },
+   "Job": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "running",
+       "done",
+       "failed"
+      ],
+      "title": "State"
+     },
+     "steps": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Steps"
+     },
+     "run_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Run Id"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "case_id",
+     "state",
+     "steps"
+    ],
+    "title": "Job"
    },
    "Lane": {
     "properties": {
@@ -1996,6 +2127,10 @@
    },
    "Scene": {
     "properties": {
+     "headline": {
+      "type": "string",
+      "title": "Headline"
+     },
      "typed": {
       "type": "string",
       "title": "Typed"
@@ -2065,6 +2200,7 @@
     },
     "type": "object",
     "required": [
+     "headline",
      "typed",
      "canonical",
      "window",
@@ -2212,6 +2348,29 @@
      "broader"
     ],
     "title": "TherapyRow"
+   },
+   "TraceStep": {
+    "properties": {
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     },
+     "ok": {
+      "type": "boolean",
+      "title": "Ok",
+      "default": true
+     }
+    },
+    "type": "object",
+    "required": [
+     "label",
+     "detail"
+    ],
+    "title": "TraceStep"
    },
    "ValidationError": {
     "properties": {

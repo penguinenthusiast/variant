@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_52746cb0f1ce4b209b386b60",
+   "name": "match_case",
+   "arguments": "{\"alterations\":[{\"gene\":\"EGFR\",\"text\":\"S768I\"}],\"cancer\":\"Lung Adenocarcinoma\",\"negatives\":[],\"progressed_therapies\":[]}"
+  }
+ ],
+ "prompt_tokens": 2874,
+ "completion_tokens": 112,
+ "cost_usd": 0.000130248,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}
