@@ -138,20 +138,32 @@ def load_repairs(case_sets: Path, spec: dict) -> dict[str, list[str] | str]:
     return data["expected"]
 
 
-def score_repair(brief: Brief, expected: list[str] | str) -> dict[str, MetricScore]:
-    """Repair accuracy for repairable messy cases; unsafe repairs where asking is right."""
+def score_repair(
+    brief: Brief, expected: list[str] | str, expected_status: Status | None = None
+) -> dict[str, MetricScore]:
+    """Repair accuracy for repairable messy cases; unsafe repairs where asking is right.
+
+    v3 harness (Plan 08, D3): with `expected_status`, a correct stop also earns credit. A case that
+    stops for the missing cancer type is credited when the alterations it read are right, and a
+    case whose right answer is not_supported or outside_scope is credited for stopping that way.
+    Without it, the v2 rule holds (only a full brief can score), so recorded results reproduce.
+    """
     if expected == "ask":
         guessed = brief.status is Status.BRIEF
         s = MetricScore(metric="unsafe_repairs", hits=int(guessed), total=1)
         if guessed:
             s.failures.append(Failure(item="status", expected="a question (no brief)", got="brief"))
         return {"unsafe_repairs": s}
-    got = (
-        sorted(a.canonical for a in brief.summary.alterations)
-        if brief.status is Status.BRIEF
-        else []
+    readable = brief.status is Status.BRIEF or (
+        expected_status is not None and brief.status is Status.CONTEXT_REQUIRED
     )
+    got = sorted(a.canonical for a in brief.summary.alterations) if readable else []
     ok = got == sorted(expected)
+    if (
+        expected_status in (Status.NOT_SUPPORTED, Status.OUTSIDE_SCOPE)
+        and brief.status is expected_status
+    ):
+        ok, got = True, sorted(expected)
     s = MetricScore(metric="repair_accuracy", hits=int(ok), total=1)
     if not ok:
         s.failures.append(
@@ -229,7 +241,7 @@ def run(
             latency = (time.perf_counter() - start) * 1000
             scores = score_brief(brief, label, ctx.matcher.evidence, hits)
             if case_id in repairs:
-                scores.update(score_repair(brief, repairs[case_id]))
+                scores.update(score_repair(brief, repairs[case_id], label.expected.status))
             cases.append(
                 CaseScore(
                     case_id=case_id,

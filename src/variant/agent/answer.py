@@ -113,6 +113,26 @@ def cited_eids(text: str) -> list[int]:
     return [int(n) for match in _EID.finditer(text) for n in re.findall(r"\d+", match.group(1))]
 
 
+_VARIANT_SPECIFIC = re.compile(r"variant[- ]specific", re.IGNORECASE)
+_SPAN_END = re.compile(r";|\bwhile\b|\bwhereas\b|\bbut\b|\bcategory\b|\bbroader\b", re.IGNORECASE)
+
+
+def misnamed_specific(sentence: str, classes: dict[int, MatchClass]) -> list[int]:
+    """EIDs a sentence calls "variant-specific" although they are not presented as exact (Plan 08).
+
+    The span after each "variant-specific" runs to the next contrast word ("while", "but",
+    "category", "broader"), so the generic "variant-specific and category evidence disagree" is
+    allowed and "the variant-specific ALK I1171 record reports RESISTANCE (EID 1287" is not.
+    """
+    bad = []
+    for m in _VARIANT_SPECIFIC.finditer(sentence):
+        rest = sentence[m.end() :]
+        end = _SPAN_END.search(rest)
+        span = rest[: end.start()] if end else rest
+        bad += [e for e in cited_eids(span) if e in classes and classes[e] is not MatchClass.EXACT]
+    return sorted(set(bad))
+
+
 def assemble(
     answer: AgentAnswer,
     case: CaseFile,
@@ -135,6 +155,13 @@ def assemble(
         raise AssemblyError(
             f"cites EID {', '.join(map(str, unseen))}, which no tool returned in this run"
         )
+    classes = {p.eid: p.match_class for p in answer.presented}
+    for s in sentences:
+        if bad := misnamed_specific(s, classes):
+            raise AssemblyError(
+                f"calls EID {', '.join(map(str, bad))} variant-specific, but it is presented as "
+                "broader; describe it as broader or category evidence"
+            )
 
     notes = {r.eid: r.notes for r in last_match.records} if last_match else {}
     entries = [

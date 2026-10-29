@@ -200,3 +200,76 @@ def test_exon_maps_agree_with_civic_coordinates(matcher, used):
         if not span & set(range(lo, hi + 1)):
             mismatches.append(allele.name)
     assert checked >= 100 and mismatches == []
+
+
+# ---- v3 (Plan 08) ----
+
+
+@pytest.mark.parametrize(
+    ("gene", "text", "marker"),
+    [
+        ("ALK", "ALK rearranged? (FISH equivocal)", "?"),
+        ("EGFR", "possible exon 19 deletion", "possible"),
+        ("KRAS", "G12C, suspected", "suspected"),
+        ("ALK", "fusion cannot be excluded", "cannot be excluded"),
+        ("BRAF", "V600E (equivocal IHC)", "equivocal"),
+    ],
+)
+def test_unconfirmed_findings_stop_before_any_clean_up(matcher, gene, text, marker):
+    result = norm(matcher, gene, text)
+    assert isinstance(result, Stop) and result.status is Status.CANNOT_NORMALIZE
+    assert f"({marker!r})" in result.message and "confirmed result" in result.message
+
+
+@pytest.mark.parametrize(
+    ("gene", "text", "canonical"),
+    [
+        ("ALK", "R1275Q (VUS)", "ALK R1275Q"),  # found, significance uncertain: not a marker
+        ("EGFR", "T790M+", "EGFR T790M"),
+        ("EGFR", "c.2303G>T (p.S768I)", "EGFR S768I"),
+        ("KRAS", "c.35G>C p.G12A", "KRAS G12A"),
+        ("KRAS", "p.G13D (c.38G>A)", "KRAS G13D"),
+        ("EGFR", "ex19del (E746_A750del)", "EGFR E746_A750del"),
+        ("BRAF", "D594G (class III)", "BRAF D594G"),
+        ("KRAS", "G12S mutation", "KRAS G12S"),
+        ("KRAS", "G12R mut", "KRAS G12R"),
+        ("EGFR", "A763_Y764insFQEA (exon 20)", "EGFR A763_Y764insFQEA"),
+    ],
+)
+def test_clean_up_reads_what_researchers_type(matcher, gene, text, canonical):
+    result = norm(matcher, gene, text)
+    assert not isinstance(result, Stop), result
+    assert result.canonical == canonical
+
+
+def test_rearrangement_wordings_agree(matcher):
+    names = {
+        norm(matcher, "ALK", t).canonical
+        for t in (
+            "rearranged",
+            "ALK rearrangement",
+            "ALK rearrangement, FISH break-apart positive, partner not identified",
+            "fusion",
+        )
+    }
+    assert names == {"v::ALK Fusion"}
+
+
+@pytest.mark.parametrize(
+    "text", ["EML4::ALK e6::e20", "EML4-ALK v3", "EML4-ALK v3 (E6;A20)", "EML4-ALK E6;A20"]
+)
+def test_breakpoint_notations_reach_the_civic_variant(matcher, text):
+    result = norm(matcher, "ALK", text)
+    assert result.canonical == "EML4::ALK e6::e20" and result.note is None
+    assert "EML4::ALK Fusion" in result.containing and "v::ALK Fusion" in result.containing
+
+
+def test_prose_exon_pair_is_a_breakpoint(matcher):
+    result = norm(matcher, "EGFR", "EGFR-RAD51 fusion (EGFR exon 24 / RAD51 exon 4)")
+    assert result.canonical == "EGFR::RAD51 e24::e4"
+
+
+def test_unknown_breakpoint_falls_back_with_a_note(matcher):
+    result = norm(matcher, "ALK", "EML4-ALK v4")
+    assert result.canonical == "EML4::ALK Fusion"
+    assert "not in the snapshot" in result.note

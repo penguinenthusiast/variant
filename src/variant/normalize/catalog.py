@@ -94,6 +94,8 @@ class Catalog:
     by_category_name: dict[tuple[str, str], int] = field(default_factory=dict)
     aliases: dict[int, int] = field(default_factory=dict)
     uncategorized: list[str] = field(default_factory=list)
+    # (5' gene, 3' gene) → {lab name: CIViC breakpoint}, from fusion_breakpoints.yaml (Plan 08)
+    breakpoint_names: dict[tuple[str, str], dict[str, str]] = field(default_factory=dict)
 
     def canonical_id(self, variant_id: int) -> int:
         return self.aliases.get(variant_id, variant_id)
@@ -173,7 +175,10 @@ def load_catalog(snapshot: Path, reference: Path, proteins: dict[str, ReferenceP
     raw = snapshot / "raw"
     features = {int(f["feature_id"]): f for f in read_tsv(raw / "FeatureSummaries.tsv")}
     rules = _load_rules(reference / "variant_categories.yaml", proteins)
-    catalog = Catalog(aliases=load_aliases(reference / "variant_aliases.yaml"))
+    catalog = Catalog(
+        aliases=load_aliases(reference / "variant_aliases.yaml"),
+        breakpoint_names=load_breakpoint_names(reference / "fusion_breakpoints.yaml"),
+    )
     for row in read_tsv(raw / "VariantSummaries.tsv"):
         vid = int(row["variant_id"])
         feature, name = row["feature_name"], row["variant"]
@@ -212,6 +217,16 @@ def load_catalog(snapshot: Path, reference: Path, proteins: dict[str, ReferenceP
             allele = Allele("foreign", genes, display, vid)
         catalog.alleles[vid] = allele
     return catalog
+
+
+def load_breakpoint_names(path: Path) -> dict[tuple[str, str], dict[str, str]]:
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return {
+        (f["five"], f["three"]): {k.lower(): v for k, v in f["variants"].items()}
+        for f in data.get("fusions", [])
+    }
 
 
 def _load_rules(

@@ -66,8 +66,10 @@ def test_read_agrees_with_the_normalizer(api):
         and "858 is L" in typo["message"]
         and typo["reference_at_pos"] == "L"
     )
-    dna = api.post("/api/read", json={"gene": "EGFR", "text": "c.2303G>T (p.S768I)"}).json()
-    assert dna["status"] == "agent" and "S768I" in dna["message"]
+    both = api.post("/api/read", json={"gene": "EGFR", "text": "c.2303G>T (p.S768I)"}).json()
+    assert both["status"] == "ok" and both["canonical"] == "EGFR S768I"  # v3 reads the protein
+    dna = api.post("/api/read", json={"gene": "EGFR", "text": "c.2303G>T"}).json()
+    assert dna["status"] == "unsupported" and "protein change" in dna["message"]
     assert (
         api.post("/api/read", json={"gene": "ROS1", "text": "fusion"}).json()["status"] == "scope"
     )

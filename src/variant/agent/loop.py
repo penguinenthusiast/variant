@@ -21,11 +21,13 @@ from pydantic import ValidationError
 from variant.agent.answer import AgentAnswer, AssemblyError, assemble, inline_schema
 from variant.agent.client import LLMClient
 from variant.agent.tools import ToolContext, run_tool, tool_schemas
+from variant.brief.build import build_brief
 from variant.brief.model import Brief
 from variant.cases import CaseFile
 from variant.match.matcher import Matcher
+from variant.normalize.case import uncertainty
 
-AGENT_VERSION = "v2"
+AGENT_VERSION = "v3"
 MAX_TOOL_CALLS = 12
 NORMALIZE_PER_ALTERATION = 3  # a first try plus 2 repairs
 MAX_CORRECTIONS = 2
@@ -80,6 +82,17 @@ def run_agent(
         log("failed", reason=reason)
         return out
 
+    # Guard (Plan 08, fix 1): a finding the report marks as unconfirmed ends the run before the
+    # model can "repair" it. It reads the case's own words, which the model can't edit, and gives
+    # the same stop the rules give, so both systems agree on every unconfirmed finding.
+    for alteration in case.alterations:
+        if marker := uncertainty(alteration.reported):
+            log("guard", rule="unconfirmed_finding", reported=alteration.reported, marker=marker)
+            stop = build_brief(case, matcher.match(case), matcher.evidence, manifest)
+            out.brief = stop.model_copy(update={"system": f"agent:{model}"})
+            out.latency_ms = round((time.perf_counter() - start) * 1000, 1)
+            return out
+
     while True:
         try:
             result = client.chat(model, messages, tools, run)
@@ -117,8 +130,9 @@ def run_agent(
                     last = ctx.last_match
                     if last is None and answer.status.value != "brief":
                         # The agent stopped before matching: list the case's records as the template
-                        # does (waiting for context), without presenting any of them.
-                        last = matcher.match(case)
+                        # does (waiting for context), without presenting any of them. v3 harness:
+                        # match the agent's repaired text, not the original it had to repair.
+                        last = matcher.match(_repaired(case, answer))
                     brief = assemble(
                         answer,
                         case,
@@ -178,6 +192,17 @@ def run_agent(
                 }
             )
             log("tool", name=call.name, arguments=call.arguments, result=payload)
+
+
+def _repaired(case: CaseFile, answer: AgentAnswer) -> CaseFile:
+    """The case with each alteration's text replaced by the agent's repair of it, gene by gene."""
+    used = {a.gene.upper(): a.text for a in answer.normalized_alterations}
+    if not used:
+        return case
+    data = case.model_dump(mode="json")
+    for alt in data["alterations"]:
+        alt["reported"] = used.get(alt["gene"].upper(), alt["reported"])
+    return CaseFile.model_validate(data)
 
 
 def _safe_args(raw: str) -> dict:

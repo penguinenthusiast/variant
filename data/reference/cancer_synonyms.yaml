@@ -14,6 +14,8 @@ diseases:
     - pulmonary adenocarcinoma
     - luad
     - nsclc adenocarcinoma
+    - nsclc adeno
+    - lung adeno
   Lung Squamous Cell Carcinoma:
     - lung squamous cell carcinoma
     - squamous cell lung cancer

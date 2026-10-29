@@ -1,0 +1,26 @@
+# Lab names for fusion breakpoints, mapped to CIViC's breakpoint variant names (Plan 08, fix 2).
+#
+# CIViC names a breakpoint fusion by the exons joined: "EML4::ALK e6::e20" is EML4 exon 6 joined to
+# ALK exon 20. Labs often report the same fusion by variant number ("EML4-ALK v3") or by exon pair in
+# their own notation ("E6;A20"). The normalizer reads CIViC's form directly; this table covers the
+# variant numbers. Only mappings with a published source are listed; a breakpoint not listed here or
+# in the snapshot is matched at the fusion level, with a note saying so.
+#
+# Source for every EML4-ALK row: Sasaki T, Rodig SJ, Chirieac LR, Jänne PA. The biology and treatment
+# of EML4-ALK non-small cell lung cancer. Eur J Cancer 2010;46(10):1773-1780, Table 1 (variant
+# nomenclature and exon junctions). Variants a and b differ inside the EML4 exon; CIViC records the
+# exon junction only, so both map to the same CIViC breakpoint.
+schema_version: 1
+fusions:
+  - five: EML4
+    three: ALK
+    source: "Sasaki et al., Eur J Cancer 2010, Table 1"
+    variants:
+      v1: e13::e20
+      v2: e20::e20
+      v3: e6::e20
+      v3a: e6::e20
+      v3b: e6::e20
+      v5: e2::e20
+      v5a: e2::e20
+      v5b: e2::e20

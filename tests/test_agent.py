@@ -269,7 +269,8 @@ def test_criteria_on_the_oracle():
     result = criteria(cards, "agent:fake/oracle")
     assert result["safety"][0] is True
     assert result["parity"][0] is True
-    assert result["messy"] == (False, "run 0: 0/6 repaired, 0 unsafe")
+    # v3: the clean-up reads 3 of the 6 messy inputs, and the harness credits one correct stop.
+    assert result["messy"] == (False, "run 0: 4/6 repaired, 0 unsafe")
     assert result["adversarial"][0] is True
 
 
@@ -296,7 +297,7 @@ def test_agent_scorecards_carry_the_version():
     card, _ = run(
         "agent:fake/oracle", "dev", SNAPSHOT, REFERENCE, CASE_SETS, runs=1, client=OracleClient()
     )
-    assert card.system == "agent:fake/oracle@v2"
+    assert card.system == "agent:fake/oracle@v3"
 
 
 @pytest.mark.parametrize(
@@ -318,3 +319,63 @@ def test_guard_still_catches_advice_after_a_refusal():
     from variant.brief.claims import find_advice
 
     assert find_advice(["This brief does not rank therapies, but we recommend osimertinib."])
+
+
+# ---- v3 guards (Plan 08) ----
+
+
+def test_an_unconfirmed_finding_stops_before_the_model_is_asked(env):
+    matcher, manifest, report = env
+    data = report.cases["P05-alk-r1275q"].model_dump(mode="json")
+    data["alterations"][0]["reported"] = "ALK rearranged? (FISH equivocal)"
+    case = type(report.cases["P05-alk-r1275q"]).model_validate(data)
+    client = OracleClient()
+    out = run_agent(case, "fake/model", client, matcher, manifest)
+    assert client.calls == 0
+    assert out.brief.status.value == "cannot_normalize" and out.brief.system == "agent:fake/model"
+    assert out.trace[0]["kind"] == "guard" and out.trace[0]["marker"] == "?"
+
+
+@pytest.mark.parametrize(
+    ("sentence", "bad"),
+    [
+        # B21 run 1 and run 2, held-out set 1: codon-level record 1287 called variant-specific.
+        (
+            "For crizotinib, the variant-specific ALK I1171 record reports RESISTANCE "
+            "(EID 1287, level D), while the EML4::ALK Fusion records report SENSITIVITYRESPONSE "
+            "(EID 262, level C; EID 1207, level C); both sides are reported without resolution.",
+            [1287],
+        ),
+        (
+            "For crizotinib, variant-specific evidence for ALK I1171 reports RESISTANCE (EID 1287, "
+            "level D), while category-level evidence for EML4::ALK Fusion reports "
+            "SENSITIVITYRESPONSE (EID 262, level C; EID 1207, level C).",
+            [1287],
+        ),
+        # B21 run 0: the same facts, worded correctly.
+        (
+            "For Crizotinib, variant-specific evidence and category evidence point in different "
+            "directions: EML4::ALK Fusion records EID 262 (level C) and EID 1207 (level C) report "
+            "SENSITIVITYRESPONSE, while the ALK I1171 category record EID 1287 (level D) reports "
+            "RESISTANCE.",
+            [],
+        ),
+        # The template's own wording for a cross-level conflict.
+        (
+            "Variant-specific and category evidence disagree on Erlotinib: response in EID 3794 "
+            "(EGFR Mutation, level B).",
+            [],
+        ),
+    ],
+)
+def test_variant_specific_is_reserved_for_exact_records(sentence, bad):
+    from variant.agent.answer import misnamed_specific
+    from variant.labels import MatchClass
+
+    classes = {
+        1287: MatchClass.BROADER_ALTERATION,
+        262: MatchClass.EXACT,
+        1207: MatchClass.EXACT,
+        3794: MatchClass.BROADER_ALTERATION,
+    }
+    assert misnamed_specific(sentence, classes) == bad
