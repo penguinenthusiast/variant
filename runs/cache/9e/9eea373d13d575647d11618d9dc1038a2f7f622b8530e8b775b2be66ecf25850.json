@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_7d77e904abe54b89822d2852",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"outside_scope\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [], \"message\": \"The reported alteration is a CD74-ROS1 fusion. ROS1 is outside the genes Variant's CIViC snapshot covers (EGFR, KRAS, BRAF, ALK), so no evidence can be assembled for crizotinib or entrectinib in this case. The cancer type normalized to Lung Adenocarcinoma (NSCLC subtype), so the limitation is the gene, not the disease.\", \"unknowns\": [\"ROS1 (including CD74-ROS1 fusion) is not covered by this snapshot's gene set, so no predictive or prognostic records were retrieved\"]}"
+  }
+ ],
+ "prompt_tokens": 2758,
+ "completion_tokens": 344,
+ "cost_usd": 0.0006211136,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

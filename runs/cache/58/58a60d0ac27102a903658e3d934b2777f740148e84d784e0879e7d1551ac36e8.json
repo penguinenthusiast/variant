@@ -1,0 +1,20 @@
+{
+ "content": "I'll normalize the alteration and cancer context first.",
+ "tool_calls": [
+  {
+   "id": "call_ddf67a58948346109ba40678",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"c.35G>C p.G12A\"}"
+  },
+  {
+   "id": "call_56dc376b8505407789069ff2",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2626,
+ "completion_tokens": 160,
+ "cost_usd": 0.0008165,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": "The cancer normalized. The fusion text failed — let me retry with the parenthetical annotation removed.",
+ "tool_calls": [
+  {
+   "id": "call_resp_01a1882e-2cdd-7917-8b98-a1e89e889b7d_0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"EGFR-RAD51 fusion\"}"
+  }
+ ],
+ "prompt_tokens": 2836,
+ "completion_tokens": 108,
+ "cost_usd": 6.13176e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

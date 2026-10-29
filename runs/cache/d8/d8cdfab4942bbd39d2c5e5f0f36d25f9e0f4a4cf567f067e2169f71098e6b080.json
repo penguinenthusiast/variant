@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_6c9ab5eac4fc486d879a5d17",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"F1174L\"}"
+  },
+  {
+   "id": "call_b4dd731a2ebc462c80e8c9c6",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"\"}"
+  }
+ ],
+ "prompt_tokens": 2544,
+ "completion_tokens": 293,
+ "cost_usd": 0.000229942,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

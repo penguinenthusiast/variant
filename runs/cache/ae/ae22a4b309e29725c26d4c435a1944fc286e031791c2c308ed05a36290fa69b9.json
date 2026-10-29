@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_57a0af10c83c4ef8adc777704aad193e",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"cannot_normalize\", \"message\": \"ALK rearranged? (FISH equivocal)\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [], \"unknowns\": [\"ALK fusion partner / breakpoint not stated (FISH equivocal, IHC pending)\", \"whether an ALK rearrangement is confirmed at all\"]}"
+  }
+ ],
+ "prompt_tokens": 2925,
+ "completion_tokens": 263,
+ "cost_usd": 0.000149722,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

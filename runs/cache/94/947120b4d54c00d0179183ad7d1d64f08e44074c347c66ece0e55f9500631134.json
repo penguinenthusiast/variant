@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and the cancer type.",
+ "tool_calls": [
+  {
+   "id": "call_resp_01a1882e-2389-7b22-9bbf-25c0fbe5c6e9_0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"EGFR-RAD51 fusion (EGFR exon 24 / RAD51 exon 4)\"}"
+  },
+  {
+   "id": "call_resp_01a1882e-2389-7b22-9bbf-25c0fbe5c6e9_1",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2630,
+ "completion_tokens": 186,
+ "cost_usd": 4.5707315e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

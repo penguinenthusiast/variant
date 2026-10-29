@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-96b65c70c0112853",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"D594G (class III)\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a128a177c437d73e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2571,
+ "completion_tokens": 175,
+ "cost_usd": 0.00011761,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

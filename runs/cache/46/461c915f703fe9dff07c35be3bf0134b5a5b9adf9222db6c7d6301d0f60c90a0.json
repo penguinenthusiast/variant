@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_b2f7eab50d914cbb9d391bb3",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ROS1\", \"text\": \"CD74-ROS1 fusion\"}"
+  },
+  {
+   "id": "call_cade433030e044c2a7f152fc",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2582,
+ "completion_tokens": 200,
+ "cost_usd": 0.00020747728,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

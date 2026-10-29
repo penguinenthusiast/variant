@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_ee9b7266a786487d9bda945fc8415fb9",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L861Q\"}"
+  },
+  {
+   "id": "call_69461dd74006456e9d3e429e9d5a80fe",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"\"}"
+  }
+ ],
+ "prompt_tokens": 2651,
+ "completion_tokens": 254,
+ "cost_usd": 0.00016204,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

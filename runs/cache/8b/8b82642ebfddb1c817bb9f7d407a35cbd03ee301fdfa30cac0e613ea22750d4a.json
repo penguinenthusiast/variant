@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_81c5318524224003b0b4ccdadac8ebf0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"BRAF positive\"}"
+  },
+  {
+   "id": "call_1d975b7e40d84c51b23a42044dfdcf06",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2619,
+ "completion_tokens": 176,
+ "cost_usd": 0.00011615,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

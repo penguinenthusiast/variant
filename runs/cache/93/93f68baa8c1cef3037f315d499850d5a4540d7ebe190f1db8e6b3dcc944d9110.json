@@ -1,0 +1,15 @@
+{
+ "content": "The specific v3 (E6;A20) breakpoint isn't expressible by the parser, but the fusion itself is — I'll use the fusion-level text and let `match_case` classify it as broader if applicable.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8d2e3f5f64c45b5d",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"EML4-ALK\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 3117,
+ "completion_tokens": 463,
+ "cost_usd": 0.000356979,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

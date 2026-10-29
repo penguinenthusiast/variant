@@ -1,0 +1,15 @@
+{
+ "content": "I stopped before matching: the reported alteration can't be represented in the v1 alteration types.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-bcea35e68fba3b10",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"not_supported\", \"message\": \"The case's only alteration is an EGFR copy-number amplification (\\\"amp (CN ~14)\\\"). Tumor amplification is an alteration type this snapshot's normalization does not support (returned not_supported for both \\\"amp (CN ~14)\\\" and \\\"amplification\\\"), so no CIViC record could be matched and no evidence brief is possible for this case. The cancer context itself resolved cleanly (Lung Squamous Cell Carcinoma). Is there a sequence-level EGFR finding in this specimen (e.g. a specific kinase-domain substitution, in-frame exon 20 insertion, or fusion) that you want evidence for instead? Note the reported negative findings (EGFR exon 19 deletion, L858R) were not needed because matching could not proceed.\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Squamous Cell Carcinoma\", \"presented\": [], \"flags\": [], \"unknowns\": [\"No supported alteration was available for matching; EGFR amplification is outside the supported alteration types, so match_case was not run and no records, conflicts, or flags were generated.\"]}"
+  }
+ ],
+ "prompt_tokens": 2845,
+ "completion_tokens": 496,
+ "cost_usd": 0.000306864,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

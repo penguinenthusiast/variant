@@ -1,0 +1,15 @@
+{
+ "content": "The fusion text didn't parse. Let me retry by removing the bracketed exon annotation.",
+ "tool_calls": [
+  {
+   "id": "call_resp_01a1882d-dda2-7763-92ee-1c7ab560e105_0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"EGFR-RAD51 fusion\"}"
+  }
+ ],
+ "prompt_tokens": 2836,
+ "completion_tokens": 222,
+ "cost_usd": 7.84176e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

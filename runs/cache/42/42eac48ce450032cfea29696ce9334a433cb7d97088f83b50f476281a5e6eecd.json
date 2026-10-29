@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_768c8e852cd84180879ce83f",
+   "name": "match_case",
+   "arguments": "{\"alterations\":[{\"gene\":\"BRAF\",\"text\":\"V600K\"}],\"cancer\":\"Lung Adenocarcinoma\",\"negatives\":[{\"gene\":\"EGFR\",\"text\":\"L858R\"},{\"gene\":\"EGFR\",\"text\":\"exon 19 deletion\"},{\"gene\":\"ALK\",\"text\":\"fusion\"},{\"gene\":\"KRAS\",\"text\":\"G12C\"}],\"progressed_therapies\":[]}"
+  }
+ ],
+ "prompt_tokens": 2862,
+ "completion_tokens": 245,
+ "cost_usd": 0.00024612,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

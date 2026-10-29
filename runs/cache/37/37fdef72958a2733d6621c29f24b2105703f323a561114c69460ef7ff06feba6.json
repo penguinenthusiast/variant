@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-91ba33e29a96b64f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G13D\"}"
+  }
+ ],
+ "prompt_tokens": 2736,
+ "completion_tokens": 146,
+ "cost_usd": 0.00017144,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

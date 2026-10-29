@@ -1,0 +1,20 @@
+{
+ "content": "Both need a retry: the alteration in protein notation, and the cancer spelled out.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-bbb7388876a47fd5",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12A\"}"
+  },
+  {
+   "id": "chatcmpl-tool-b97d381cafae206c",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2841,
+ "completion_tokens": 133,
+ "cost_usd": 0.000206319,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

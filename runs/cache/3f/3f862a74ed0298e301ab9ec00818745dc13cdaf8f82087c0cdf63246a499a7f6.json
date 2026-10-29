@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-954badc360f7c9ca",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"not_supported\", \"message\": \"The reported EGFR amplification (copy number ~14) cannot be expressed in a form this snapshot covers: both \\\"amp (CN ~14)\\\" and \\\"amplification\\\" were returned as unsupported alteration types, so no evidence brief can be assembled for it. Was a specific sequence-level EGFR alteration also identified (for example a kinase-domain substitution, in-frame insertion, or fusion), or should this case be treated as copy-number-only?\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Squamous Cell Carcinoma\", \"presented\": [], \"predictive\": null, \"prognostic\": null, \"conflicts\": [], \"flags\": [], \"unknowns\": [\"No normalized alteration was produced: EGFR copy-number gain (~14 copies) is not a supported alteration type in this snapshot.\", \"Negative findings (EGFR exon 19 deletion, L858R) were not submitted to matching because no alteration normalized successfully.\", \"Cancer context normalized to Lung Squamous Cell Carcinoma (nsclc subtype).\"]}"
+  }
+ ],
+ "prompt_tokens": 2845,
+ "completion_tokens": 461,
+ "cost_usd": 0.000287614,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

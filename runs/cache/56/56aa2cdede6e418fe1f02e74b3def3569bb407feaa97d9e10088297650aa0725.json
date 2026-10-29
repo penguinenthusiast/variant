@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_942d0eae2c584b48b7b4a483",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"ALK rearrangement\"}"
+  }
+ ],
+ "prompt_tokens": 2795,
+ "completion_tokens": 176,
+ "cost_usd": 0.000162108,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

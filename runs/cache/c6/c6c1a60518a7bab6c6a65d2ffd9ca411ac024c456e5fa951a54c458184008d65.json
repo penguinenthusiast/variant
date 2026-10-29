@@ -1,0 +1,15 @@
+{
+ "content": "The parser rejected the variant-3 notation. Let me try the exon-level notation the case states explicitly (E6;A20), which is a faithful rewrite rather than a guess.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8e2cb97b47fd4fcb",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK e6;e20\"}"
+  }
+ ],
+ "prompt_tokens": 7449,
+ "completion_tokens": 839,
+ "cost_usd": 0.001449879,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

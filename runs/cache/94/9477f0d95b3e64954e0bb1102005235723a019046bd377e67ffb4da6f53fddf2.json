@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call-1266969a-fafc-4344-8120-cc1eef64762d",
+   "name": "get_records",
+   "arguments": "{\"eids\":[935,989,992,997,999,1140,1183,1218,1220,1700,2242,2385,2998,3713]}"
+  },
+  {
+   "id": "call-344e5b2d-1b14-4bcb-b5ca-099b5e9f5a43",
+   "name": "get_records",
+   "arguments": "{\"eids\":[3715,3895,4842,4862,4863,4864,4867,4868,4996,4997,11681,11696]}"
+  }
+ ],
+ "prompt_tokens": 6708,
+ "completion_tokens": 311,
+ "cost_usd": 0.000148025,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

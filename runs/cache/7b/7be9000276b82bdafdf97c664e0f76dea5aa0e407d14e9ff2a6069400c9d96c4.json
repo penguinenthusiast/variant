@@ -1,0 +1,20 @@
+{
+ "content": "I'll normalize the case inputs and then match.",
+ "tool_calls": [
+  {
+   "id": "call_01c29a470dfe44939f861e48",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"BRAF\",\"text\":\"V600K\"}"
+  },
+  {
+   "id": "call_a30f2cd8323a4fe0b94b5c27",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2649,
+ "completion_tokens": 153,
+ "cost_usd": 0.000186084,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

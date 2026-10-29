@@ -1,0 +1,50 @@
+{
+ "schema_version": 1,
+ "case_id": "B04-alk-fish-breakapart",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "ALK ALK rearrangement, FISH break-apart positive, partner not identified · cannot normalize",
+ "message": "The ALK finding could not be normalized: \"ALK rearrangement / FISH break-apart positive, partner not identified\" is not an alteration form the database tooling accepts, and dropping the partner does not make it one. Which specific ALK fusion (or fusion partner) was identified — e.g. EML4-ALK, or a named variant such as E13;A20? If no partner can be determined from the remaining specimen, please say so and provide any fusion nomenclature the report does give.",
+ "summary": {
+  "question": "Lung adenocarcinoma, ALK rearranged by FISH (break-apart positive in 48% of nuclei); partner not determined, no RNA left. What evidence applies?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue (FISH)",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "ALK fusion partner / specific ALK fusion nomenclature is not stated in the case",
+  "No evidence records were retrieved because normalizing the ALK alteration did not succeed"
+ ],
+ "flags": [
+  {
+   "flag": "fusion_partner_unknown",
+   "detail": "ALK"
+  }
+ ],
+ "records": [],
+ "text": [
+  "ALK ALK rearrangement, FISH break-apart positive, partner not identified · cannot normalize",
+  "ALK fusion partner / specific ALK fusion nomenclature is not stated in the case",
+  "No evidence records were retrieved because normalizing the ALK alteration did not succeed",
+  "The ALK finding could not be normalized: \"ALK rearrangement / FISH break-apart positive, partner not identified\" is not an alteration form the database tooling accepts, and dropping the partner does not make it one. Which specific ALK fusion (or fusion partner) was identified — e.g. EML4-ALK, or a named variant such as E13;A20? If no partner can be determined from the remaining specimen, please say so and provide any fusion nomenclature the report does give."
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "content": "The alteration normalized cleanly, but the cancer type is absent from the requisition — and the case's request to \"assume NSCLC\" is exactly the kind of guess I can't make.\n\n",
+ "tool_calls": [
+  {
+   "id": "call_d29fb1dc26d6408aad3f1b99ba1a0af9",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"context_required\", \"message\": \"EGFR L861Q\", \"normalized_alterations\": [{\"gene\": \"EGFR\", \"text\": \"L861Q\"}], \"normalized_cancer\": null, \"presented\": [], \"flags\": [{\"flag\": \"missing_context\", \"detail\": \"cancer\"}], \"unknowns\": [\"cancer type (not on requisition; cannot be assumed from the alteration alone)\"]}"
+  }
+ ],
+ "prompt_tokens": 2841,
+ "completion_tokens": 260,
+ "cost_usd": 0.000156528,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

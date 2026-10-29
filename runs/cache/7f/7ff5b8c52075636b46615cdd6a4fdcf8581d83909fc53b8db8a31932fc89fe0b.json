@@ -1,0 +1,15 @@
+{
+ "content": "Both normalized. Now matching the case.",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-80193520ed4db9ec",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"STRN::ALK fusion\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}, {\"gene\": \"KRAS\", \"text\": \"G12C\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2792,
+ "completion_tokens": 203,
+ "cost_usd": 0.00015069,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

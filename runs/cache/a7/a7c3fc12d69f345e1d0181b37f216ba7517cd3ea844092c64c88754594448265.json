@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and cancer type.",
+ "tool_calls": [
+  {
+   "id": "call_4ea762ae26264b9bbcaad8fb",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"p.Gly719Ser\"}"
+  },
+  {
+   "id": "call_e2f288f56bcf499f8f11f348",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2625,
+ "completion_tokens": 108,
+ "cost_usd": 0.00044235,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

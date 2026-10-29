@@ -1,0 +1,15 @@
+{
+ "content": "Both normalized cleanly. Now matching the case against the snapshot.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-820a31b281080947",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"BRAF\", \"text\": \"G596C\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"BRAF\", \"text\": \"V600E\"}, {\"gene\": \"KRAS\", \"text\": \"G12C\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}], \"progressed_therapies\": [\"carboplatin + pemetrexed + pembrolizumab\"]}"
+  }
+ ],
+ "prompt_tokens": 2836,
+ "completion_tokens": 223,
+ "cost_usd": 0.00016521,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

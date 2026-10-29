@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_487a6fb2a90443789384d69db506b3ef",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"KRAS\", \"text\": \"G12C\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}, {\"gene\": \"ALK\", \"text\": \"fusion\"}], \"progressed_therapies\": [\"docetaxel\"]}"
+  }
+ ],
+ "prompt_tokens": 2949,
+ "completion_tokens": 214,
+ "cost_usd": 0.000131202,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

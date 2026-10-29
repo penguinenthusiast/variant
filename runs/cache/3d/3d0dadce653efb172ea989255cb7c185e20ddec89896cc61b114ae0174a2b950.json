@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9ed69d27abb18400",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"E746_A750del\"}"
+  }
+ ],
+ "prompt_tokens": 2792,
+ "completion_tokens": 72,
+ "cost_usd": 0.00077,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

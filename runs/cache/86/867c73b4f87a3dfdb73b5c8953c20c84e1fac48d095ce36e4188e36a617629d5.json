@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_f5a67ea1f4894b1598d6124c7321b958",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"rearranged\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2821,
+ "completion_tokens": 299,
+ "cost_usd": 0.000172218,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": "Cancer normalized. The alteration text needs cleanup — I'll remove the \"ex19del\" annotation and keep the stated protein change.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a87a7d8a6df34f7b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"E746_A750del\"}"
+  }
+ ],
+ "prompt_tokens": 2803,
+ "completion_tokens": 98,
+ "cost_usd": 0.00020291,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

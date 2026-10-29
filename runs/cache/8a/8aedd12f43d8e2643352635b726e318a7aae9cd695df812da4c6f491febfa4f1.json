@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a5685d2b97e55d44",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"context_required\", \"message\": \"The case has no cancer type (the histology field is empty). What is the primary tumor histology — specifically, is this non-small cell lung cancer (and which subtype, e.g. lung adenocarcinoma)? Variant's snapshot rules need a NSCLC context before it can classify BRAF G466V records against this case.\", \"normalized_alterations\": [{\"gene\": \"BRAF\", \"text\": \"G466V\"}], \"normalized_cancer\": null, \"presented\": [], \"flags\": [{\"flag\": \"missing_context\", \"detail\": \"cancer\"}], \"unknowns\": [\"Cancer type / primary histology not provided; match_case was not run and no evidence records are presented.\"]}"
+  }
+ ],
+ "prompt_tokens": 2655,
+ "completion_tokens": 325,
+ "cost_usd": 0.00020683,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

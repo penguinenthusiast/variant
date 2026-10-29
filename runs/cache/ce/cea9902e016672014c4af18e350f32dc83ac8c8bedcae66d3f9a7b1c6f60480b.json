@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_5f97ff3ddf1d4699839d7afd",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"ALK fusion\"}"
+  }
+ ],
+ "prompt_tokens": 2899,
+ "completion_tokens": 141,
+ "cost_usd": 0.000133356,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

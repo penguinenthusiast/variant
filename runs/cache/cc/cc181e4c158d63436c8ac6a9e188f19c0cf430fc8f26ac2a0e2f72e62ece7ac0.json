@@ -1,0 +1,15 @@
+{
+ "content": "The alteration didn't parse. Let me retry by removing the \"v3\" annotation and keeping the stated exon notation.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-ab58e474d016d76e",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK E6;A20\"}"
+  }
+ ],
+ "prompt_tokens": 2840,
+ "completion_tokens": 402,
+ "cost_usd": 0.00033528,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

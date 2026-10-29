@@ -1,0 +1,15 @@
+{
+ "content": "The alteration didn't parse. Let me try rephrasing it into protein/fusion notation without adding anything not stated.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-970a86d497051e57",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK E6;A20\"}"
+  }
+ ],
+ "prompt_tokens": 2841,
+ "completion_tokens": 376,
+ "cost_usd": 0.000318315,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

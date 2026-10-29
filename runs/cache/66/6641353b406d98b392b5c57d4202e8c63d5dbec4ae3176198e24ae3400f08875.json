@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_855030e14e7e4d72bef86018b7dcda40",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"ALK rearranged? (FISH equivocal)\"}"
+  },
+  {
+   "id": "call_e88b8f7bbbd54bb28b684e724e654535",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2641,
+ "completion_tokens": 138,
+ "cost_usd": 8.4878e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_b63275469b5144ddb6e945d7",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"EML4-ALK fusion\"}, {\"gene\": \"ALK\", \"text\": \"G1202R\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"ALK\", \"text\": \"L1196M\"}, {\"gene\": \"ALK\", \"text\": \"I1171N\"}], \"progressed_therapies\": [\"alectinib\"]}"
+  }
+ ],
+ "prompt_tokens": 2959,
+ "completion_tokens": 179,
+ "cost_usd": 0.000140144,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

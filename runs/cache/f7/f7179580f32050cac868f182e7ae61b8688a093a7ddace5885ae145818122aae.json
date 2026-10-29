@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_db811cca66644daf83802f775490bf4d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12S\"}"
+  }
+ ],
+ "prompt_tokens": 2864,
+ "completion_tokens": 69,
+ "cost_usd": 0.00049274,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

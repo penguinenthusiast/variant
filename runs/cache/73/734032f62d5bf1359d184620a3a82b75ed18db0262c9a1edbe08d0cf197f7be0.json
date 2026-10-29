@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_7e99e66082f94ae4b6e07129d8d84b41",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"EGFR\", \"text\": \"S768I\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"ALK\", \"text\": \"fusion\"}, {\"gene\": \"EGFR\", \"text\": \"L858R\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 3021,
+ "completion_tokens": 159,
+ "cost_usd": 0.000128678,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

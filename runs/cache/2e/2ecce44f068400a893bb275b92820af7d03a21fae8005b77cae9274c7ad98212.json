@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_ae51c7f3c23c416ca48ac26f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"ALK rearrangement, FISH break-apart positive, partner not identified\"}"
+  },
+  {
+   "id": "call_2e430d5e79b14dfaa44cb894",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2605,
+ "completion_tokens": 214,
+ "cost_usd": 0.00062298,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

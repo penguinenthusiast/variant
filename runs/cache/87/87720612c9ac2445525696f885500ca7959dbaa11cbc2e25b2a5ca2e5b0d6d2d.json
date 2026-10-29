@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b4ec1f38fd98d88e",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"not_supported\", \"message\": \"The reported alteration is EGFR gene amplification (copy number ~14), which this evidence snapshot cannot normalize — amplification / copy-number gain is not a supported alteration type, so no CIViC records for it can be matched. Can you confirm the alteration type, or specify a sequence-level EGFR alteration (e.g. a specific exon 19 deletion, L858R, exon 20 insertion, or a named fusion) if one is present?\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Squamous Cell Carcinoma\", \"presented\": [], \"unknowns\": [\"EGFR 'amp (CN ~14)' could not be normalized: amplification is an unsupported alteration type in this snapshot (attempted 'amp (CN ~14)' and 'amplification').\", \"No evidence records were matched, so no predictive or prognostic evidence is presented for the reported alteration.\"]}"
+  }
+ ],
+ "prompt_tokens": 2845,
+ "completion_tokens": 533,
+ "cost_usd": 0.000317998,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the reported alteration and the cancer type.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9e5bfba102de5f31",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK v3 (E6;A20)\"}"
+  },
+  {
+   "id": "chatcmpl-tool-87b85fd649ad989d",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2627,
+ "completion_tokens": 176,
+ "cost_usd": 0.000144585,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

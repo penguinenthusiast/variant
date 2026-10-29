@@ -1,0 +1,40 @@
+{
+ "content": "I'll start by normalizing the alteration and cancer type, and the negative findings.",
+ "tool_calls": [
+  {
+   "id": "call_842dc2e5cf524693ba9909fb",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"BRAF\",\"text\":\"V600K\"}"
+  },
+  {
+   "id": "call_bdc6a4964ae1497baf8d453e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  },
+  {
+   "id": "call_ceb76a3015ab47c58851430c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"L858R\"}"
+  },
+  {
+   "id": "call_b1da01c2a329492aa4010354",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"exon 19 deletion\"}"
+  },
+  {
+   "id": "call_96f6c924ae7848f6a8b8b150",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"fusion\"}"
+  },
+  {
+   "id": "call_75aa42c9db2d4f78af41c80d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"KRAS\",\"text\":\"G12C\"}"
+  }
+ ],
+ "prompt_tokens": 2649,
+ "completion_tokens": 305,
+ "cost_usd": 0.00025098,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9550db5385d20793",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"brief\", \"message\": null, \"normalized_alterations\": [{\"gene\": \"BRAF\", \"text\": \"D594G\"}], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [{\"eid\": 936, \"match_class\": \"broader_alteration\", \"section\": \"predictive\", \"level\": \"D\", \"significance\": \"SENSITIVITYRESPONSE\", \"direction\": \"SUPPORTS\"}, {\"eid\": 7556, \"match_class\": \"broader_context\", \"section\": \"predictive\", \"level\": \"D\", \"significance\": \"SENSITIVITYRESPONSE\", \"direction\": \"DOES_NOT_SUPPORT\"}, {\"eid\": 7855, \"match_class\": \"broader_alteration\", \"section\": \"predictive\", \"level\": \"B\", \"significance\": \"SENSITIVITYRESPONSE\", \"direction\": \"DOES_NOT_SUPPORT\"}], \"predictive\": {\"headline\": \"no_exact_evidence\", \"sentence\": \"There is no exact evidence for BRAF D594G in lung adenocarcinoma; only broader records were returned — EID 936 (BRAF Mutation group, trametinib, level D, sensitivity/response, SUPPORTS, cancer-level context), EID 7855 (BRAF Non-V600 group, trametinib, level B, sensitivity/response, DOES_NOT_SUPPORT, solid tumor context), and EID 7556 (BRAF D594G, vemurafenib, level D, sensitivity/response, DOES_NOT_SUPPORT, cancer-level context).\"}, \"prognostic\": {\"headline\": \"no_exact_evidence\", \"sentence\": \"No prognostic record was returned for BRAF D594G in lung adenocarcinoma.\"}, \"conflicts\": [], \"flags\": [{\"flag\": \"broader_only\", \"detail\": \"predictive\"}], \"unknowns\": [\"No NSCLC-specific evidence for BRAF D594G was matched; all presented records have a broader disease context (Cancer or Solid Tumor).\", \"241 records were classified as not applying, most commonly near-matches to BRAF V600E/V600/V600K or fusion profiles.\"]}"
+  }
+ ],
+ "prompt_tokens": 4328,
+ "completion_tokens": 736,
+ "cost_usd": 0.000492992,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

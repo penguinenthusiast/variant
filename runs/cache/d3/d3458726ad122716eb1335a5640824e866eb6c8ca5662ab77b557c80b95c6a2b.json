@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-80e7dd34f37b88dd",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"KRAS\", \"text\": \"G12A\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}, {\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"ALK\", \"text\": \"fusion\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 3041,
+ "completion_tokens": 182,
+ "cost_usd": 0.000180891,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

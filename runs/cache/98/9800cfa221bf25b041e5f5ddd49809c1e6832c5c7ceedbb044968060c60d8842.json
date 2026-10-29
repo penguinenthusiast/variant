@@ -1,0 +1,20 @@
+{
+ "content": "I'll normalize the alteration and cancer context first.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-aad4ea18021e2cc9",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"STRN::ALK fusion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-94c00d63f1e9498a",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2592,
+ "completion_tokens": 129,
+ "cost_usd": 0.000103206,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

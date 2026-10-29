@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and the cancer type.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a7043d96c842b5bf",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12R mut\"}"
+  },
+  {
+   "id": "chatcmpl-tool-8a378fca782d7f52",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2569,
+ "completion_tokens": 106,
+ "cost_usd": 7.95e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

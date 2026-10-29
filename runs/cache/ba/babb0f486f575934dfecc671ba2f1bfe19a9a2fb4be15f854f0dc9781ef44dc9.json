@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_48df6a53f41a4cc08d5f63ac",
+   "name": "get_records",
+   "arguments": "{\"eids\": [262, 441, 945, 1121, 1175, 1187, 1188, 1198, 1199, 1200, 1201, 1202, 1203, 1206, 1207, 1237, 1272, 1273, 1279, 1282]}"
+  },
+  {
+   "id": "call_5daecdfa2382498a9e2ff90b",
+   "name": "get_records",
+   "arguments": "{\"eids\": [1332, 1345, 1350, 1351, 1352, 1357, 1419, 1577, 1691, 2952, 4835, 4858, 7284, 7285, 7286, 8657, 11121, 11671, 12012]}"
+  }
+ ],
+ "prompt_tokens": 8708,
+ "completion_tokens": 647,
+ "cost_usd": 0.001431034,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_dd9db91040504766a438effeeb8cef48",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12C\"}"
+  },
+  {
+   "id": "call_b34abcd7b9cd49caa51ecfe999631d1b",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"colorectal adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2675,
+ "completion_tokens": 181,
+ "cost_usd": 0.000148836,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

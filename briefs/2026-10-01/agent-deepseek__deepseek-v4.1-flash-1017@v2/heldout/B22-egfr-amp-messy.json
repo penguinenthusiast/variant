@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "case_id": "B22-egfr-amp-messy",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "not_supported",
+ "title": "EGFR amp (CN ~14) · not supported",
+ "message": "The case's only alteration is an EGFR copy-number amplification (\"amp (CN ~14)\"). Tumor amplification is an alteration type this snapshot's normalization does not support (returned not_supported for both \"amp (CN ~14)\" and \"amplification\"), so no CIViC record could be matched and no evidence brief is possible for this case. The cancer context itself resolved cleanly (Lung Squamous Cell Carcinoma). Is there a sequence-level EGFR finding in this specimen (e.g. a specific kinase-domain substitution, in-frame exon 20 insertion, or fusion) that you want evidence for instead? Note the reported negative findings (EGFR exon 19 deletion, L858R) were not needed because matching could not proceed.",
+ "summary": {
+  "question": "FISH and NGS on a squamous NSCLC show EGFR amp (CN ~14). What evidence is there for EGFR-directed therapy?",
+  "cancer": "lung squamous cell carcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "No supported alteration was available for matching; EGFR amplification is outside the supported alteration types, so match_case was not run and no records, conflicts, or flags were generated."
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "EGFR amp (CN ~14) · not supported",
+  "No supported alteration was available for matching; EGFR amplification is outside the supported alteration types, so match_case was not run and no records, conflicts, or flags were generated.",
+  "The case's only alteration is an EGFR copy-number amplification (\"amp (CN ~14)\"). Tumor amplification is an alteration type this snapshot's normalization does not support (returned not_supported for both \"amp (CN ~14)\" and \"amplification\"), so no CIViC record could be matched and no evidence brief is possible for this case. The cancer context itself resolved cleanly (Lung Squamous Cell Carcinoma). Is there a sequence-level EGFR finding in this specimen (e.g. a specific kinase-domain substitution, in-frame exon 20 insertion, or fusion) that you want evidence for instead? Note the reported negative findings (EGFR exon 19 deletion, L858R) were not needed because matching could not proceed."
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

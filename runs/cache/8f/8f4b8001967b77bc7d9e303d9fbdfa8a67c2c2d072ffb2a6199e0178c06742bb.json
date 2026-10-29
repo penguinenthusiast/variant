@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-aaca97c29e45c306",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"BRAF\", \"text\": \"D594G\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"KRAS\", \"text\": \"mutation\"}, {\"gene\": \"EGFR\", \"text\": \"mutation\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2773,
+ "completion_tokens": 196,
+ "cost_usd": 0.00014532,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

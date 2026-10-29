@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b0e3db4c251b10b3",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"amp (CN ~14)\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a48fe07216904cc1",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung squamous cell carcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2562,
+ "completion_tokens": 160,
+ "cost_usd": 0.00010864,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

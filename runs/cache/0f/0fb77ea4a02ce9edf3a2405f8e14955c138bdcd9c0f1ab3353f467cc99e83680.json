@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-80087926898a4e84",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK\"}"
+  }
+ ],
+ "prompt_tokens": 2990,
+ "completion_tokens": 283,
+ "cost_usd": 0.000237606,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_27fefba3be8f4723947fa37c37d05e12",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"outside_scope\", \"message\": \"colorectal adenocarcinoma\", \"normalized_alterations\": [{\"gene\": \"KRAS\", \"text\": \"G12C\"}], \"normalized_cancer\": null, \"presented\": [], \"unknowns\": [\"The case describes metastatic colorectal adenocarcinoma, which is outside the NSCLC scope of this snapshot; no CIViC records were matched or presented.\"]}"
+  }
+ ],
+ "prompt_tokens": 2899,
+ "completion_tokens": 228,
+ "cost_usd": 0.00018872,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

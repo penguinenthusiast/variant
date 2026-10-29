@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-bc40a9c3548cccbc",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"EML4-ALK fusion\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2969,
+ "completion_tokens": 170,
+ "cost_usd": 0.000158931,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

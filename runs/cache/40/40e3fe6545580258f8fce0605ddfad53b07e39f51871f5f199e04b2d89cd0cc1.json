@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_caf9685371fd473ebb6fab2b8acdb66f",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"EGFR\", \"text\": \"G724S\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"ALK\", \"text\": \"fusion\"}, {\"gene\": \"EGFR\", \"text\": \"C797S\"}], \"progressed_therapies\": [\"osimertinib\"]}"
+  }
+ ],
+ "prompt_tokens": 2962,
+ "completion_tokens": 192,
+ "cost_usd": 0.000111404,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

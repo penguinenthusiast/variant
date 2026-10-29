@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and cancer type.\n\n",
+ "tool_calls": [
+  {
+   "id": "call_ad1f69e2bc614d2bb201993c44c4553a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"G724S\"}"
+  },
+  {
+   "id": "call_9779b37973fa4e40bf55d13c86350c42",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2752,
+ "completion_tokens": 142,
+ "cost_usd": 9.532e-05,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}
