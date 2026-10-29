@@ -1,0 +1,30 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_927db93ca1af430b91df9175e6c96a2b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"A763_Y764insFQEA (exon 20)\"}"
+  },
+  {
+   "id": "call_273b9b5e2ddf40289e38d41d23e062e7",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "call_2610b12ba44d4c41935765abf7b8e47c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12C\"}"
+  },
+  {
+   "id": "call_246441b992bf4bd5ac897ea33306e361",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"LUAD\"}"
+  }
+ ],
+ "prompt_tokens": 2640,
+ "completion_tokens": 292,
+ "cost_usd": 0.000169264,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

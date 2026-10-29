@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_ef8bce4bb1c24b4691fc662c",
+   "name": "get_records",
+   "arguments": "{\"eids\":[4497,4650,9225,12630,1809,7610,11227,11228,12014,12718,1701,3792]}"
+  }
+ ],
+ "prompt_tokens": 7098,
+ "completion_tokens": 199,
+ "cost_usd": 0.000886392,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

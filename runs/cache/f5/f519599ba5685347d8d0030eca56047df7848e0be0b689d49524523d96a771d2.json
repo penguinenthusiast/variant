@@ -1,0 +1,30 @@
+{
+ "content": "I'll start by normalizing each reported item.",
+ "tool_calls": [
+  {
+   "id": "call_7e2bc27f40c54bb18bb01599",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"p.L858R (c.2573T>G)\"}"
+  },
+  {
+   "id": "call_e68dc3b7e45f4cc6ac1d1811",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"T790M+\"}"
+  },
+  {
+   "id": "call_c15170d63b4b4de292fa909d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"fusion\"}"
+  },
+  {
+   "id": "call_3f7c3aaac67a4c28b7906a37",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2548,
+ "completion_tokens": 325,
+ "cost_usd": 0.000269472,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

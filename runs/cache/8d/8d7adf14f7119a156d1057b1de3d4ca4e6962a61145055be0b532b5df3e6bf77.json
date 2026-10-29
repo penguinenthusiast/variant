@@ -1,0 +1,30 @@
+{
+ "content": "I'll normalize the components of this case.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-839d24d6de2c7c26",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-af8f394d2099ac8d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  },
+  {
+   "id": "chatcmpl-tool-bcdf126783d859eb",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-b9b2cbe7272ea515",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2499,
+ "completion_tokens": 257,
+ "cost_usd": 0.00034127,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

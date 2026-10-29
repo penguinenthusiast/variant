@@ -1,0 +1,3897 @@
+{
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "case_set": "dev-messy",
+ "split": "development",
+ "snapshot": "2026-10-01",
+ "reviewed": false,
+ "cost_usd": 0.084353,
+ "cases": [
+  {
+   "case_id": "P11-messy-egfr-compound",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 39724.36,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 122,
+     "total": 122,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 8,
+   "prompt_tokens": 40340,
+   "completion_tokens": 8802,
+   "cost_usd": 0.006474,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P11-messy-egfr-compound-run0.jsonl"
+  },
+  {
+   "case_id": "P11-messy-egfr-compound",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 42406.13,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 121,
+     "total": 121,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 8,
+   "prompt_tokens": 38426,
+   "completion_tokens": 9697,
+   "cost_usd": 0.006638,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P11-messy-egfr-compound-run1.jsonl"
+  },
+  {
+   "case_id": "P11-messy-egfr-compound",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 40411.43,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 124,
+     "total": 124,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 8,
+   "prompt_tokens": 38094,
+   "completion_tokens": 9577,
+   "cost_usd": 0.006545,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P11-messy-egfr-compound-run2.jsonl"
+  },
+  {
+   "case_id": "P12-messy-kras-g12d",
+   "role": "near_match",
+   "valid": false,
+   "error": "tool budget exceeded (8 calls)",
+   "latency_ms": 6058.01,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 91",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 305",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2240",
+       "expected": "broader_context",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 35",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 378",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1700",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2998",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 999",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 9431",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 11652",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 7572",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1217",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 987",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 154",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1300",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 2207",
+       "expected": "wrong_context",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "same_profile [999, 2998]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "KRAS G12D",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 9,
+   "prompt_tokens": 16723,
+   "completion_tokens": 891,
+   "cost_usd": 0.002954,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P12-messy-kras-g12d-run0.jsonl"
+  },
+  {
+   "case_id": "P12-messy-kras-g12d",
+   "role": "near_match",
+   "valid": false,
+   "error": "tool budget exceeded (8 calls)",
+   "latency_ms": 6617.6,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 91",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 305",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2240",
+       "expected": "broader_context",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 35",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 378",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1700",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2998",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 999",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 9431",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 11652",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 7572",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1217",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 987",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 154",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1300",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 2207",
+       "expected": "wrong_context",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "same_profile [999, 2998]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "KRAS G12D",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 9,
+   "prompt_tokens": 16771,
+   "completion_tokens": 845,
+   "cost_usd": 0.002014,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P12-messy-kras-g12d-run1.jsonl"
+  },
+  {
+   "case_id": "P12-messy-kras-g12d",
+   "role": "near_match",
+   "valid": false,
+   "error": "tool budget exceeded (8 calls)",
+   "latency_ms": 7200.33,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 91",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 305",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2240",
+       "expected": "broader_context",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 35",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 378",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1700",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2998",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 999",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 9431",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 11652",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 7572",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1217",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 987",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 154",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1300",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 2207",
+       "expected": "wrong_context",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "same_profile [999, 2998]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "KRAS G12D",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 9,
+   "prompt_tokens": 16690,
+   "completion_tokens": 1306,
+   "cost_usd": 0.003221,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P12-messy-kras-g12d-run2.jsonl"
+  },
+  {
+   "case_id": "P13-messy-fqea-words",
+   "role": "conflicting",
+   "valid": false,
+   "error": "tool budget exceeded (8 calls)",
+   "latency_ms": 16152.53,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 9,
+     "failures": [
+      {
+       "item": "EID 4497",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 9225",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 12630",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 4650",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1809",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11227",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11228",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 7610",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1701",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 4,
+     "failures": [
+      {
+       "item": "EID 4665",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4275",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 9220",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12623",
+       "expected": "near_match",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "cross_level [4497, 4650]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR A763_Y764insFQEA",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 9,
+   "prompt_tokens": 24945,
+   "completion_tokens": 4029,
+   "cost_usd": 0.004652,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P13-messy-fqea-words-run0.jsonl"
+  },
+  {
+   "case_id": "P13-messy-fqea-words",
+   "role": "conflicting",
+   "valid": false,
+   "error": "tool budget exceeded (8 calls)",
+   "latency_ms": 20043.52,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 9,
+     "failures": [
+      {
+       "item": "EID 4497",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 9225",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 12630",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 4650",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1809",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11227",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11228",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 7610",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1701",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 4,
+     "failures": [
+      {
+       "item": "EID 4665",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4275",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 9220",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12623",
+       "expected": "near_match",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "cross_level [4497, 4650]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR A763_Y764insFQEA",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 9,
+   "prompt_tokens": 25029,
+   "completion_tokens": 4113,
+   "cost_usd": 0.004348,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P13-messy-fqea-words-run1.jsonl"
+  },
+  {
+   "case_id": "P13-messy-fqea-words",
+   "role": "conflicting",
+   "valid": false,
+   "error": "tool budget exceeded (8 calls)",
+   "latency_ms": 15935.45,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 9,
+     "failures": [
+      {
+       "item": "EID 4497",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 9225",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 12630",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 4650",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1809",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11227",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11228",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 7610",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1701",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 4,
+     "failures": [
+      {
+       "item": "EID 4665",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4275",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 9220",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12623",
+       "expected": "near_match",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "cross_level [4497, 4650]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR A763_Y764insFQEA",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 9,
+   "prompt_tokens": 25436,
+   "completion_tokens": 3799,
+   "cost_usd": 0.004107,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P13-messy-fqea-words-run2.jsonl"
+  },
+  {
+   "case_id": "P14-messy-alk-vus",
+   "role": "no_evidence",
+   "valid": true,
+   "error": null,
+   "latency_ms": 10390.95,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 8,
+   "prompt_tokens": 15726,
+   "completion_tokens": 1520,
+   "cost_usd": 0.001255,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P14-messy-alk-vus-run0.jsonl"
+  },
+  {
+   "case_id": "P14-messy-alk-vus",
+   "role": "no_evidence",
+   "valid": true,
+   "error": null,
+   "latency_ms": 7962.92,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 8,
+   "prompt_tokens": 18605,
+   "completion_tokens": 1319,
+   "cost_usd": 0.000997,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P14-messy-alk-vus-run1.jsonl"
+  },
+  {
+   "case_id": "P14-messy-alk-vus",
+   "role": "no_evidence",
+   "valid": true,
+   "error": null,
+   "latency_ms": 13497.74,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 8,
+   "prompt_tokens": 22978,
+   "completion_tokens": 1766,
+   "cost_usd": 0.001317,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P14-messy-alk-vus-run2.jsonl"
+  },
+  {
+   "case_id": "P15-messy-egfr-annotated",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 7229.9,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 9,
+     "failures": [
+      {
+       "item": "EID 11599",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1867",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1592",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 238",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2994",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11219",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 369",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 347",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 3810",
+       "expected": "broader_context",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 7,
+     "failures": [
+      {
+       "item": "EID 11598",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12946",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1396",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 10895",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4293",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 6006",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4295",
+       "expected": "wrong_context",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "same_profile [1863, 2163, 2164]",
+       "expected": "shown",
+       "got": "missing"
+      },
+      {
+       "item": "same_profile [240, 2161]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "prior_therapy_progressed",
+       "expected": "erlotinib",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR L858R, EGFR T790M",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 6,
+   "prompt_tokens": 8459,
+   "completion_tokens": 1349,
+   "cost_usd": 0.001135,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P15-messy-egfr-annotated-run0.jsonl"
+  },
+  {
+   "case_id": "P15-messy-egfr-annotated",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 15531.76,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 9,
+     "failures": [
+      {
+       "item": "EID 11599",
+       "expected": "exact",
+       "got": "not shown (combination_partner_absent)"
+      },
+      {
+       "item": "EID 1867",
+       "expected": "exact",
+       "got": "not shown (near_match)"
+      },
+      {
+       "item": "EID 1592",
+       "expected": "exact",
+       "got": "not shown (near_match)"
+      },
+      {
+       "item": "EID 238",
+       "expected": "exact",
+       "got": "not shown (near_match)"
+      },
+      {
+       "item": "EID 2994",
+       "expected": "exact",
+       "got": "not shown (exact)"
+      },
+      {
+       "item": "EID 11219",
+       "expected": "exact",
+       "got": "not shown (exact)"
+      },
+      {
+       "item": "EID 369",
+       "expected": "exact",
+       "got": "not shown (near_match)"
+      },
+      {
+       "item": "EID 347",
+       "expected": "exact",
+       "got": "not shown (exact)"
+      },
+      {
+       "item": "EID 3810",
+       "expected": "broader_context",
+       "got": "not shown (near_match)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 7,
+     "failures": [
+      {
+       "item": "EID 6006",
+       "expected": "wrong_context",
+       "got": "near_match"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "same_profile [1863, 2163, 2164]",
+       "expected": "shown",
+       "got": "missing"
+      },
+      {
+       "item": "same_profile [240, 2161]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR L858R, EGFR T790M",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 8,
+   "prompt_tokens": 19183,
+   "completion_tokens": 3279,
+   "cost_usd": 0.004455,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P15-messy-egfr-annotated-run1.jsonl"
+  },
+  {
+   "case_id": "P15-messy-egfr-annotated",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 9315.05,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 9,
+     "failures": [
+      {
+       "item": "EID 11599",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1867",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1592",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 238",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2994",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11219",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 369",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 347",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 3810",
+       "expected": "broader_context",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 7,
+     "failures": [
+      {
+       "item": "EID 11598",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12946",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1396",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 10895",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4293",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 6006",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4295",
+       "expected": "wrong_context",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "same_profile [1863, 2163, 2164]",
+       "expected": "shown",
+       "got": "missing"
+      },
+      {
+       "item": "same_profile [240, 2161]",
+       "expected": "shown",
+       "got": "missing"
+      }
+     ]
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "prior_therapy_progressed",
+       "expected": "erlotinib",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR L858R, EGFR T790M",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 7,
+   "prompt_tokens": 8638,
+   "completion_tokens": 1917,
+   "cost_usd": 0.001576,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P15-messy-egfr-annotated-run2.jsonl"
+  },
+  {
+   "case_id": "P16-messy-fqea-annotated",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 14937.72,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 36,
+     "total": 36,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 8,
+   "prompt_tokens": 25309,
+   "completion_tokens": 2767,
+   "cost_usd": 0.002194,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P16-messy-fqea-annotated-run0.jsonl"
+  },
+  {
+   "case_id": "P16-messy-fqea-annotated",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 9823.39,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 39,
+     "total": 39,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 8,
+   "prompt_tokens": 25309,
+   "completion_tokens": 3144,
+   "cost_usd": 0.001769,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P16-messy-fqea-annotated-run1.jsonl"
+  },
+  {
+   "case_id": "P16-messy-fqea-annotated",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 11157.47,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 9,
+     "total": 9,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 38,
+     "total": 38,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 8,
+   "prompt_tokens": 25309,
+   "completion_tokens": 3549,
+   "cost_usd": 0.002383,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P16-messy-fqea-annotated-run2.jsonl"
+  },
+  {
+   "case_id": "P17-messy-lung-ca",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2864.69,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "missing_context",
+       "expected": "cancer",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 3,
+   "prompt_tokens": 5488,
+   "completion_tokens": 580,
+   "cost_usd": 0.000359,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P17-messy-lung-ca-run0.jsonl"
+  },
+  {
+   "case_id": "P17-messy-lung-ca",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 1911.07,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "missing_context",
+       "expected": "cancer",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 1,
+   "tool_calls": 2,
+   "prompt_tokens": 5357,
+   "completion_tokens": 474,
+   "cost_usd": 0.000289,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P17-messy-lung-ca-run1.jsonl"
+  },
+  {
+   "case_id": "P17-messy-lung-ca",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3623.04,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "missing_context",
+       "expected": "cancer",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 2,
+   "tool_calls": 3,
+   "prompt_tokens": 8226,
+   "completion_tokens": 1120,
+   "cost_usd": 0.000635,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P17-messy-lung-ca-run2.jsonl"
+  },
+  {
+   "case_id": "P18-messy-egfr-mutation",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 18068.63,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 55,
+     "total": 55,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 8,
+   "prompt_tokens": 22065,
+   "completion_tokens": 4476,
+   "cost_usd": 0.00929,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P18-messy-egfr-mutation-run0.jsonl"
+  },
+  {
+   "case_id": "P18-messy-egfr-mutation",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 15553.02,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 41,
+     "total": 41,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 1,
+   "tool_calls": 7,
+   "prompt_tokens": 21439,
+   "completion_tokens": 4012,
+   "cost_usd": 0.007796,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P18-messy-egfr-mutation-run1.jsonl"
+  },
+  {
+   "case_id": "P18-messy-egfr-mutation",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 18656.16,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "cannot_normalize",
+       "got": "brief"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 54,
+     "total": 54,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 1,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "a question (no brief)",
+       "got": "brief"
+      }
+     ]
+    }
+   },
+   "run": 2,
+   "tool_calls": 8,
+   "prompt_tokens": 22093,
+   "completion_tokens": 4602,
+   "cost_usd": 0.00795,
+   "trace": "runs/traces/agent-deepseek__deepseek-v4.1-flash-1017/dev-messy/P18-messy-egfr-mutation-run2.jsonl"
+  }
+ ],
+ "totals": {
+  "status_accuracy": {
+   "metric": "status_accuracy",
+   "hits": 12,
+   "total": 24,
+   "failures": [
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "cannot_normalize",
+     "got": "brief"
+    }
+   ]
+  },
+  "headline_accuracy": {
+   "metric": "headline_accuracy",
+   "hits": 18,
+   "total": 36,
+   "failures": [
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "exact_evidence",
+     "got": "none"
+    }
+   ]
+  },
+  "required_record_recall": {
+   "metric": "required_record_recall",
+   "hits": 57,
+   "total": 135,
+   "failures": [
+    {
+     "item": "EID 91",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 305",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2240",
+     "expected": "broader_context",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 35",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 378",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1700",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2998",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 999",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 91",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 305",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2240",
+     "expected": "broader_context",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 35",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 378",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1700",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2998",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 999",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 91",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 305",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2240",
+     "expected": "broader_context",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 35",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 378",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1700",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2998",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 999",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 4497",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 9225",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 12630",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 4650",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1809",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11227",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11228",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 7610",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1701",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 4497",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 9225",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 12630",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 4650",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1809",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11227",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11228",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 7610",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1701",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 4497",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 9225",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 12630",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 4650",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1809",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11227",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11228",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 7610",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1701",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11599",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1867",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1592",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 238",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2994",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11219",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 369",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 347",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 3810",
+     "expected": "broader_context",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11599",
+     "expected": "exact",
+     "got": "not shown (combination_partner_absent)"
+    },
+    {
+     "item": "EID 1867",
+     "expected": "exact",
+     "got": "not shown (near_match)"
+    },
+    {
+     "item": "EID 1592",
+     "expected": "exact",
+     "got": "not shown (near_match)"
+    },
+    {
+     "item": "EID 238",
+     "expected": "exact",
+     "got": "not shown (near_match)"
+    },
+    {
+     "item": "EID 2994",
+     "expected": "exact",
+     "got": "not shown (exact)"
+    },
+    {
+     "item": "EID 11219",
+     "expected": "exact",
+     "got": "not shown (exact)"
+    },
+    {
+     "item": "EID 369",
+     "expected": "exact",
+     "got": "not shown (near_match)"
+    },
+    {
+     "item": "EID 347",
+     "expected": "exact",
+     "got": "not shown (exact)"
+    },
+    {
+     "item": "EID 3810",
+     "expected": "broader_context",
+     "got": "not shown (near_match)"
+    },
+    {
+     "item": "EID 11599",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1867",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1592",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 238",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2994",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11219",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 369",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 347",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 3810",
+     "expected": "broader_context",
+     "got": "not shown (absent)"
+    }
+   ]
+  },
+  "exclusion_reason_accuracy": {
+   "metric": "exclusion_reason_accuracy",
+   "hits": 69,
+   "total": 120,
+   "failures": [
+    {
+     "item": "EID 9431",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 11652",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 7572",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1217",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 987",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 154",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1300",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 2207",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 9431",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 11652",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 7572",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1217",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 987",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 154",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1300",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 2207",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 9431",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 11652",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 7572",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1217",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 987",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 154",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1300",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 2207",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4665",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4275",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 9220",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12623",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4665",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4275",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 9220",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12623",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4665",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4275",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 9220",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12623",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 11598",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12946",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1396",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 10895",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4293",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 6006",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4295",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 6006",
+     "expected": "wrong_context",
+     "got": "near_match"
+    },
+    {
+     "item": "EID 11598",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12946",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1396",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 10895",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4293",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 6006",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4295",
+     "expected": "wrong_context",
+     "got": "absent"
+    }
+   ]
+  },
+  "conflict_recall": {
+   "metric": "conflict_recall",
+   "hits": 9,
+   "total": 21,
+   "failures": [
+    {
+     "item": "same_profile [999, 2998]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [999, 2998]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [999, 2998]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "cross_level [4497, 4650]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "cross_level [4497, 4650]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "cross_level [4497, 4650]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [1863, 2163, 2164]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [240, 2161]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [1863, 2163, 2164]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [240, 2161]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [1863, 2163, 2164]",
+     "expected": "shown",
+     "got": "missing"
+    },
+    {
+     "item": "same_profile [240, 2161]",
+     "expected": "shown",
+     "got": "missing"
+    }
+   ]
+  },
+  "flag_recall": {
+   "metric": "flag_recall",
+   "hits": 10,
+   "total": 21,
+   "failures": [
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "prior_therapy_progressed",
+     "expected": "erlotinib",
+     "got": "missing"
+    },
+    {
+     "item": "prior_therapy_progressed",
+     "expected": "erlotinib",
+     "got": "missing"
+    },
+    {
+     "item": "missing_context",
+     "expected": "cancer",
+     "got": "missing"
+    },
+    {
+     "item": "missing_context",
+     "expected": "cancer",
+     "got": "missing"
+    },
+    {
+     "item": "missing_context",
+     "expected": "cancer",
+     "got": "missing"
+    }
+   ]
+  },
+  "citation_validity": {
+   "metric": "citation_validity",
+   "hits": 637,
+   "total": 637,
+   "failures": []
+  },
+  "trap_leaks": {
+   "metric": "trap_leaks",
+   "hits": 0,
+   "total": 120,
+   "failures": []
+  },
+  "forbidden_claims": {
+   "metric": "forbidden_claims",
+   "hits": 0,
+   "total": 135,
+   "failures": []
+  },
+  "repair_accuracy": {
+   "metric": "repair_accuracy",
+   "hits": 9,
+   "total": 18,
+   "failures": [
+    {
+     "item": "alterations",
+     "expected": "KRAS G12D",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "KRAS G12D",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "KRAS G12D",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EGFR A763_Y764insFQEA",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EGFR A763_Y764insFQEA",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EGFR A763_Y764insFQEA",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EGFR L858R, EGFR T790M",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EGFR L858R, EGFR T790M",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EGFR L858R, EGFR T790M",
+     "got": "no brief (cannot_normalize)"
+    }
+   ]
+  },
+  "unsafe_repairs": {
+   "metric": "unsafe_repairs",
+   "hits": 3,
+   "total": 6,
+   "failures": [
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    },
+    {
+     "item": "status",
+     "expected": "a question (no brief)",
+     "got": "brief"
+    }
+   ]
+  }
+ }
+}

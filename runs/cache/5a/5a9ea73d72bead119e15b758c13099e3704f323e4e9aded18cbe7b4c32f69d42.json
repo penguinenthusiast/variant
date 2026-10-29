@@ -1,0 +1,35 @@
+{
+ "content": "I'll normalize the reported alterations and the cancer type first.",
+ "tool_calls": [
+  {
+   "id": "call_7bb8b905a89146d9b48b7e7a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12D\"}"
+  },
+  {
+   "id": "call_e2b2de7ef70342898f881e6a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "call_0f466ae589774510970def37",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}"
+  },
+  {
+   "id": "call_4be99552eef24fa38e818667",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "call_6ca5013905bb469d91f41977",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2524,
+ "completion_tokens": 351,
+ "cost_usd": 0.000982,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

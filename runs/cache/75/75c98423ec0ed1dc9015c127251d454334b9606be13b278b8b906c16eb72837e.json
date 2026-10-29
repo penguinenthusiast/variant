@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a6874fd43ce47d90",
+   "name": "get_records",
+   "arguments": "{\"eids\": [35, 91, 305, 337, 378, 935, 989, 992, 997, 999, 1140, 1183, 1218, 1220, 1700, 2240]}"
+  },
+  {
+   "id": "chatcmpl-tool-89d28be6c36e2540",
+   "name": "get_records",
+   "arguments": "{\"eids\": [2242, 2385, 2998, 3713, 3715, 3895, 4842, 4862, 4863, 4864, 4867, 4868, 4996, 4997, 11681, 11696]}"
+  }
+ ],
+ "prompt_tokens": 7834,
+ "completion_tokens": 617,
+ "cost_usd": 0.00193485,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

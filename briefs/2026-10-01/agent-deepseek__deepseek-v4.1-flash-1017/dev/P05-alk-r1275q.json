@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "case_id": "P05-alk-r1275q",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "failed run",
+ "message": "tool budget exceeded (8 calls)",
+ "summary": {
+  "question": "Tumor sequencing of a lung adenocarcinoma found ALK p.R1275Q, but fusion testing was negative. Is there published evidence that ALK inhibitors apply to this alteration in lung cancer?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [],
+ "flags": [],
+ "records": [],
+ "text": [],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {}
+ }
+}

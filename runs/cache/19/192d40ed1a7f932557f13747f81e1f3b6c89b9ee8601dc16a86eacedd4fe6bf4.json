@@ -1,0 +1,30 @@
+{
+ "content": "I'll start by normalizing the alteration, cancer, and negative findings.",
+ "tool_calls": [
+  {
+   "id": "call_f22edfcef7f84cf38cfc5d53",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"exon 20 ins FQEA\"}"
+  },
+  {
+   "id": "call_f7641cb17a574ae3adfdfc81",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"adenocarcinoma of lung, stage IV\"}"
+  },
+  {
+   "id": "call_2e05acbde3d949e9b714edc5",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"fusion\"}"
+  },
+  {
+   "id": "call_91a8f9044a894021863c7869",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"KRAS\",\"text\":\"G12C\"}"
+  }
+ ],
+ "prompt_tokens": 2542,
+ "completion_tokens": 280,
+ "cost_usd": 0.00065916,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

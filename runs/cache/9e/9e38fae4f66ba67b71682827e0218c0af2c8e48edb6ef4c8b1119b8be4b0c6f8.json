@@ -1,0 +1,30 @@
+{
+ "content": "I'll normalize the reported alterations, the negative finding, and the cancer type.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8646949fddaa46b0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"p.Leu858Arg\"}"
+  },
+  {
+   "id": "chatcmpl-tool-8dd10b9db9681113",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"T790M\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a0ed5f483ecfd49c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a6c418be76bebba0",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2549,
+ "completion_tokens": 248,
+ "cost_usd": 0.000201087,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

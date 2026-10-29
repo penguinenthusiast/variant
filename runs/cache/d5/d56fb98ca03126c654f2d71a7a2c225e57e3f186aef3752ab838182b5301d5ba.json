@@ -1,0 +1,20 @@
+{
+ "content": "Removing the annotations the researcher added and retrying.",
+ "tool_calls": [
+  {
+   "id": "call_afb25f5032af4311b8c09f3a",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"L858R\"}"
+  },
+  {
+   "id": "call_16c4e945319b4b92b55e8a84",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"T790M\"}"
+  }
+ ],
+ "prompt_tokens": 2947,
+ "completion_tokens": 136,
+ "cost_usd": 0.000205212,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

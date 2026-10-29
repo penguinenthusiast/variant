@@ -1,0 +1,15 @@
+{
+ "content": "The match returned a large set. Let me verify fields on the key records I'll cite most prominently before writing the brief.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9c910b1e29f22d51",
+   "name": "get_records",
+   "arguments": "{\"eids\": [11599, 238, 1592, 1867, 11219, 11240, 369, 347, 229, 277]}"
+  }
+ ],
+ "prompt_tokens": 13952,
+ "completion_tokens": 222,
+ "cost_usd": 0.001026292,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

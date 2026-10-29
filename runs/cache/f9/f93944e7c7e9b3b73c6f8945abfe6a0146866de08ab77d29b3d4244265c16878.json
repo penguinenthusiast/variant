@@ -1,0 +1,35 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b67b28aa14bb4edca887629e724d436f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"EGFR mutation\"}"
+  },
+  {
+   "id": "chatcmpl-tool-b7dbef138a2c43dca6cda784c6ffca8c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"p.Ala763_Tyr764insPheGlnGluAla\"}"
+  },
+  {
+   "id": "chatcmpl-tool-c7b4274f0bf342a989edf66a6506028e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  },
+  {
+   "id": "chatcmpl-tool-7e15d5c0744e41bbb0431fdfafaa5f89",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-609b519e944c457eaf7ee24baa9062ad",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12C\"}"
+  }
+ ],
+ "prompt_tokens": 2533,
+ "completion_tokens": 782,
+ "cost_usd": 0.001023228,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

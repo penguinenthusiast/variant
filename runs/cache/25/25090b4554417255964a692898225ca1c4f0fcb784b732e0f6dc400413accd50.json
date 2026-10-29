@@ -1,0 +1,20 @@
+{
+ "content": "Both alteration texts failed due to annotations; retrying with the annotations removed (as allowed).",
+ "tool_calls": [
+  {
+   "id": "call_0f64f96b75d9467880c3fd2c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"L858R\"}"
+  },
+  {
+   "id": "call_03de4d484e604b17b9dd7ec0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"T790M\"}"
+  }
+ ],
+ "prompt_tokens": 2849,
+ "completion_tokens": 163,
+ "cost_usd": 0.000162468,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a6b6a96abcfcdd53",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion negative\"}"
+  }
+ ],
+ "prompt_tokens": 2881,
+ "completion_tokens": 124,
+ "cost_usd": 0.000105144,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

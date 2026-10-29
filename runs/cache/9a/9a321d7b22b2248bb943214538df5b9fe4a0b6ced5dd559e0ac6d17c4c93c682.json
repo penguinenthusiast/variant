@@ -1,0 +1,35 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-924e0e50e42b17cf",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12D mutation\"}"
+  },
+  {
+   "id": "chatcmpl-tool-87234aa4ef3a267f",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adeno\"}"
+  },
+  {
+   "id": "chatcmpl-tool-9c97ae7aa4a9d2f0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-96b26e792682149c",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-aeb756638741cb5f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  }
+ ],
+ "prompt_tokens": 2547,
+ "completion_tokens": 360,
+ "cost_usd": 0.000298809,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

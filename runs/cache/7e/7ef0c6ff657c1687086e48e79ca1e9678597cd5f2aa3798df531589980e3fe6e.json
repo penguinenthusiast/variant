@@ -1,0 +1,20 @@
+{
+ "content": "The first calls need rephrasing (the case states the protein form explicitly).",
+ "tool_calls": [
+  {
+   "id": "call_c79ae3d441ab4f4f8b3bdf61",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"A763_Y764insFQEA\"}"
+  },
+  {
+   "id": "call_7e93cda5174c4017984dc159",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2992,
+ "completion_tokens": 207,
+ "cost_usd": 0.000264432,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

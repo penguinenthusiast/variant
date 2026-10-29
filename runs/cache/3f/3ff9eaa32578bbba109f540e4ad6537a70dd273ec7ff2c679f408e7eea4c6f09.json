@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_fa12b2dabb1e441abc5f261c438c52d3",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E\"}"
+  },
+  {
+   "id": "call_dfc9fb8617794779a89589e95b786608",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"\"}"
+  }
+ ],
+ "prompt_tokens": 2566,
+ "completion_tokens": 193,
+ "cost_usd": 0.00027612,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

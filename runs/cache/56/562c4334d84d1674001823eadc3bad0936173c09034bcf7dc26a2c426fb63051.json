@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_2f5471211abe497db6ba1d42f0aa2e35",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung ca\"}"
+  }
+ ],
+ "prompt_tokens": 2633,
+ "completion_tokens": 317,
+ "cost_usd": 0.000181274,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

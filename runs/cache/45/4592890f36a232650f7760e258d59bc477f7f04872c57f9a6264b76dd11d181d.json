@@ -1,0 +1,30 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_25bea285ce644a16921aecf6",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"exon 20 ins FQEA\"}"
+  },
+  {
+   "id": "call_5c75581113ee4d499fa3c74d",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"adenocarcinoma of lung, stage IV\"}"
+  },
+  {
+   "id": "call_fc975d4eda1949cfbc5e9f94",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ALK\",\"text\":\"fusion\"}"
+  },
+  {
+   "id": "call_9cb29b475bae489cbd8f9b02",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"KRAS\",\"text\":\"G12C\"}"
+  }
+ ],
+ "prompt_tokens": 2542,
+ "completion_tokens": 372,
+ "cost_usd": 0.000302232,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

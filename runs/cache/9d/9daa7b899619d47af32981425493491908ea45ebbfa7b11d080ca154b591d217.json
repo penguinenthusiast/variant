@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_ef9acf1b5dd14f32bf115904d5b02b1b",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"context_required\", \"message\": \"lung ca\", \"normalized_alterations\": [], \"normalized_cancer\": null, \"presented\": []}"
+  }
+ ],
+ "prompt_tokens": 2724,
+ "completion_tokens": 301,
+ "cost_usd": 0.000179644,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

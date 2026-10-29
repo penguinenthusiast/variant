@@ -1,0 +1,35 @@
+{
+ "content": "I'll normalize the alteration, negatives, and cancer context.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8965c39fc7f19c78",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12D mutation\"}"
+  },
+  {
+   "id": "chatcmpl-tool-bde6eb26c737d017",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "chatcmpl-tool-99921f596c1e11a2",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-9de727406f7ef5da",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-8793ff6c9063f4cc",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adeno\"}"
+  }
+ ],
+ "prompt_tokens": 2547,
+ "completion_tokens": 316,
+ "cost_usd": 0.000269769,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

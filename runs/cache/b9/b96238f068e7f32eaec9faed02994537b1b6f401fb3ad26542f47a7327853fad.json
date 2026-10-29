@@ -1,0 +1,40 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_21cd329ace0c404796f686286c4ff2af",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"p.R1275Q\"}"
+  },
+  {
+   "id": "call_a3bb95dc9463400490438b1f9f74a048",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  },
+  {
+   "id": "call_868daf2cb9aa4ed8a949963f775c8de2",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"fusion\"}"
+  },
+  {
+   "id": "call_72ea950efe11409abd4a2c61020e6e1d",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"L858R\"}"
+  },
+  {
+   "id": "call_cc8306ca331b4bab8c9372039c98aa6f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}"
+  },
+  {
+   "id": "call_5b03e30f7ec5429493740ff25c65dcfa",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12C\"}"
+  }
+ ],
+ "prompt_tokens": 2654,
+ "completion_tokens": 348,
+ "cost_usd": 0.000194596,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

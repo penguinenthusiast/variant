@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_c06cbc9e4eb04c5fb17e618e",
+   "name": "match_case",
+   "arguments": "{\"alterations\":[{\"gene\":\"EGFR\",\"text\":\"A763_Y764insFQEA\"}],\"cancer\":\"Lung Adenocarcinoma\",\"negatives\":[{\"gene\":\"ALK\",\"text\":\"fusion\"},{\"gene\":\"KRAS\",\"text\":\"G12C\"}],\"progressed_therapies\":[]}"
+  }
+ ],
+ "prompt_tokens": 3216,
+ "completion_tokens": 145,
+ "cost_usd": 0.000171024,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

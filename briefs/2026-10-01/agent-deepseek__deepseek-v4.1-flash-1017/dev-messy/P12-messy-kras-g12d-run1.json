@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "case_id": "P12-messy-kras-g12d",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "failed run",
+ "message": "tool budget exceeded (8 calls)",
+ "summary": {
+  "question": "Tumor sequencing found KRAS G12D in a lung adenocarcinoma. Does the KRAS G12C inhibitor evidence extend to this variant, and what published evidence applies to G12D itself?",
+  "cancer": "lung adeno",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [],
+ "flags": [],
+ "records": [],
+ "text": [],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {}
+ }
+}
