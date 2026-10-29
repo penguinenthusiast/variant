@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_8370820e688a43beabc8add3",
+   "name": "submit_answer",
+   "arguments": "{\"normalized_alterations\":[],\"normalized_cancer\":\"Lung Adenocarcinoma\",\"presented\":[],\"status\":\"outside_scope\",\"message\":\"The reported alteration is ERBB2 (HER2) p.Y772_A775dup, an exon 20 insertion. ERBB2 is outside the genes covered by this snapshot tool set (EGFR, KRAS, BRAF, ALK), so no CIViC records can be normalized or matched for this case, and the question about amivantamab, mobocertinib or HER2-directed drugs cannot be addressed here. Is there a variant in EGFR, KRAS, BRAF or ALK that should be assessed instead — noting the case reports EGFR exon 20 insertion, EGFR exon 19 deletion and an ALK fusion as absent?\",\"conflicts\":[],\"flags\":[],\"unknowns\":[\"ERBB2 p.Y772_A775dup could not be normalized: gene outside the supported scope (EGFR, KRAS, BRAF, ALK).\"]}"
+  }
+ ],
+ "prompt_tokens": 3432,
+ "completion_tokens": 335,
+ "cost_usd": 0.000346704,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

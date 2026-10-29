@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_885f444dc40e4ed8920c693c",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"KIF5B-ALK fusion\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"EGFR\", \"text\": \"L858R\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}, {\"gene\": \"KRAS\", \"text\": \"G12C\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2979,
+ "completion_tokens": 203,
+ "cost_usd": 0.000201608,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

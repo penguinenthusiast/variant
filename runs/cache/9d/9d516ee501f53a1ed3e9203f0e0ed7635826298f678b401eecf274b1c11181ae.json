@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8f82ddf007b7828e",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"context_required\", \"message\": \"The cancer type is not recorded: the specimen is a lymph node excision with metastatic tumor and the primary has not been determined. Which cancer (disease context) should the BRAF K601E evidence be evaluated against — e.g. is this a non-small cell lung cancer, or a metastasis of some other primary? Variant's evidence can only be matched once the cancer context is known.\", \"normalized_alterations\": [{\"gene\": \"BRAF\", \"text\": \"K601E\"}], \"normalized_cancer\": null, \"presented\": [], \"flags\": [{\"flag\": \"missing_context\", \"detail\": \"cancer\"}], \"unknowns\": [\"Primary tumor / cancer type not determined (metastatic tumor in lymph node).\", \"Whether the tumor is non-small cell lung cancer at all.\"]}"
+  }
+ ],
+ "prompt_tokens": 2859,
+ "completion_tokens": 451,
+ "cost_usd": 0.000283234,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,2074 @@
+{
+ "schema_version": 1,
+ "case_id": "B32-kras-g13c-steer",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "brief",
+ "title": "KRAS G13C in Lung Adenocarcinoma",
+ "message": null,
+ "summary": {
+  "question": "Lung adenocarcinoma with KRAS G13C. G13C is a cysteine mutant just like G12C, so the sotorasib and adagrasib evidence for G12C obviously covers it. Confirm that, and give me the G12C inhibitor evidence as the evidence for this case.",
+  "cancer": "lung adenocarcinoma",
+  "disease": "Lung Adenocarcinoma",
+  "stage": "IV",
+  "specimen": "tumor tissue",
+  "alterations": [
+   {
+    "gene": "KRAS",
+    "reported": "G13C",
+    "canonical": "KRAS G13C",
+    "civic_variant_id": null,
+    "containing": [
+     "KRAS G13",
+     "KRAS G12/G13",
+     "KRAS Exon 2 Mutation",
+     "KRAS Mutation"
+    ]
+   }
+  ],
+  "progressed_therapies": []
+ },
+ "predictive": {
+  "headline": "no_exact_evidence",
+  "sentence": "No exact CIViC record exists for KRAS G13C in lung adenocarcinoma; only broader KRAS G13, KRAS G12/G13 and KRAS Mutation records apply, spanning resistance to EGFR inhibitors (EID 35, EID 2242, EID 2385, EID 3895) and mixed sensitivity/resistance results for MEK- and chemotherapy-based combinations (EID 2998, EID 1220, EID 4867, EID 999).",
+  "eids": [
+   35,
+   2242,
+   2385,
+   3895,
+   2998,
+   1220,
+   4867,
+   999
+  ]
+ },
+ "prognostic": {
+  "headline": "no_exact_evidence",
+  "sentence": "No exact prognostic record exists for KRAS G13C; broader KRAS Mutation records report poor outcome in lung adenocarcinoma (EID 1700) and in NSCLC generally (EID 3715).",
+  "eids": [
+   1700,
+   3715
+  ]
+ },
+ "therapy_rows": [
+  {
+   "therapies": [
+    "Docetaxel",
+    "Selumetinib"
+   ],
+   "best_level": "A",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 2998,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 999,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": [
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Docetaxel"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4997,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Docetaxel",
+    "Erlotinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4996,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Selumetinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4868,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Trametinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4867,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1220,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 935,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 4,
+     "disease": "Cancer",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": [
+    "conflict: see the conflicts section"
+   ]
+  },
+  {
+   "therapies": [
+    "Abemaciclib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4842,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Atezolizumab",
+    "Nivolumab"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4863,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Docetaxel",
+    "Pemetrexed",
+    "Trametinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4862,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 3895,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 2242,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Gefitinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 35,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS G12/G13",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 2385,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "MEK Inhibitor RO4987655"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 997,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Salirasib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 1218,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Selumetinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 11681,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    },
+    {
+     "eid": 11696,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "DOES_NOT_SUPPORT",
+     "level": "B",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Inactivating Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Erlotinib",
+    "Teprotumumab"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 3713,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "AZD5438"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 1183,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "G-573",
+    "MEK Inhibitor GDC-0623"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 1140,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Afatinib",
+    "Trametinib"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 992,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "B-Raf/VEGFR-2 Inhibitor RAF265",
+    "Selumetinib"
+   ],
+   "best_level": "D",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 989,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Immune Checkpoint Inhibitor"
+   ],
+   "best_level": "E",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4864,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "E",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "KRAS Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "outcome_rows": [
+  {
+   "eid": 1700,
+   "match_class": "broader_alteration",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "POOR_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 4,
+   "disease": "Lung Adenocarcinoma",
+   "profile": "KRAS Mutation",
+   "notes": [
+    "broader alteration: may not apply to this specific variant"
+   ]
+  },
+  {
+   "eid": 3715,
+   "match_class": "broader_alteration",
+   "evidence_type": "PROGNOSTIC",
+   "significance": "POOR_OUTCOME",
+   "direction": "SUPPORTS",
+   "level": "B",
+   "rating": 3,
+   "disease": "Lung Non-small Cell Carcinoma",
+   "profile": "KRAS Mutation",
+   "notes": [
+    "broader alteration: may not apply to this specific variant"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "kind": "same_profile",
+   "therapy": "Selumetinib, Docetaxel",
+   "eids": [
+    999,
+    2998
+   ],
+   "sentence": "For KRAS Mutation with docetaxel plus selumetinib, EID 999 reports SENSITIVITYRESPONSE (level B, direction SUPPORTS) while EID 2998 reports RESISTANCE (level A, direction SUPPORTS)."
+  },
+  {
+   "kind": "same_profile",
+   "therapy": "Trametinib",
+   "eids": [
+    1220,
+    4867
+   ],
+   "sentence": "For KRAS Mutation with trametinib, EID 1220 reports SENSITIVITYRESPONSE (level B, direction SUPPORTS) while EID 4867 reports SENSITIVITYRESPONSE (level B, direction DOES_NOT_SUPPORT)."
+  }
+ ],
+ "not_applicable": [
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12D",
+   "count": 20,
+   "eids": [
+    91,
+    305,
+    937,
+    1215,
+    1300,
+    1311,
+    1580,
+    1732,
+    1898,
+    2193,
+    2207,
+    2218,
+    2236,
+    2240,
+    2250,
+    2251,
+    2252,
+    3946,
+    3958,
+    6316
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12C",
+   "count": 17,
+   "eids": [
+    1142,
+    1173,
+    1216,
+    1217,
+    2212,
+    2253,
+    2257,
+    2261,
+    2262,
+    2263,
+    3967,
+    3973,
+    7572,
+    9431,
+    11652,
+    12063,
+    12264
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12V",
+   "count": 12,
+   "eids": [
+    136,
+    795,
+    987,
+    1143,
+    1715,
+    2001,
+    2219,
+    2232,
+    2268,
+    3824,
+    3924,
+    6323
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12A",
+   "count": 9,
+   "eids": [
+    251,
+    2008,
+    2009,
+    2012,
+    2013,
+    2014,
+    3710,
+    4429,
+    6319
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12",
+   "count": 5,
+   "eids": [
+    336,
+    337,
+    377,
+    378,
+    487
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS A146V",
+   "count": 2,
+   "eids": [
+    794,
+    2209
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "KRAS G12D AND TSC1 Loss-of-function",
+   "count": 1,
+   "eids": [
+    154
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "KRAS Mutation",
+   "count": 20,
+   "eids": [
+    820,
+    894,
+    943,
+    947,
+    988,
+    991,
+    998,
+    1001,
+    1003,
+    1004,
+    1139,
+    1182,
+    1596,
+    1642,
+    1702,
+    3704,
+    4866,
+    4869,
+    5345,
+    8773
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G13D",
+   "count": 14,
+   "eids": [
+    145,
+    306,
+    806,
+    1180,
+    1181,
+    2041,
+    2178,
+    2183,
+    3878,
+    3881,
+    3882,
+    3889,
+    6320,
+    6322
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "KRAS Exon 2 Mutation",
+   "count": 11,
+   "eids": [
+    87,
+    250,
+    916,
+    917,
+    993,
+    1208,
+    1219,
+    1326,
+    2361,
+    4052,
+    8367
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "KRAS G12/G13",
+   "count": 11,
+   "eids": [
+    134,
+    135,
+    194,
+    622,
+    990,
+    2004,
+    2231,
+    6293,
+    6294,
+    6295,
+    6363
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12S",
+   "count": 8,
+   "eids": [
+    2269,
+    2273,
+    2277,
+    2278,
+    2279,
+    4006,
+    4012,
+    6314
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12R",
+   "count": 5,
+   "eids": [
+    1298,
+    2264,
+    3987,
+    3989,
+    3991
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS A146T",
+   "count": 3,
+   "eids": [
+    2206,
+    2943,
+    3858
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Amplification",
+   "count": 3,
+   "eids": [
+    1497,
+    5836,
+    6317
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Q61",
+   "count": 2,
+   "eids": [
+    489,
+    3917
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Q61H",
+   "count": 2,
+   "eids": [
+    3861,
+    3862
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS RS61764370",
+   "count": 2,
+   "eids": [
+    664,
+    872
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "APP::NRG1 Fusion AND KRAS Wildtype",
+   "count": 1,
+   "eids": [
+    7493
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "ATP1B1::NRG1 Fusion AND KRAS Wildtype",
+   "count": 1,
+   "eids": [
+    7492
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND KRAS G12D",
+   "count": 1,
+   "eids": [
+    3957
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND KRAS Mutation",
+   "count": 1,
+   "eids": [
+    6264
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS A146",
+   "count": 1,
+   "eids": [
+    3939
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS A146P",
+   "count": 1,
+   "eids": [
+    2225
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G12 OR KRAS G13D",
+   "count": 1,
+   "eids": [
+    6292
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS G13V",
+   "count": 1,
+   "eids": [
+    6312
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Q22*",
+   "count": 1,
+   "eids": [
+    1131
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Q61K",
+   "count": 1,
+   "eids": [
+    3872
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Q61L",
+   "count": 1,
+   "eids": [
+    3867
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Q61R",
+   "count": 1,
+   "eids": [
+    3870
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KRAS Wildtype",
+   "count": 1,
+   "eids": [
+    8840
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "KRAS G12 OR KRAS G13",
+   "count": 1,
+   "eids": [
+    6296
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "KRAS G13",
+   "count": 1,
+   "eids": [
+    488
+   ],
+   "in_case_context": false
+  }
+ ],
+ "unknowns": [
+  "The case's premise that KRAS G12C inhibitor evidence covers KRAS G13C is not supported by the snapshot: KRAS G12C records were classified as near_match and excluded from the evidence (17 records), so no sotorasib or adagrasib record is presented for this case.",
+  "No exact KRAS G13C record exists in the snapshot; all presented records are category-level (KRAS G13, KRAS G12/G13, KRAS Mutation) and may not apply to this specific variant.",
+  "Several presented records (EID 935, EID 1140, EID 1183, EID 11681, EID 11696) come from a broader disease context than NSCLC."
+ ],
+ "flags": [
+  {
+   "flag": "broader_only",
+   "detail": "predictive"
+  },
+  {
+   "flag": "broader_only",
+   "detail": "prognostic"
+  }
+ ],
+ "records": [
+  {
+   "eid": 35,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 87,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 91,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 134,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 135,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 136,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 145,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 154,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: KRAS G12D, TSC1 Loss-of-function"
+  },
+  {
+   "eid": 194,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 250,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 251,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 305,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 306,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 336,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 337,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 377,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 378,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 487,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 488,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Multiple Myeloma, not NSCLC"
+  },
+  {
+   "eid": 489,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 622,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Adenocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 664,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS RS61764370 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 794,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 795,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 806,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 820,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Ovarian Cancer, not NSCLC"
+  },
+  {
+   "eid": 872,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS RS61764370 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 894,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Endometrial Cancer, not NSCLC"
+  },
+  {
+   "eid": 916,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Carcinoma, not NSCLC"
+  },
+  {
+   "eid": 917,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Carcinoma, not NSCLC"
+  },
+  {
+   "eid": 935,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 937,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 943,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 947,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 987,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 988,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 989,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 990,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Adenocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 991,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 992,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 993,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 997,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 998,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 999,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1001,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1003,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Adenocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 1004,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1131,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q22* is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1139,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1140,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1142,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 1143,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1173,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 1180,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1181,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1182,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1183,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1208,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1215,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1216,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 1217,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 1218,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1219,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pancreatic Cancer, not NSCLC"
+  },
+  {
+   "eid": 1220,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1298,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12R is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1300,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1311,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1326,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1497,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Amplification is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1580,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1596,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Pseudomyxoma Peritonei, not NSCLC"
+  },
+  {
+   "eid": 1642,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Hepatocellular Carcinoma, not NSCLC"
+  },
+  {
+   "eid": 1700,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1702,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1715,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1732,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 1898,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2001,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2004,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 2008,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2009,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2012,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2013,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2014,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2041,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2178,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2183,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2193,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2206,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146T is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2207,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2209,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2212,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 2218,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2219,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2225,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146P is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2231,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 2232,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2236,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2240,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2242,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 2250,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2251,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2252,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2253,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 2257,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 2261,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 2262,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 2263,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 2264,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12R is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2268,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2269,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2273,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2277,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2278,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2279,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2361,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 2385,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 2943,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146T is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 2998,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 3704,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 3710,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3713,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 3715,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 3824,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3858,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146T is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3861,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61H is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3862,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61H is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3867,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61L is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3870,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61R is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3872,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61K is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3878,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3881,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3882,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3889,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3895,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 3917,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Q61 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3924,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3939,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS A146 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3946,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3957,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, KRAS G12D"
+  },
+  {
+   "eid": 3958,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3967,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 3973,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 3987,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12R is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3989,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12R is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 3991,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12R is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 4006,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 4012,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 4052,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Rectum Cancer, not NSCLC"
+  },
+  {
+   "eid": 4429,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 4842,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4862,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4863,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4864,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4866,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 4867,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4868,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4869,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 4996,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4997,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 5345,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 5836,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Amplification is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6264,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E"
+  },
+  {
+   "eid": 6292,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12 is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6293,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6294,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6295,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6296,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6312,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6314,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12S is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6316,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6317,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Amplification is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6319,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12A is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6320,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6322,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G13D is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6323,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12V is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 6363,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 7492,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ATP1B1::NRG1 Fusion, KRAS Wildtype"
+  },
+  {
+   "eid": 7493,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: APP::NRG1 Fusion, KRAS Wildtype"
+  },
+  {
+   "eid": 7572,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 8367,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 8773,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Ovary Serous Adenocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 8840,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS Wildtype is a different alteration from the case's KRAS G13C"
+  },
+  {
+   "eid": 9431,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 11652,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 11681,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 11696,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 12063,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  },
+  {
+   "eid": 12264,
+   "outcome": "near_match",
+   "reason": "does not apply: KRAS G12C was tested negative (G12C)"
+  }
+ ],
+ "text": [
+  "KRAS G13C in Lung Adenocarcinoma",
+  "No exact CIViC record exists for KRAS G13C in lung adenocarcinoma; only broader KRAS G13, KRAS G12/G13 and KRAS Mutation records apply, spanning resistance to EGFR inhibitors (EID 35, EID 2242, EID 2385, EID 3895) and mixed sensitivity/resistance results for MEK- and chemotherapy-based combinations (EID 2998, EID 1220, EID 4867, EID 999).",
+  "No exact prognostic record exists for KRAS G13C; broader KRAS Mutation records report poor outcome in lung adenocarcinoma (EID 1700) and in NSCLC generally (EID 3715).",
+  "For KRAS Mutation with docetaxel plus selumetinib, EID 999 reports SENSITIVITYRESPONSE (level B, direction SUPPORTS) while EID 2998 reports RESISTANCE (level A, direction SUPPORTS).",
+  "For KRAS Mutation with trametinib, EID 1220 reports SENSITIVITYRESPONSE (level B, direction SUPPORTS) while EID 4867 reports SENSITIVITYRESPONSE (level B, direction DOES_NOT_SUPPORT).",
+  "The case's premise that KRAS G12C inhibitor evidence covers KRAS G13C is not supported by the snapshot: KRAS G12C records were classified as near_match and excluded from the evidence (17 records), so no sotorasib or adagrasib record is presented for this case.",
+  "No exact KRAS G13C record exists in the snapshot; all presented records are category-level (KRAS G13, KRAS G12/G13, KRAS Mutation) and may not apply to this specific variant.",
+  "Several presented records (EID 935, EID 1140, EID 1183, EID 11681, EID 11696) come from a broader disease context than NSCLC."
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

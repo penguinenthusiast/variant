@@ -1,0 +1,2 @@
+{"kind": "run", "case_id": "B50-alk-eml4-e20-messy", "model": "deepseek/deepseek-v4.1-flash-1017", "run": 1, "valid": true, "error": null, "tool_calls": 0, "tokens": [0, 0], "cost_usd": 0.0, "latency_ms": 0.5}
+{"step": 0, "kind": "guard", "rule": "unconfirmed_finding", "reported": "EML4 exon 20 :: ALK exon 20 fusion transcript detected by RNA NGS (412 junction-spanning reads); ALK IHC (D5F3) equivocal", "marker": "equivocal"}

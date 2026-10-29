@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a595eb14147e36e6",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"K601E\"}"
+  }
+ ],
+ "prompt_tokens": 2672,
+ "completion_tokens": 291,
+ "cost_usd": 0.00037381,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

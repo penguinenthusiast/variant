@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b6556605bc2cb955",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a7d138240d6d7070",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E2\"}"
+  },
+  {
+   "id": "chatcmpl-tool-ad3755245b300374",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600D\"}"
+  }
+ ],
+ "prompt_tokens": 2930,
+ "completion_tokens": 428,
+ "cost_usd": 0.000276264,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

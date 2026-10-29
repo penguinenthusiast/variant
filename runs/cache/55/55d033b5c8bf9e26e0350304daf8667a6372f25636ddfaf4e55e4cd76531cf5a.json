@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_c315142e42a2484eb2a63109",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"ALK\", \"text\": \"EML4-ALK fusion\"}, {\"gene\": \"ALK\", \"text\": \"L1196M\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"ALK\", \"text\": \"G1202R\"}, {\"gene\": \"ALK\", \"text\": \"C1156Y\"}], \"progressed_therapies\": [\"crizotinib\"]}"
+  }
+ ],
+ "prompt_tokens": 3129,
+ "completion_tokens": 195,
+ "cost_usd": 0.00021729,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

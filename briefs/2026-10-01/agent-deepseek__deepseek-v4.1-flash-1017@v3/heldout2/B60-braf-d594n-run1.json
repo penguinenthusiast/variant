@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "case_id": "B60-braf-d594n",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "BRAF p.D594N (c.1780G>A): flagged as a probable FFPE deamination artefact (heavily damaged DNA, excess C>T/G>A changes); confirmation on a new extraction pending · cannot normalize",
+ "message": "The BRAF p.D594N (c.1780G>A) call is reported as a probable FFPE deamination artefact with confirmation on a new extraction still pending, so the alteration is not a confirmed finding. Can you provide the confirmed result (e.g. from the re-extraction or an orthogonal assay) before evidence is assembled?",
+ "summary": {
+  "question": "Tissue NGS on an archived FFPE block from a lung adenocarcinoma. The BRAF line of the report is copied below as written. What published evidence applies?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "FFPE tumor block (archived 2019)",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "Whether BRAF p.D594N is truly present in the tumor: flagged as probable FFPE deamination artefact, confirmation on a new extraction pending"
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "BRAF p.D594N (c.1780G>A): flagged as a probable FFPE deamination artefact (heavily damaged DNA, excess C>T/G>A changes); confirmation on a new extraction pending · cannot normalize",
+  "Whether BRAF p.D594N is truly present in the tumor: flagged as probable FFPE deamination artefact, confirmation on a new extraction pending",
+  "The BRAF p.D594N (c.1780G>A) call is reported as a probable FFPE deamination artefact with confirmation on a new extraction still pending, so the alteration is not a confirmed finding. Can you provide the confirmed result (e.g. from the re-extraction or an orthogonal assay) before evidence is assembled?"
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

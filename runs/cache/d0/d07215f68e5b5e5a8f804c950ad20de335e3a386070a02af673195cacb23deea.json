@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_55c303c160ee47ddab83d03b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"KRAS\",\"text\":\"G12A\"}"
+  },
+  {
+   "id": "call_14da351274e442df8580d400",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"\"}"
+  }
+ ],
+ "prompt_tokens": 2704,
+ "completion_tokens": 327,
+ "cost_usd": 0.000254448,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

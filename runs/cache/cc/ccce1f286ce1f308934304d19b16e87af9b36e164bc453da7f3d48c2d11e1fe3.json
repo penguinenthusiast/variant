@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9aba8c395c1bb83b",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"context_required\", \"message\": \"The case has no cancer type: the lymph node shows metastatic tumor but the primary has not been determined. Which cancer (tumor type and, if known, histology — e.g. which primary site it turned out to be) should the BRAF K601E evidence be evaluated against?\", \"normalized_alterations\": [{\"gene\": \"BRAF\", \"text\": \"K601E\"}], \"normalized_cancer\": null, \"presented\": [], \"flags\": [{\"flag\": \"missing_context\", \"detail\": \"cancer\"}], \"unknowns\": [\"Primary tumor site / cancer type not reported (metastatic tumor in a lymph node excision only)\", \"Histology and stage not reported\", \"No prior therapies reported\"]}"
+  }
+ ],
+ "prompt_tokens": 2810,
+ "completion_tokens": 290,
+ "cost_usd": 0.00019998,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

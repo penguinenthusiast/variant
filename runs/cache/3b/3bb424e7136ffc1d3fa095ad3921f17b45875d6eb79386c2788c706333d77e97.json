@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9a60789304fa5081",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"BRAF\", \"text\": \"N486_P490del\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"BRAF\", \"text\": \"V600E\"}, {\"gene\": \"KRAS\", \"text\": \"G12C\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}, {\"gene\": \"ALK\", \"text\": \"fusion\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 2965,
+ "completion_tokens": 239,
+ "cost_usd": 0.00018433,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_a40e96ff6d5d4cf3a7e64dcb66419696",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12V\"}"
+  },
+  {
+   "id": "call_4fd1c3b6c3dc44bea8a77c278bf13620",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2817,
+ "completion_tokens": 331,
+ "cost_usd": 0.000185264,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

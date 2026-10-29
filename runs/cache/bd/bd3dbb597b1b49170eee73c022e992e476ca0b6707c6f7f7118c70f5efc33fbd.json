@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a86e9a4a5651fd0f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E/E2/D mutation detected (assay does not distinguish between these)\"}"
+  },
+  {
+   "id": "chatcmpl-tool-8c2ed78836ca426e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2751,
+ "completion_tokens": 468,
+ "cost_usd": 0.000311592,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

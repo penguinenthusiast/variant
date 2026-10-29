@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-84e2684e62e8db47",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4 ex18 :: ALK ex20 fusion transcript\"}"
+  },
+  {
+   "id": "chatcmpl-tool-8aca3e4ac041f20b",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2777,
+ "completion_tokens": 161,
+ "cost_usd": 0.0003743,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

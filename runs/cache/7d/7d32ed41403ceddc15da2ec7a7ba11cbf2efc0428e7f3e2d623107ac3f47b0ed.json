@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the cancer type and the reported fusion.",
+ "tool_calls": [
+  {
+   "id": "call_d8ff743eb39b4c2ea23fba44",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  },
+  {
+   "id": "call_ef89b0be17274cfab1dd0ec8",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"KIF5B-ALK fusion\"}"
+  }
+ ],
+ "prompt_tokens": 2771,
+ "completion_tokens": 173,
+ "cost_usd": 0.000146148,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

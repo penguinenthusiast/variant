@@ -1,0 +1,20 @@
+{
+ "content": "I'll normalize the reported alteration and cancer first, then check scope.",
+ "tool_calls": [
+  {
+   "id": "call_d793f22d8f304c7fb68a2877",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ERBB2\",\"text\":\"p.Y772_A775dup (exon 20 insertion)\"}"
+  },
+  {
+   "id": "call_89d1bd212e57480b9e6a6d9e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2782,
+ "completion_tokens": 241,
+ "cost_usd": 0.00022884,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

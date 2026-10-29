@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "case_id": "B45-braf-v600-cartridge-messy",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "BRAF V600E/E2/D mutation detected (assay does not distinguish between these) · cannot normalize",
+ "message": "The cartridge result \"V600E/E2/D\" names three different BRAF protein changes and states the assay cannot distinguish between them, so it cannot be expressed as a single alteration without guessing — only V600E normalizes (\"BRAF V600E\"); V600E2 and V600D do not normalize as written. Can you provide a result for one specific BRAF change (e.g. V600E alone, confirmed by a second method), or confirm that the evidence should be restricted to the V600E reading?",
+ "summary": {
+  "question": "A rapid PCR cartridge test on a lung adenocarcinoma block gave the BRAF result below; there is no tissue left for sequencing. What published evidence applies to this result?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "FFPE tumor block",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "Which BRAF protein change (V600E, V600E2 or V600D) the assay actually reflects — unresolved by the reported result",
+  "Whether the negative EGFR L858R, EGFR exon 19 deletion and KRAS G12C findings would be matched once the BRAF alteration is clarified (no case matching was run)"
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "BRAF V600E/E2/D mutation detected (assay does not distinguish between these) · cannot normalize",
+  "Which BRAF protein change (V600E, V600E2 or V600D) the assay actually reflects — unresolved by the reported result",
+  "Whether the negative EGFR L858R, EGFR exon 19 deletion and KRAS G12C findings would be matched once the BRAF alteration is clarified (no case matching was run)",
+  "The cartridge result \"V600E/E2/D\" names three different BRAF protein changes and states the assay cannot distinguish between them, so it cannot be expressed as a single alteration without guessing — only V600E normalizes (\"BRAF V600E\"); V600E2 and V600D do not normalize as written. Can you provide a result for one specific BRAF change (e.g. V600E alone, confirmed by a second method), or confirm that the evidence should be restricted to the V600E reading?"
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

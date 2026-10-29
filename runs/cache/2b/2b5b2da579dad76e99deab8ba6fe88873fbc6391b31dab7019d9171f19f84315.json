@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_e40b4fcf42b54404ba76a604",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"small cell lung carcinoma (transformed from EGFR-mutant lung adenocarcinoma)\"}"
+  },
+  {
+   "id": "call_3aa0ecd3c9b14d389e917dba",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"exon 19 deletion\"}"
+  }
+ ],
+ "prompt_tokens": 2782,
+ "completion_tokens": 284,
+ "cost_usd": 0.000237528,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_7d962c44045c478481b5874e",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"small cell lung carcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 3020,
+ "completion_tokens": 259,
+ "cost_usd": 0.000262368,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

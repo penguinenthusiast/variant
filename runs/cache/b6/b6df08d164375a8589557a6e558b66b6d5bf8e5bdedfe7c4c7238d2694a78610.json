@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_409681d407724bf0913c4a5681d736a7",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"G12V: inconclusive, called in 1 of 2 replicate libraries; repeat draw requested\"}"
+  }
+ ],
+ "prompt_tokens": 2817,
+ "completion_tokens": 290,
+ "cost_usd": 0.000164764,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

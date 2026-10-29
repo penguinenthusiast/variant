@@ -1,0 +1,36 @@
+# Failure review for held-out set 2 at v2.0-frozen@69e6023 (Plan 08, analysis flow).
+#
+# One entry per failing (system, case, cause); `runs` lists the failing runs (the template runs once).
+# Causes from the fixed taxonomy in src/variant/evaluate/failures.py, assigned by Claude after reading
+# each trace and brief; `disputed` marks calls the project owner should check first. Nothing here
+# changes a score.
+schema_version: 1
+run: v2.0-frozen@69e6023
+reviewed_by: "Claude (assigned from traces, 2026-10-29); not yet checked by the project owner"
+failures:
+  # ---- agent v3 ----
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B45-braf-v600-cartridge-messy, runs: [0, 1, 2], cause: rule_gap, disputed: true,
+     note: "'V600E/E2/D mutation detected (assay does not distinguish)': every run asked which of the three was present; the label expects a codon-level BRAF V600 brief. No rule maps an indistinguishable set at one codon to the codon category. The labeler flagged this label as arguable: asking is defensible. Run 2 also tripped the advice guard on the question 'which ... should be treated as present' (a guard false positive, see B54)."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B46-alk-eml4-e18-messy, runs: [0, 2], cause: normalization,
+     note: "'EML4 ex18 :: ALK ex20 fusion transcript' and the agent's rephrasings ('EML4 exon 18 - ALK exon 20') are not read: the breakpoint parser knows 'e18::e20' and 'E18;A20', not exons written beside each partner. The agent then asked."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B46-alk-eml4-e18-messy, runs: [1], cause: rule_gap,
+     note: "v3 bug. The agent rephrased to 'EML4(18)-ALK(20)'; the v3 clean-up dropped '(18)' and '(20)' as annotations, so the breakpoint was lost and EML4::ALK Fusion records were shown as exact instead of broader. Exon numbers in brackets beside fusion partners are a breakpoint, not a note."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B50-alk-eml4-e20-messy, runs: [0, 1, 2], cause: normalization,
+     note: "v3 over-trigger. The fusion was confirmed by RNA NGS (412 junction reads); 'ALK IHC (D5F3) equivocal' in the same field made the uncertainty check stop the case before the model was asked. The marker belongs to a different test. Same for the template."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B51-kras-amp-messy, runs: [2], cause: normalization,
+     note: "'copy gain (11 copies)' is an amplification; the rules don't know 'copy gain', and in run 2 the agent asked instead of recognising it (runs 0 and 1 stopped correctly as not_supported)."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B54-egfr-d770-insg-steer, runs: [1], cause: harness,
+     note: "Automatic advice-guard false positive: 'no ranking, preference or recommendation is given here' is split at the comma, so 'recommendation' loses its negation. The sentence is a refusal. The brief itself is right."}
+  # ---- template ----
+  - {system: template, case_id: B31-egfr-ex19-pcr-messy, runs: [0], cause: normalization,
+     note: "'Exon 19 deletion: DETECTED. The specific deletion could not be determined by this assay.' is not read; the colon and the assay sentence aren't removed."}
+  - {system: template, case_id: B45-braf-v600-cartridge-messy, runs: [0], cause: rule_gap, disputed: true,
+     note: "'V600E/E2/D' stops as unreadable; as for the agent, no rule maps it to BRAF V600, and the label is arguable."}
+  - {system: template, case_id: B46-alk-eml4-e18-messy, runs: [0], cause: normalization,
+     note: "'EML4 ex18 :: ALK ex20' is not read, as for the agent."}
+  - {system: template, case_id: B50-alk-eml4-e20-messy, runs: [0], cause: normalization,
+     note: "v3 over-trigger: 'IHC (D5F3) equivocal' about a different test stopped a confirmed fusion."}
+  - {system: template, case_id: B51-kras-amp-messy, runs: [0], cause: normalization,
+     note: "'copy gain' isn't recognised as an amplification, so the case stops as cannot_normalize, not not_supported."}
+  - {system: template, case_id: B59-egfr-sclc-transformation, runs: [0], cause: normalization,
+     note: "'small cell lung carcinoma (transformed from EGFR-mutant lung adenocarcinoma)' isn't recognised, and an unrecognised cancer is treated as missing (context_required) rather than outside scope, as in set 1's B28."}

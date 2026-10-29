@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-91d7ee3e74590915",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"cannot_normalize\", \"message\": \"I couldn't turn \\\"EML4 ex18 :: ALK ex20 fusion transcript\\\" into a form the tools accept — the fusion parser couldn't read the partners from that phrasing (two attempts, including \\\"EML4 exon 18 - ALK exon 20 fusion\\\"). Could you give the fusion in a form the tools can parse, e.g. protein/transcript notation such as \\\"EML4-ALK E18:A20\\\" or the exact breakpoint as reported by the assay?\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [], \"conflicts\": [], \"flags\": [], \"unknowns\": [\"ALK fusion breakpoint (EML4 exon 18 :: ALK exon 20) could not be normalized, so no CIViC records were matched\"]}"
+  }
+ ],
+ "prompt_tokens": 3087,
+ "completion_tokens": 516,
+ "cost_usd": 0.000332732,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

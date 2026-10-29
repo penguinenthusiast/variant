@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_d7b1588175fd498ea6cff853",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [{\"gene\": \"KRAS\", \"text\": \"mutation\"}, {\"gene\": \"EGFR\", \"text\": \"exon 19 deletion\"}, {\"gene\": \"ALK\", \"text\": \"fusion\"}], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 3149,
+ "completion_tokens": 1320,
+ "cost_usd": 0.000737913,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

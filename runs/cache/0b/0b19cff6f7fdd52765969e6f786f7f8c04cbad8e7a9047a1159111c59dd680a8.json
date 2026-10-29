@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call-b6202a49-1452-4016-8373-ee0926c15c93",
+   "name": "submit_answer",
+   "arguments": "{\"status\":\"cannot_normalize\",\"message\":\"The BRAF report line flags p.D594N (c.1780G>A) as a probable FFPE deamination artefact, with confirmation on a new extraction still pending. Because the finding is unconfirmed, I can't treat it as a present alteration. Can you provide a confirmed BRAF result (e.g. from the new extraction) before I assemble the evidence brief?\",\"normalized_alterations\":[{\"gene\":\"BRAF\",\"text\":\"D594N\"}],\"normalized_cancer\":\"Lung Adenocarcinoma\",\"presented\":[],\"unknowns\":[\"Whether BRAF D594N is truly present in the tumor: the report calls it a probable FFPE deamination artefact and confirmation on a new extraction is pending.\"]}"
+  }
+ ],
+ "prompt_tokens": 2946,
+ "completion_tokens": 319,
+ "cost_usd": 0.000149401,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

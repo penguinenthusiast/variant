@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_4320d4b4fe2f4608952d3d14",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"amplification\"}"
+  }
+ ],
+ "prompt_tokens": 3044,
+ "completion_tokens": 571,
+ "cost_usd": 0.000349833,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

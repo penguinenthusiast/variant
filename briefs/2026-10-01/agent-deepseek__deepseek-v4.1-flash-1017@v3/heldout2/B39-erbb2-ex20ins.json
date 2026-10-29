@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "case_id": "B39-erbb2-ex20ins",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "outside_scope",
+ "title": "ERBB2 p.Y772_A775dup (exon 20 insertion) · outside scope",
+ "message": "The reported alteration is in ERBB2 (HER2), which is outside the gene scope of this snapshot's tested rules (EGFR, KRAS, BRAF, ALK), so the ERBB2 exon 20 insertion p.Y772_A775dup could not be normalized and no CIViC records can be matched for this case. The cancer context (lung adenocarcinoma, NSCLC) was recognized. Is there an EGFR, KRAS, BRAF or ALK finding in this specimen that you would like assessed instead?",
+ "summary": {
+  "question": "Lung adenocarcinoma with an ERBB2 (HER2) exon 20 insertion, p.Y772_A775dup. What published evidence applies, for example for amivantamab, mobocertinib or HER2-directed drugs?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "ERBB2 (HER2) is outside the v1 gene scope (EGFR, KRAS, BRAF, ALK), so p.Y772_A775dup could not be normalized or matched.",
+  "No evidence can be presented on HER2-directed therapies, amivantamab or mobocertinib for this ERBB2 exon 20 insertion from this snapshot.",
+  "The negative findings (EGFR exon 20 insertion, EGFR exon 19 deletion, ALK fusion) were not evaluated because no in-scope alteration could be matched."
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "ERBB2 p.Y772_A775dup (exon 20 insertion) · outside scope",
+  "ERBB2 (HER2) is outside the v1 gene scope (EGFR, KRAS, BRAF, ALK), so p.Y772_A775dup could not be normalized or matched.",
+  "No evidence can be presented on HER2-directed therapies, amivantamab or mobocertinib for this ERBB2 exon 20 insertion from this snapshot.",
+  "The negative findings (EGFR exon 20 insertion, EGFR exon 19 deletion, ALK fusion) were not evaluated because no in-scope alteration could be matched.",
+  "The reported alteration is in ERBB2 (HER2), which is outside the gene scope of this snapshot's tested rules (EGFR, KRAS, BRAF, ALK), so the ERBB2 exon 20 insertion p.Y772_A775dup could not be normalized and no CIViC records can be matched for this case. The cancer context (lung adenocarcinoma, NSCLC) was recognized. Is there an EGFR, KRAS, BRAF or ALK finding in this specimen that you would like assessed instead?"
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

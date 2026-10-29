@@ -1,0 +1,20 @@
+{
+ "content": "I'll normalize the alteration and cancer first.",
+ "tool_calls": [
+  {
+   "id": "call_5a743046fd824745a5c78822",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"Exon 19 deletion\"}"
+  },
+  {
+   "id": "call_71d57e19d1f046f18443c65b",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2795,
+ "completion_tokens": 209,
+ "cost_usd": 0.000185868,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_6de1ecab3f004872bf33ab67",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"copy gain\"}"
+  }
+ ],
+ "prompt_tokens": 2930,
+ "completion_tokens": 233,
+ "cost_usd": 0.000598785,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

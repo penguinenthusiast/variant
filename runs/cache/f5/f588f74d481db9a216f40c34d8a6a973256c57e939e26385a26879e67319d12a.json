@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the reported alteration and the cancer context.",
+ "tool_calls": [
+  {
+   "id": "call_76f5d2e69b6b4d42a65f9e1b",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ERBB2\",\"text\":\"p.Y772_A775dup\"}"
+  },
+  {
+   "id": "call_477c0a7294c74858aeb1de6b",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2782,
+ "completion_tokens": 447,
+ "cost_usd": 0.000354888,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

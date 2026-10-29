@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-b43a2b5a0c121b73",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"K601E\"}"
+  },
+  {
+   "id": "chatcmpl-tool-9463b386e73c3e90",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"\"}"
+  }
+ ],
+ "prompt_tokens": 2672,
+ "completion_tokens": 246,
+ "cost_usd": 0.00016474,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

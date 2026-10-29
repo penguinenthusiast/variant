@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-aec8e4d4f36951a0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"NPM1-ALK fusion\"}"
+  },
+  {
+   "id": "chatcmpl-tool-b8e74a97af7588d8",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"\"}"
+  }
+ ],
+ "prompt_tokens": 2671,
+ "completion_tokens": 270,
+ "cost_usd": 0.00017786,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-8dad3513f723a7d6",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E/E2/D\"}"
+  },
+  {
+   "id": "chatcmpl-tool-84903e6b170a2155",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2751,
+ "completion_tokens": 374,
+ "cost_usd": 0.000232244,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_a95af9aa2df74b09af2136df",
+   "name": "submit_answer",
+   "arguments": "{\"status\":\"outside_scope\",\"message\":\"The reported alteration is in ERBB2 (HER2) (p.Y772_A775dup, exon 20 insertion), which is outside the gene set this Variant snapshot covers (EGFR, KRAS, BRAF, ALK). No evidence brief can be assembled for this case. Was an alteration in one of those four genes also found, or should this case be handled outside Variant?\",\"normalized_alterations\":[],\"normalized_cancer\":\"Lung Adenocarcinoma\",\"presented\":[],\"flags\":[],\"unknowns\":[\"CIViC records for ERBB2 exon 20 insertions are outside this snapshot's scope, so nothing is reported on amivantamab, mobocertinib or HER2-directed therapies.\"],\"predictive\":null,\"prognostic\":null,\"conflicts\":[]}"
+  }
+ ],
+ "prompt_tokens": 2966,
+ "completion_tokens": 516,
+ "cost_usd": 0.000437688,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

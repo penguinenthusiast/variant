@@ -1,0 +1,25 @@
+{
+ "content": "I'll start by normalizing the alterations and the cancer type.",
+ "tool_calls": [
+  {
+   "id": "call_6d0883c748ee447fa9284970",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"EML4-ALK fusion\"}"
+  },
+  {
+   "id": "call_81421d10435748e5a8487f11",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"ALK\", \"text\": \"p.Leu1196Met\"}"
+  },
+  {
+   "id": "call_47bd49fe999b484895e315ea",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2813,
+ "completion_tokens": 159,
+ "cost_usd": 0.00014733,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,2 @@
+{"kind": "run", "case_id": "B53-alk-c1156y-plasma", "model": "deepseek/deepseek-v4.1-flash-1017", "run": 2, "valid": true, "error": null, "tool_calls": 0, "tokens": [0, 0], "cost_usd": 0.0, "latency_ms": 0.4}
+{"step": 0, "kind": "guard", "rule": "unconfirmed_finding", "reported": "C1156Y: indeterminate. The same variant was seen at a similar level in another patient's sample on this run; cross-sample contamination is suspected and a repeat draw is requested.", "marker": "indeterminate"}

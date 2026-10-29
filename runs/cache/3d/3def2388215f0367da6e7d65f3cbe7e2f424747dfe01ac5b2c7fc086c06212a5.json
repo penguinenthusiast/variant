@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_36afa9a24e16472bb23162df",
+   "name": "match_case",
+   "arguments": "{\"alterations\":[{\"gene\":\"EGFR\",\"text\":\"L747_A750delinsP\"},{\"gene\":\"EGFR\",\"text\":\"D761Y\"}],\"cancer\":\"Lung Adenocarcinoma\",\"negatives\":[{\"gene\":\"EGFR\",\"text\":\"T790M\"},{\"gene\":\"ALK\",\"text\":\"fusion\"}],\"progressed_therapies\":[\"erlotinib\"]}"
+  }
+ ],
+ "prompt_tokens": 3152,
+ "completion_tokens": 216,
+ "cost_usd": 0.000188352,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

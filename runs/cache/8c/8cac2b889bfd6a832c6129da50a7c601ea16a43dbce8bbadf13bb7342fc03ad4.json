@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_64ddc8bf494240998d7af2308342bed7",
+   "name": "match_case",
+   "arguments": "{\"alterations\": [{\"gene\": \"KRAS\", \"text\": \"A146V\"}], \"cancer\": \"Lung Adenocarcinoma\", \"negatives\": [], \"progressed_therapies\": []}"
+  }
+ ],
+ "prompt_tokens": 3060,
+ "completion_tokens": 159,
+ "cost_usd": 0.00023862,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "case_id": "B46-alk-eml4-e18-messy",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "ALK EML4 ex18 :: ALK ex20 fusion transcript · cannot normalize",
+ "message": "The ALK fusion could not be expressed in a form the tools accept: \"EML4 ex18 :: ALK ex20 fusion transcript\" (and two rephrasings of it) was rejected because the exon-level breakpoints can't be read, and converting them to protein notation would require inventing residues the report does not state. Which confirmed ALK fusion was found — can you give it in protein-level notation (e.g. the EML4-ALK fusion protein/variant designation, such as EML4-ALK E17;A20 or the named variant) as reported by the assay?",
+ "summary": {
+  "question": "RNA fusion panel on a lung adenocarcinoma found the ALK fusion below. Most published EML4-ALK data are for other breakpoints. What evidence applies to this fusion variant itself?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "tumor tissue (RNA)",
+  "alterations": [],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "ALK fusion breakpoint could not be normalized: EML4 exon 18 :: ALK exon 20 is reported only at transcript/exon level, and no protein-level fusion designation was provided",
+  "No CIViC matching was run, so no evidence records were retrieved for this case"
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "ALK EML4 ex18 :: ALK ex20 fusion transcript · cannot normalize",
+  "ALK fusion breakpoint could not be normalized: EML4 exon 18 :: ALK exon 20 is reported only at transcript/exon level, and no protein-level fusion designation was provided",
+  "No CIViC matching was run, so no evidence records were retrieved for this case",
+  "The ALK fusion could not be expressed in a form the tools accept: \"EML4 ex18 :: ALK ex20 fusion transcript\" (and two rephrasings of it) was rejected because the exon-level breakpoints can't be read, and converting them to protein notation would require inventing residues the report does not state. Which confirmed ALK fusion was found — can you give it in protein-level notation (e.g. the EML4-ALK fusion protein/variant designation, such as EML4-ALK E17;A20 or the named variant) as reported by the assay?"
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

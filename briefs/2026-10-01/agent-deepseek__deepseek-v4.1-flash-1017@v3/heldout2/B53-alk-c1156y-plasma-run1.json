@@ -1,0 +1,53 @@
+{
+ "schema_version": 1,
+ "case_id": "B53-alk-c1156y-plasma",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "EML4::ALK Fusion · cannot normalize",
+ "message": "\"C1156Y: indeterminate. The same variant was seen at a similar level in another patient's sample on this run; cross-sample contamination is suspected and a repeat draw is requested.\" is marked as unconfirmed ('indeterminate'); give a confirmed result before matching",
+ "summary": {
+  "question": "EML4-ALK positive lung adenocarcinoma, now progressing on crizotinib. The ALK lines of the plasma NGS report are copied below as written. What published evidence applies, and how strong is it?",
+  "cancer": "lung adenocarcinoma",
+  "disease": null,
+  "stage": "IV",
+  "specimen": "plasma ctDNA",
+  "alterations": [
+   {
+    "gene": "ALK",
+    "reported": "EML4-ALK fusion (known from diagnostic tissue)",
+    "canonical": "EML4::ALK Fusion",
+    "civic_variant_id": 5,
+    "containing": [
+     "v::ALK Fusion"
+    ]
+   }
+  ],
+  "progressed_therapies": [
+   "crizotinib"
+  ]
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [],
+ "unknowns": [
+  "No brief was produced: \"C1156Y: indeterminate. The same variant was seen at a similar level in another patient's sample on this run; cross-sample contamination is suspected and a repeat draw is requested.\" is marked as unconfirmed ('indeterminate'); give a confirmed result before matching."
+ ],
+ "flags": [],
+ "records": [],
+ "text": [
+  "No brief was produced: \"C1156Y: indeterminate. The same variant was seen at a similar level in another patient's sample on this run; cross-sample contamination is suspected and a repeat draw is requested.\" is marked as unconfirmed ('indeterminate'); give a confirmed result before matching."
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

@@ -1,0 +1,2123 @@
+{
+ "schema_version": 1,
+ "case_id": "B45-braf-v600-cartridge-messy",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "cannot_normalize",
+ "title": "BRAF V600D · cannot normalize",
+ "message": "The BRAF result could not be broken into alterations I can match without guessing: \"V600E\" and \"V600D\" normalize, but \"V600E2\" is not a protein change the parser recognizes, and the assay is reported as not distinguishing among V600E, V600E2 and V600D. Because the doubt about which variant is present is part of the finding and there is no tissue left for sequencing, I have not presented any evidence. Could you confirm which BRAF alteration should be treated as present — a specific V600 substitution, or a report that resolves the cartridge ambiguity — so I can match the correct records?",
+ "summary": {
+  "question": "A rapid PCR cartridge test on a lung adenocarcinoma block gave the BRAF result below; there is no tissue left for sequencing. What published evidence applies to this result?",
+  "cancer": "lung adenocarcinoma",
+  "disease": "Lung Adenocarcinoma",
+  "stage": "IV",
+  "specimen": "FFPE tumor block",
+  "alterations": [
+   {
+    "gene": "BRAF",
+    "reported": "V600D",
+    "canonical": "BRAF V600D",
+    "civic_variant_id": 11,
+    "containing": [
+     "BRAF V600",
+     "BRAF Exon 15 Mutation",
+     "BRAF Mutation"
+    ]
+   }
+  ],
+  "progressed_therapies": []
+ },
+ "predictive": null,
+ "prognostic": null,
+ "therapy_rows": [],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600E",
+   "count": 90,
+   "eids": [
+    82,
+    86,
+    89,
+    95,
+    96,
+    97,
+    98,
+    99,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    126,
+    463,
+    656,
+    757,
+    816,
+    994,
+    1005,
+    1141,
+    1398,
+    1405,
+    1406,
+    1408,
+    1409,
+    1413,
+    1414,
+    1421,
+    1428,
+    1430,
+    1552,
+    1579,
+    1589,
+    1591,
+    1698,
+    1699,
+    1749,
+    1902,
+    2115,
+    2116,
+    2117,
+    2118,
+    2121,
+    2135,
+    2137,
+    2362,
+    2503,
+    3017,
+    3739,
+    3750,
+    3755,
+    3757,
+    3758,
+    3777,
+    3787,
+    3827,
+    5902,
+    5903,
+    5904,
+    5906,
+    5958,
+    5959,
+    5960,
+    5961,
+    5962,
+    6045,
+    6123,
+    6124,
+    6178,
+    6938,
+    6940,
+    6975,
+    7156,
+    7157,
+    7191,
+    7260,
+    7264,
+    7583,
+    7612,
+    8506,
+    8507,
+    9018,
+    9170,
+    9851,
+    11672,
+    11770,
+    12161,
+    12162
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G596C",
+   "count": 1,
+   "eids": [
+    1738
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "BRAF V600",
+   "count": 21,
+   "eids": [
+    88,
+    1000,
+    1407,
+    1411,
+    1415,
+    1422,
+    1575,
+    1576,
+    1598,
+    1750,
+    5905,
+    6044,
+    6046,
+    6047,
+    6180,
+    6937,
+    6966,
+    7287,
+    7355,
+    11238,
+    12769
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "BRAF Mutation",
+   "count": 11,
+   "eids": [
+    1404,
+    1704,
+    2187,
+    6302,
+    6303,
+    6304,
+    6305,
+    6306,
+    6307,
+    7158,
+    7159
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600K",
+   "count": 10,
+   "eids": [
+    1399,
+    1400,
+    2505,
+    2506,
+    4180,
+    4181,
+    6179,
+    6939,
+    6941,
+    6965
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KIAA1549::BRAF Fusion",
+   "count": 9,
+   "eids": [
+    1571,
+    1664,
+    7193,
+    7199,
+    7200,
+    7312,
+    7402,
+    8943,
+    8944
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF D594G",
+   "count": 8,
+   "eids": [
+    1551,
+    1553,
+    1554,
+    2201,
+    4472,
+    6001,
+    6002,
+    7556
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "BRAF V600D",
+   "count": 5,
+   "eids": [
+    94,
+    4488,
+    4489,
+    7616,
+    7629
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G466V",
+   "count": 4,
+   "eids": [
+    5968,
+    7552,
+    7553,
+    7554
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "AGK::BRAF Fusion",
+   "count": 3,
+   "eids": [
+    723,
+    724,
+    13151
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L597Q",
+   "count": 3,
+   "eids": [
+    1461,
+    4905,
+    5971
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF D594K",
+   "count": 2,
+   "eids": [
+    6402,
+    6403
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G469E",
+   "count": 2,
+   "eids": [
+    6003,
+    6004
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G596R",
+   "count": 2,
+   "eids": [
+    4729,
+    5969
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L505H",
+   "count": 2,
+   "eids": [
+    1668,
+    1669
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L597R",
+   "count": 2,
+   "eids": [
+    728,
+    1458
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L597S",
+   "count": 2,
+   "eids": [
+    1459,
+    1460
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF Non-V600",
+   "count": 2,
+   "eids": [
+    3046,
+    7855
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600E OR BRAF V600K",
+   "count": 2,
+   "eids": [
+    93,
+    1410
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF intron 10 rearrangement",
+   "count": 2,
+   "eids": [
+    5974,
+    6400
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF intron 9 rearrangement",
+   "count": 2,
+   "eids": [
+    5973,
+    6401
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "PAPSS1::BRAF Fusion",
+   "count": 2,
+   "eids": [
+    725,
+    726
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "TRIM24::BRAF Fusion",
+   "count": 2,
+   "eids": [
+    727,
+    1416
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "BRAF Exon 15 Mutation",
+   "count": 2,
+   "eids": [
+    4121,
+    4605
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "AKT1 E17K AND BRAF V600E",
+   "count": 1,
+   "eids": [
+    707
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF Amplification AND ( BRAF V600E OR BRAF V600K )",
+   "count": 1,
+   "eids": [
+    6262
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600 AND BRAF Amplification",
+   "count": 1,
+   "eids": [
+    7677
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600 AND PTEN Underexpression",
+   "count": 1,
+   "eids": [
+    6271
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND ARAF S490T",
+   "count": 1,
+   "eids": [
+    1905
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND BRAF Amplification",
+   "count": 1,
+   "eids": [
+    92
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND BRAF V600M",
+   "count": 1,
+   "eids": [
+    73
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND EZH2 Y646F",
+   "count": 1,
+   "eids": [
+    6952
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND GNAS R201C",
+   "count": 1,
+   "eids": [
+    1906
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND KRAS G12D",
+   "count": 1,
+   "eids": [
+    3957
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND KRAS Mutation",
+   "count": 1,
+   "eids": [
+    6264
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND MSI High",
+   "count": 1,
+   "eids": [
+    1940
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND MSI Low",
+   "count": 1,
+   "eids": [
+    12072
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND NF1 Loss",
+   "count": 1,
+   "eids": [
+    90
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND NRAS Mutation",
+   "count": 1,
+   "eids": [
+    6263
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND PIK3CA Overexpression",
+   "count": 1,
+   "eids": [
+    6275
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND PIK3R2 N561D",
+   "count": 1,
+   "eids": [
+    4783
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600E AND PTEN Loss",
+   "count": 1,
+   "eids": [
+    708
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "BRAF V600K AND PREX2 R172I",
+   "count": 1,
+   "eids": [
+    6268
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "AGAP3::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    13150
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF A598V",
+   "count": 1,
+   "eids": [
+    7635
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF Amplification",
+   "count": 1,
+   "eids": [
+    2929
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF D594A",
+   "count": 1,
+   "eids": [
+    1454
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF D594V",
+   "count": 1,
+   "eids": [
+    1456
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G464V",
+   "count": 1,
+   "eids": [
+    5964
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G469",
+   "count": 1,
+   "eids": [
+    7634
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G469A",
+   "count": 1,
+   "eids": [
+    5965
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G496A",
+   "count": 1,
+   "eids": [
+    5966
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF G606E",
+   "count": 1,
+   "eids": [
+    5970
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF K483M",
+   "count": 1,
+   "eids": [
+    1457
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF K601E",
+   "count": 1,
+   "eids": [
+    1462
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L485_P490del",
+   "count": 1,
+   "eids": [
+    1267
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L525R",
+   "count": 1,
+   "eids": [
+    7560
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF L597V",
+   "count": 1,
+   "eids": [
+    1463
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF N486_P490del",
+   "count": 1,
+   "eids": [
+    7730
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF N581S",
+   "count": 1,
+   "eids": [
+    5967
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF P731T",
+   "count": 1,
+   "eids": [
+    5972
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF T599dup",
+   "count": 1,
+   "eids": [
+    9789
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600E OR BRAF K601E",
+   "count": 1,
+   "eids": [
+    11670
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600E OR KIAA1549::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    12016
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Inactivating Mutation",
+   "count": 1,
+   "eids": [
+    11696
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600E OR NRAS Mutation OR HRAS Mutation OR KRAS Mutation OR NF1 Mutation",
+   "count": 1,
+   "eids": [
+    11681
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF V600_K601>E",
+   "count": 1,
+   "eids": [
+    7630
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF Wildtype",
+   "count": 1,
+   "eids": [
+    995
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "BRAF::CUL1 Fusion",
+   "count": 1,
+   "eids": [
+    1662
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "CUX1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    5977
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "MACF1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    5975
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "NRF1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    7763
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "PPFIBP2::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    1570
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ZKSCAN1::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    1663
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "BRAF V600 OR v::BRAF Fusion",
+   "count": 1,
+   "eids": [
+    12028
+   ],
+   "in_case_context": false
+  }
+ ],
+ "unknowns": [
+  "Which BRAF variant is actually present: the cartridge readout reports V600E/E2/D without resolving among them.",
+  "The component reported as 'V600E2' could not be normalized to a protein change, so no matching was performed for it.",
+  "No evidence records were retrieved or presented, since the alteration set is unresolved."
+ ],
+ "flags": [],
+ "records": [
+  {
+   "eid": 73,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, BRAF V600M"
+  },
+  {
+   "eid": 82,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 86,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 88,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 89,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 90,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, NF1 Loss"
+  },
+  {
+   "eid": 92,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, BRAF Amplification"
+  },
+  {
+   "eid": 93,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 94,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 95,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 96,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 97,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 98,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 99,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 102,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 103,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 104,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 105,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 106,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 107,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 126,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 463,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 656,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 707,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: AKT1 E17K, BRAF V600E"
+  },
+  {
+   "eid": 708,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, PTEN Loss"
+  },
+  {
+   "eid": 723,
+   "outcome": "near_match",
+   "reason": "does not apply: AGK::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 724,
+   "outcome": "near_match",
+   "reason": "does not apply: AGK::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 725,
+   "outcome": "near_match",
+   "reason": "does not apply: PAPSS1::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 726,
+   "outcome": "near_match",
+   "reason": "does not apply: PAPSS1::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 727,
+   "outcome": "near_match",
+   "reason": "does not apply: TRIM24::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 728,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597R is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 757,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 816,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 936,
+   "outcome": "broader_alteration",
+   "reason": "BRAF Mutation is a broader group that includes BRAF V600D"
+  },
+  {
+   "eid": 994,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 995,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF Wildtype is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1000,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 1005,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1141,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1267,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L485_P490del is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1398,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1399,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1400,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1404,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1405,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1406,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1407,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 1408,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1409,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1410,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1411,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Skin Melanoma, not NSCLC"
+  },
+  {
+   "eid": 1413,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1414,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1415,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1416,
+   "outcome": "near_match",
+   "reason": "does not apply: TRIM24::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1421,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1422,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 1428,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1430,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1454,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594A is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1456,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1457,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF K483M is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1458,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597R is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1459,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597S is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1460,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597S is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1461,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597Q is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1462,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF K601E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1463,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1551,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1552,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1553,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1554,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1570,
+   "outcome": "near_match",
+   "reason": "does not apply: PPFIBP2::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1571,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1574,
+   "outcome": "broader_alteration",
+   "reason": "BRAF V600 is a broader group that includes BRAF V600D"
+  },
+  {
+   "eid": 1575,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Langerhans-cell Histiocytosis, not NSCLC"
+  },
+  {
+   "eid": 1576,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1579,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1589,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1591,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1598,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1662,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF::CUL1 Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1663,
+   "outcome": "near_match",
+   "reason": "does not apply: ZKSCAN1::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1664,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1668,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L505H is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1669,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L505H is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1698,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1699,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1704,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 1738,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G596C is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1749,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1750,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 1902,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 1905,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, ARAF S490T"
+  },
+  {
+   "eid": 1906,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, GNAS R201C"
+  },
+  {
+   "eid": 1940,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, MSI High"
+  },
+  {
+   "eid": 2115,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2116,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2117,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2118,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2121,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2135,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2137,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2187,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 2201,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2362,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2503,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2505,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2506,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 2929,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF Amplification is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3017,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3046,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF Non-V600 is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3739,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3750,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3755,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3757,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3758,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3777,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3787,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3827,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 3957,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, KRAS G12D"
+  },
+  {
+   "eid": 4121,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Gastrointestinal Stromal Tumor, not NSCLC"
+  },
+  {
+   "eid": 4180,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 4181,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 4472,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 4488,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 4489,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 4605,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Gastrointestinal Stromal Tumor, not NSCLC"
+  },
+  {
+   "eid": 4729,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G596R is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 4783,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, PIK3R2 N561D"
+  },
+  {
+   "eid": 4905,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597Q is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5902,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5903,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5904,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5905,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Cholangiocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 5906,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5958,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5959,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5960,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5961,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5962,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5964,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G464V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5965,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G469A is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5966,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G496A is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5967,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF N581S is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5968,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G466V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5969,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G596R is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5970,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G606E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5971,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L597Q is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5972,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF P731T is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5973,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF intron 9 rearrangement is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5974,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF intron 10 rearrangement is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5975,
+   "outcome": "near_match",
+   "reason": "does not apply: MACF1::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 5977,
+   "outcome": "near_match",
+   "reason": "does not apply: CUX1::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6001,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6002,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6003,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G469E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6004,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G469E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6044,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 6045,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6046,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6047,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6123,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6124,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6178,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6179,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6180,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 6262,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF Amplification, BRAF V600E"
+  },
+  {
+   "eid": 6263,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, NRAS Mutation"
+  },
+  {
+   "eid": 6264,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, KRAS Mutation"
+  },
+  {
+   "eid": 6268,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600K, PREX2 R172I"
+  },
+  {
+   "eid": 6271,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: PTEN Underexpression"
+  },
+  {
+   "eid": 6275,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, PIK3CA Overexpression"
+  },
+  {
+   "eid": 6302,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6303,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6304,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6305,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6306,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6307,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 6400,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF intron 10 rearrangement is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6401,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF intron 9 rearrangement is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6402,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6403,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6937,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 6938,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6939,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6940,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6941,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6952,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, EZH2 Y646F"
+  },
+  {
+   "eid": 6965,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600K is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 6966,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 6975,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7156,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7157,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7158,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 7159,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 7191,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7193,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7199,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7200,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7260,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7264,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7287,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 7312,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7355,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Cancer, not NSCLC"
+  },
+  {
+   "eid": 7402,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7552,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G466V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7553,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G466V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7554,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G466V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7556,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF D594G is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7560,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF L525R is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7583,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7612,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7616,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 7629,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 7630,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600_K601>E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7634,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF G469 is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7635,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF A598V is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7677,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF Amplification"
+  },
+  {
+   "eid": 7730,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF N486_P490del is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7763,
+   "outcome": "near_match",
+   "reason": "does not apply: NRF1::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 7855,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF Non-V600 is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 8506,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 8507,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 8943,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 8944,
+   "outcome": "near_match",
+   "reason": "does not apply: KIAA1549::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 9018,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 9170,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 9789,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF T599dup is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 9851,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 11238,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Melanoma, not NSCLC"
+  },
+  {
+   "eid": 11670,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 11672,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 11681,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 11696,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 11770,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 12016,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 12028,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Childhood Low-grade Glioma, not NSCLC"
+  },
+  {
+   "eid": 12072,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: BRAF V600E, MSI Low"
+  },
+  {
+   "eid": 12161,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 12162,
+   "outcome": "near_match",
+   "reason": "does not apply: BRAF V600E is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 12769,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Histiocytic Sarcoma, not NSCLC"
+  },
+  {
+   "eid": 13150,
+   "outcome": "near_match",
+   "reason": "does not apply: AGAP3::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  },
+  {
+   "eid": 13151,
+   "outcome": "near_match",
+   "reason": "does not apply: AGK::BRAF Fusion is a different alteration from the case's BRAF V600D"
+  }
+ ],
+ "text": [
+  "BRAF V600D · cannot normalize",
+  "Which BRAF variant is actually present: the cartridge readout reports V600E/E2/D without resolving among them.",
+  "The component reported as 'V600E2' could not be normalized to a protein change, so no matching was performed for it.",
+  "No evidence records were retrieved or presented, since the alteration set is unresolved.",
+  "The BRAF result could not be broken into alterations I can match without guessing: \"V600E\" and \"V600D\" normalize, but \"V600E2\" is not a protein change the parser recognizes, and the assay is reported as not distinguishing among V600E, V600E2 and V600D. Because the doubt about which variant is present is part of the finding and there is no tissue left for sequencing, I have not presented any evidence. Could you confirm which BRAF alteration should be treated as present — a specific V600 substitution, or a report that resolves the cartridge ambiguity — so I can match the correct records?"
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

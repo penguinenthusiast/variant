@@ -1,0 +1,1903 @@
+{
+ "schema_version": 1,
+ "case_id": "B56-alk-l1198f",
+ "system": "agent:deepseek/deepseek-v4.1-flash-1017",
+ "status": "brief",
+ "title": "EML4::ALK Fusion, ALK L1198F in Lung Adenocarcinoma",
+ "message": null,
+ "summary": {
+  "question": "EML4-ALK positive lung adenocarcinoma that progressed on alectinib and then on lorlatinib. Rebiopsy shows the fusion plus ALK L1198F; C1156Y was not detected. L1198F is reported to resensitize tumors to crizotinib. What published evidence applies to this tumor?",
+  "cancer": "lung adenocarcinoma",
+  "disease": "Lung Adenocarcinoma",
+  "stage": "IV",
+  "specimen": "tumor tissue (rebiopsy)",
+  "alterations": [
+   {
+    "gene": "ALK",
+    "reported": "EML4-ALK fusion",
+    "canonical": "EML4::ALK Fusion",
+    "civic_variant_id": 5,
+    "containing": [
+     "v::ALK Fusion"
+    ]
+   },
+   {
+    "gene": "ALK",
+    "reported": "L1198F",
+    "canonical": "ALK L1198F",
+    "civic_variant_id": 1275,
+    "containing": [
+     "ALK Mutation"
+    ]
+   }
+  ],
+  "progressed_therapies": [
+   "alectinib",
+   "lorlatinib"
+  ]
+ },
+ "predictive": {
+  "headline": "exact_evidence",
+  "sentence": "Exact evidence exists for the EML4-ALK fusion itself (EID 262, EID 1207, EID 1332, EID 1121, EID 1188, EID 1203, EID 1206), while ALK L1198F is covered only by the category-level ALK Mutation record EID 1237 (ceritinib, level B) and by broader v::ALK Fusion records such as EID 1187, EID 1198, EID 1199, EID 1282, EID 7284, EID 7285, EID 8657, EID 11121 and EID 12012.",
+  "eids": [
+   262,
+   1207,
+   1332,
+   1121,
+   1188,
+   1203,
+   1206,
+   1237,
+   1187,
+   1198,
+   1199,
+   1282,
+   7284,
+   7285,
+   8657,
+   11121,
+   12012
+  ]
+ },
+ "prognostic": {
+  "headline": "no_exact_evidence",
+  "sentence": "No prognostic records were returned for EML4-ALK fusion or ALK L1198F in lung adenocarcinoma.",
+  "eids": []
+ },
+ "therapy_rows": [
+  {
+   "therapies": [
+    "Crizotinib"
+   ],
+   "best_level": "A",
+   "exact": [
+    {
+     "eid": 262,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 4,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": []
+    },
+    {
+     "eid": 1207,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": []
+    }
+   ],
+   "broader": [
+    {
+     "eid": 1187,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1198,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1199,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1200,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1201,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1419,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1577,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 11671,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 2,
+     "disease": "Cancer",
+     "profile": "v::ALK Fusion OR v::ROS1 Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    },
+    {
+     "eid": 1691,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 3,
+     "disease": "Lung Adenocarcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Lorlatinib"
+   ],
+   "best_level": "B",
+   "exact": [
+    {
+     "eid": 1332,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": [
+      "case progressed on lorlatinib"
+     ]
+    }
+   ],
+   "broader": [
+    {
+     "eid": 7286,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on lorlatinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on lorlatinib"
+   ]
+  },
+  {
+   "therapies": [
+    "Erlotinib"
+   ],
+   "best_level": "C",
+   "exact": [
+    {
+     "eid": 1121,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "RESISTANCE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 2,
+     "disease": "Lung Acinar Adenocarcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "WHI-P154"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 1188,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Crizotinib",
+    "Retaspimycin Hydrochloride"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 1203,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Alvespimycin",
+    "Crizotinib"
+   ],
+   "best_level": "D",
+   "exact": [
+    {
+     "eid": 1206,
+     "match_class": "exact",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "D",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "EML4::ALK Fusion",
+     "notes": []
+    }
+   ],
+   "broader": [],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Alectinib"
+   ],
+   "best_level": "A",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 1282,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    },
+    {
+     "eid": 7284,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    },
+    {
+     "eid": 8657,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    },
+    {
+     "eid": 12012,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    },
+    {
+     "eid": 1279,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    },
+    {
+     "eid": 1272,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    },
+    {
+     "eid": 1273,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on alectinib"
+   ]
+  },
+  {
+   "therapies": [
+    "Brigatinib"
+   ],
+   "best_level": "A",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 11121,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 4835,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Ceritinib"
+   ],
+   "best_level": "A",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 7285,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "A",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1175,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    },
+    {
+     "eid": 1237,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 4,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "ALK Mutation",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Alectinib",
+    "Crizotinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 4858,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 5,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "case progressed on alectinib"
+     ]
+    }
+   ],
+   "notes": [
+    "case progressed on alectinib"
+   ]
+  },
+  {
+   "therapies": [
+    "Entrectinib"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 2952,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Cancer",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant",
+      "broader disease context: not specific to NSCLC"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Pemetrexed"
+   ],
+   "best_level": "B",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 945,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "B",
+     "rating": 3,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  },
+  {
+   "therapies": [
+    "Retaspimycin Hydrochloride"
+   ],
+   "best_level": "C",
+   "exact": [],
+   "broader": [
+    {
+     "eid": 1202,
+     "match_class": "broader_alteration",
+     "evidence_type": "PREDICTIVE",
+     "significance": "SENSITIVITYRESPONSE",
+     "direction": "SUPPORTS",
+     "level": "C",
+     "rating": 2,
+     "disease": "Lung Non-small Cell Carcinoma",
+     "profile": "v::ALK Fusion",
+     "notes": [
+      "broader alteration: may not apply to this specific variant"
+     ]
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "outcome_rows": [],
+ "conflicts": [],
+ "not_applicable": [
+  {
+   "reason": "near_match",
+   "profile": "EML4::ALK e6::e20",
+   "count": 8,
+   "eids": [
+    1192,
+    1193,
+    1194,
+    1195,
+    1197,
+    1205,
+    1245,
+    1340
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK I1171",
+   "count": 7,
+   "eids": [
+    1283,
+    1284,
+    1285,
+    1287,
+    1344,
+    1367,
+    1368
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK C1156Y",
+   "count": 5,
+   "eids": [
+    236,
+    841,
+    842,
+    1346,
+    4046
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK G1202R",
+   "count": 5,
+   "eids": [
+    441,
+    1345,
+    1350,
+    1351,
+    1352
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK V1180L",
+   "count": 5,
+   "eids": [
+    1286,
+    1288,
+    1289,
+    1290,
+    1291
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "ALK G1269A AND v::ALK Fusion",
+   "count": 4,
+   "eids": [
+    1342,
+    1353,
+    1354,
+    1355
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK L1196M",
+   "count": 4,
+   "eids": [
+    141,
+    237,
+    442,
+    1341
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK T1151dup",
+   "count": 4,
+   "eids": [
+    444,
+    1347,
+    1348,
+    1349
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK Amplification",
+   "count": 3,
+   "eids": [
+    440,
+    766,
+    767
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK F1245C",
+   "count": 3,
+   "eids": [
+    1337,
+    1338,
+    1339
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK G1269A",
+   "count": 3,
+   "eids": [
+    764,
+    765,
+    4620
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EML4::ALK e20::e20",
+   "count": 3,
+   "eids": [
+    1189,
+    1196,
+    1204
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ABCB1 Overexpression",
+   "count": 2,
+   "eids": [
+    7869,
+    10016
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK L1198F AND ALK C1156Y",
+   "count": 2,
+   "eids": [
+    843,
+    844
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK S1206Y",
+   "count": 2,
+   "eids": [
+    443,
+    1343
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "near_match",
+   "profile": "EML4::ALK e2::e20",
+   "count": 2,
+   "eids": [
+    1190,
+    1266
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "ALK G1202R AND v::ALK Fusion",
+   "count": 1,
+   "eids": [
+    1357
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "ALK I1171N AND HIP1::ALK Fusion",
+   "count": 1,
+   "eids": [
+    1483
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK F1174L",
+   "count": 1,
+   "eids": [
+    33
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK I1171S",
+   "count": 1,
+   "eids": [
+    1484
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK L1152R",
+   "count": 1,
+   "eids": [
+    763
+   ],
+   "in_case_context": true
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "v::ALK Fusion",
+   "count": 12,
+   "eids": [
+    1240,
+    1243,
+    1264,
+    1334,
+    1335,
+    5954,
+    6042,
+    6043,
+    7361,
+    7362,
+    11122,
+    11218
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK F1174L",
+   "count": 7,
+   "eids": [
+    37,
+    38,
+    125,
+    142,
+    1271,
+    1327,
+    1329
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK R1275Q",
+   "count": 6,
+   "eids": [
+    39,
+    48,
+    143,
+    1269,
+    1270,
+    1331
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "CLTC::ALK Fusion",
+   "count": 3,
+   "eids": [
+    1261,
+    1263,
+    1265
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "NPM1::ALK Fusion",
+   "count": 3,
+   "eids": [
+    1239,
+    1241,
+    1356
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK I1171N AND ALK L1196M",
+   "count": 2,
+   "eids": [
+    11113,
+    11115
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK Alternative Transcript (ATI)",
+   "count": 2,
+   "eids": [
+    1936,
+    7421
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK F1245C",
+   "count": 2,
+   "eids": [
+    1330,
+    1333
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "ALK F1174L AND RANBP2::ALK Fusion",
+   "count": 1,
+   "eids": [
+    32
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "EML4::ALK Fusion AND ALK G1202R AND ALK I1171N AND ALK L1196M",
+   "count": 1,
+   "eids": [
+    11114
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "combination_partner_absent",
+   "profile": "FUS::TFCP2 Fusion AND ALK Exon 2-18 Deletion",
+   "count": 1,
+   "eids": [
+    12406
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK Exon 4-11 Deletion",
+   "count": 1,
+   "eids": [
+    1336
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK F1245V",
+   "count": 1,
+   "eids": [
+    2987
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "ALK I1171T",
+   "count": 1,
+   "eids": [
+    9404
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "CAD::ALK Fusion",
+   "count": 1,
+   "eids": [
+    7481
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "DCTN1::ALK Fusion",
+   "count": 1,
+   "eids": [
+    11856
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "KANK4::ALK Fusion",
+   "count": 1,
+   "eids": [
+    10327
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "RANBP2::ALK Fusion",
+   "count": 1,
+   "eids": [
+    1244
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "near_match",
+   "profile": "STRN::ALK Fusion",
+   "count": 1,
+   "eids": [
+    5952
+   ],
+   "in_case_context": false
+  },
+  {
+   "reason": "wrong_context",
+   "profile": "EML4::ALK Fusion",
+   "count": 1,
+   "eids": [
+    9228
+   ],
+   "in_case_context": false
+  }
+ ],
+ "unknowns": [
+  "No L1198F-specific record was returned: the snapshot has no exact record for ALK L1198F, so the reported crizotinib resensitization of L1198F is not represented in the evidence shown here.",
+  "The only record keyed to the L1198F-containing category is EID 1237 (ALK Mutation, ceritinib, level B), which is category evidence, not variant-specific.",
+  "Records combining EML4-ALK fusion with ALK C1156Y (5 records) and with ALK G1202R (5 records) were excluded as combination_partner_absent because those alterations were reported as not detected.",
+  "Several presented records carry the note that the case progressed on alectinib (EID 1272, EID 1273, EID 1279, EID 1282, EID 4858, EID 7284, EID 8657, EID 12012) or on lorlatinib (EID 1332, EID 7286); these notes are reported as given and not resolved.",
+  "EID 2952 and EID 11671 are in a broader disease context (Cancer) rather than NSCLC."
+ ],
+ "flags": [
+  {
+   "flag": "prior_therapy_progressed",
+   "detail": "alectinib"
+  },
+  {
+   "flag": "prior_therapy_progressed",
+   "detail": "lorlatinib"
+  }
+ ],
+ "records": [
+  {
+   "eid": 32,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK F1174L, RANBP2::ALK Fusion"
+  },
+  {
+   "eid": 33,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK F1174L"
+  },
+  {
+   "eid": 37,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 38,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 39,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK R1275Q is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 48,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK R1275Q is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 125,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 141,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK L1196M"
+  },
+  {
+   "eid": 142,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 143,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK R1275Q is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 236,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 237,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK L1196M"
+  },
+  {
+   "eid": 262,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 440,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK Amplification"
+  },
+  {
+   "eid": 441,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R"
+  },
+  {
+   "eid": 442,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK L1196M"
+  },
+  {
+   "eid": 443,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK S1206Y"
+  },
+  {
+   "eid": 444,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK T1151dup"
+  },
+  {
+   "eid": 763,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK L1152R"
+  },
+  {
+   "eid": 764,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 765,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 766,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK Amplification"
+  },
+  {
+   "eid": 767,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK Amplification"
+  },
+  {
+   "eid": 841,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 842,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 843,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 844,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 945,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1121,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1175,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1187,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1188,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1189,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e20::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1190,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e2::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1192,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1193,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1194,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1195,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1196,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e20::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1197,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1198,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1199,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1200,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1201,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1202,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1203,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1204,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e20::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1205,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1206,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1207,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1237,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1239,
+   "outcome": "near_match",
+   "reason": "does not apply: NPM1::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1240,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Anaplastic Large Cell Lymphoma, not NSCLC"
+  },
+  {
+   "eid": 1241,
+   "outcome": "near_match",
+   "reason": "does not apply: NPM1::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1243,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Inflammatory Myofibroblastic Tumor, not NSCLC"
+  },
+  {
+   "eid": 1244,
+   "outcome": "near_match",
+   "reason": "does not apply: RANBP2::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1245,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1261,
+   "outcome": "near_match",
+   "reason": "does not apply: CLTC::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1263,
+   "outcome": "near_match",
+   "reason": "does not apply: CLTC::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1264,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Diffuse Large B-cell Lymphoma, not NSCLC"
+  },
+  {
+   "eid": 1265,
+   "outcome": "near_match",
+   "reason": "does not apply: CLTC::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1266,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e2::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1269,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK R1275Q is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1270,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK R1275Q is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1271,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1272,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1273,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1279,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1282,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1283,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1284,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1285,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1286,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK V1180L"
+  },
+  {
+   "eid": 1287,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1288,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK V1180L"
+  },
+  {
+   "eid": 1289,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK V1180L"
+  },
+  {
+   "eid": 1290,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK V1180L"
+  },
+  {
+   "eid": 1291,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK V1180L"
+  },
+  {
+   "eid": 1327,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1329,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1174L is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1330,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1245C is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1331,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK R1275Q is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1332,
+   "outcome": "exact",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1333,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1245C is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1334,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Colorectal Adenocarcinoma, not NSCLC"
+  },
+  {
+   "eid": 1335,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Breast Cancer, not NSCLC"
+  },
+  {
+   "eid": 1336,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK Exon 4-11 Deletion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1337,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK F1245C"
+  },
+  {
+   "eid": 1338,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK F1245C"
+  },
+  {
+   "eid": 1339,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK F1245C"
+  },
+  {
+   "eid": 1340,
+   "outcome": "near_match",
+   "reason": "does not apply: EML4::ALK e6::e20 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1341,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK L1196M"
+  },
+  {
+   "eid": 1342,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 1343,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK S1206Y"
+  },
+  {
+   "eid": 1344,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1345,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R"
+  },
+  {
+   "eid": 1346,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 1347,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK T1151dup"
+  },
+  {
+   "eid": 1348,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK T1151dup"
+  },
+  {
+   "eid": 1349,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK T1151dup"
+  },
+  {
+   "eid": 1350,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R"
+  },
+  {
+   "eid": 1351,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R"
+  },
+  {
+   "eid": 1352,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R"
+  },
+  {
+   "eid": 1353,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 1354,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 1355,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 1356,
+   "outcome": "near_match",
+   "reason": "does not apply: NPM1::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1357,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R"
+  },
+  {
+   "eid": 1367,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1368,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171 is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 1419,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1483,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK I1171N, HIP1::ALK Fusion"
+  },
+  {
+   "eid": 1484,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK I1171S"
+  },
+  {
+   "eid": 1577,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1691,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 1936,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK Alternative Transcript (ATI) is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 2952,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 2987,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK F1245V is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 4046,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK C1156Y"
+  },
+  {
+   "eid": 4620,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1269A"
+  },
+  {
+   "eid": 4835,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 4858,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 5952,
+   "outcome": "near_match",
+   "reason": "does not apply: STRN::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 5954,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Anaplastic Thyroid Carcinoma, not NSCLC"
+  },
+  {
+   "eid": 6042,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Vagina Sarcoma, not NSCLC"
+  },
+  {
+   "eid": 6043,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Epithelioid Inflammatory Myofibroblastic Sarcoma, not NSCLC"
+  },
+  {
+   "eid": 7284,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 7285,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 7286,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 7361,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Anaplastic Large Cell Lymphoma, not NSCLC"
+  },
+  {
+   "eid": 7362,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Inflammatory Myofibroblastic Tumor, not NSCLC"
+  },
+  {
+   "eid": 7421,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK Alternative Transcript (ATI) is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 7481,
+   "outcome": "near_match",
+   "reason": "does not apply: CAD::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 7869,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ABCB1 Overexpression"
+  },
+  {
+   "eid": 8657,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 9228,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Malignant Pleural Mesothelioma, not NSCLC"
+  },
+  {
+   "eid": 9404,
+   "outcome": "near_match",
+   "reason": "does not apply: ALK I1171T is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 10016,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ABCB1 Overexpression"
+  },
+  {
+   "eid": 10327,
+   "outcome": "near_match",
+   "reason": "does not apply: KANK4::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 11113,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK I1171N, ALK L1196M"
+  },
+  {
+   "eid": 11114,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK G1202R, ALK I1171N, ALK L1196M"
+  },
+  {
+   "eid": 11115,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: ALK I1171N, ALK L1196M"
+  },
+  {
+   "eid": 11121,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 11122,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Inflammatory Myofibroblastic Tumor, not NSCLC"
+  },
+  {
+   "eid": 11218,
+   "outcome": "wrong_context",
+   "reason": "does not apply: recorded for Anaplastic Large Cell Lymphoma, not NSCLC"
+  },
+  {
+   "eid": 11671,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 11856,
+   "outcome": "near_match",
+   "reason": "does not apply: DCTN1::ALK Fusion is a different alteration from the case's EML4::ALK Fusion"
+  },
+  {
+   "eid": 12012,
+   "outcome": "broader_alteration",
+   "reason": "presented by the agent"
+  },
+  {
+   "eid": 12406,
+   "outcome": "combination_partner_absent",
+   "reason": "does not apply: combination partner absent: FUS::TFCP2 Fusion, ALK Exon 2-18 Deletion"
+  }
+ ],
+ "text": [
+  "EML4::ALK Fusion, ALK L1198F in Lung Adenocarcinoma",
+  "Exact evidence exists for the EML4-ALK fusion itself (EID 262, EID 1207, EID 1332, EID 1121, EID 1188, EID 1203, EID 1206), while ALK L1198F is covered only by the category-level ALK Mutation record EID 1237 (ceritinib, level B) and by broader v::ALK Fusion records such as EID 1187, EID 1198, EID 1199, EID 1282, EID 7284, EID 7285, EID 8657, EID 11121 and EID 12012.",
+  "No prognostic records were returned for EML4-ALK fusion or ALK L1198F in lung adenocarcinoma.",
+  "No L1198F-specific record was returned: the snapshot has no exact record for ALK L1198F, so the reported crizotinib resensitization of L1198F is not represented in the evidence shown here.",
+  "The only record keyed to the L1198F-containing category is EID 1237 (ALK Mutation, ceritinib, level B), which is category evidence, not variant-specific.",
+  "Records combining EML4-ALK fusion with ALK C1156Y (5 records) and with ALK G1202R (5 records) were excluded as combination_partner_absent because those alterations were reported as not detected.",
+  "Several presented records carry the note that the case progressed on alectinib (EID 1272, EID 1273, EID 1279, EID 1282, EID 4858, EID 7284, EID 8657, EID 12012) or on lorlatinib (EID 1332, EID 7286); these notes are reported as given and not resolved.",
+  "EID 2952 and EID 11671 are in a broader disease context (Cancer) rather than NSCLC."
+ ],
+ "provenance": {
+  "snapshot": "2026-10-01",
+  "release": "01-Oct-2026",
+  "evidence_sha256": {
+   "ClinicalEvidenceSummaries.tsv": "a618939c33c7cc9cc530be5f0a51fc330b29ad46b3f9a5bebeddcd871375e086",
+   "FeatureSummaries.tsv": "c242f871f6898c23247c6993f1781b4709429d875088bd4aa256c8bc49d2fb5e",
+   "MolecularProfileSummaries.tsv": "0fc69afe117ccad9c22bc6443666ec5b9b9ed19c0565dda3112cfd870817f168",
+   "VariantSummaries.tsv": "6ffe424a017dcd6e35ee8ba0739c053d21cb80417be6ac86b55a4c128b4b2ce0"
+  }
+ }
+}

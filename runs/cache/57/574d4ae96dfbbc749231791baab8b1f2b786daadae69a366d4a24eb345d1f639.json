@@ -1,0 +1,30 @@
+{
+ "content": "I'll start by normalizing the cancer type and each component of the compound BRAF result.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-a1d23ad46ab1d8f5",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a51cf83bd61edad0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E\"}"
+  },
+  {
+   "id": "chatcmpl-tool-9b5f309150e516b3",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600E2\"}"
+  },
+  {
+   "id": "chatcmpl-tool-a90e5d891e4cecd0",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"V600D\"}"
+  }
+ ],
+ "prompt_tokens": 2751,
+ "completion_tokens": 812,
+ "cost_usd": 0.000473144,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_926c368f75a14c6f99519249",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"EGFR\",\"text\":\"exon 19 deletion\"}"
+  },
+  {
+   "id": "call_baa90945ba514619aa11af55",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2795,
+ "completion_tokens": 194,
+ "cost_usd": 0.000175068,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

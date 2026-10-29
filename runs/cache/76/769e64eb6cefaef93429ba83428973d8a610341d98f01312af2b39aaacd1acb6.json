@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_7668ad8fb8a7458b9233a904",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\":\"ERBB2\",\"text\":\"p.Y772_A775dup (exon 20 insertion)\"}"
+  },
+  {
+   "id": "call_c5e868f3a0d84cab9de8b7ed",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\":\"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2782,
+ "completion_tokens": 524,
+ "cost_usd": 0.000410328,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

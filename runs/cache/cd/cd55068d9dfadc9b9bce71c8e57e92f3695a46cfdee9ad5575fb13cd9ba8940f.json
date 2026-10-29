@@ -1,0 +1,20 @@
+{
+ "content": "I'll start by normalizing the alteration and the cancer type.\n\n",
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-91a7d0d3aaa6336f",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"BRAF\", \"text\": \"N486_P490del\"}"
+  },
+  {
+   "id": "chatcmpl-tool-81bd255b9446b3cd",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2765,
+ "completion_tokens": 106,
+ "cost_usd": 0.0002795,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

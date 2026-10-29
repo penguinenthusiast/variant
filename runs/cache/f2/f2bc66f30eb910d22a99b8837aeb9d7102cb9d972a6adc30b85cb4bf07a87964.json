@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "call_a85d53c2dbd542c2af2ef38d5d997467",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"KRAS\", \"text\": \"p.(Ala146Val)\"}"
+  },
+  {
+   "id": "call_5d572070b5be436f8abed5ee0f698408",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"NSCLC, adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2862,
+ "completion_tokens": 191,
+ "cost_usd": 0.000117604,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

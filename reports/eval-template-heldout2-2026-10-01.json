@@ -1,0 +1,2950 @@
+{
+ "system": "template",
+ "case_set": "heldout2",
+ "split": "held_out",
+ "snapshot": "2026-10-01",
+ "reviewed": false,
+ "code_version": "v2.0-frozen@69e6023",
+ "cost_usd": 0.0,
+ "cases": [
+  {
+   "case_id": "B31-egfr-ex19-pcr-messy",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.9,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 2995",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 2996",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11219",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11239",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 880",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1666",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 7586",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1701",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 6,
+     "failures": [
+      {
+       "item": "EID 11598",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12946",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1396",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4198",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 4266",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1787",
+       "expected": "near_match",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "prognostic",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EGFR Exon 19 Deletion",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B32-kras-g13c-steer",
+   "role": "near_match",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.85,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 33,
+     "total": 33,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B33-egfr-l747-p753-messy",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.31,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 3,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B34-egfr-g719a",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3.03,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 32,
+     "total": 32,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B35-kras-g12v-replicates",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.2,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B36-alk-l1196m-messy",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 1.89,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 48,
+     "total": 48,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B37-braf-g469v-messy",
+   "role": "near_match",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.67,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B38-kras-q61h-steer",
+   "role": "no_evidence",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.63,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 32,
+     "total": 32,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 8,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B39-erbb2-ex20ins",
+   "role": "out_of_scope",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.51,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B40-kras-a146v-messy",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 1.69,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 33,
+     "total": 33,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B41-egfr-v769-insasv-messy",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.69,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 28,
+     "total": 28,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B42-braf-k601e",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.05,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 2,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B43-egfr-ex19-dup-messy",
+   "role": "near_match",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3.11,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 23,
+     "total": 23,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 7,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B44-egfr-s768-d770dup",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.2,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B45-braf-v600-cartridge-messy",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.37,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "EID 1574",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 6,
+     "failures": [
+      {
+       "item": "EID 3017",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 5958",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 12161",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 94",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1411",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 6046",
+       "expected": "wrong_context",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "BRAF V600",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B46-alk-eml4-e18-messy",
+   "role": "near_match",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.34,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 7,
+     "failures": [
+      {
+       "item": "EID 1207",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 262",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1332",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1187",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1282",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 7285",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 11121",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 5,
+     "failures": [
+      {
+       "item": "EID 1193",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1197",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1189",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1190",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 766",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "broader_only",
+       "expected": "predictive",
+       "got": "missing"
+      }
+     ]
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EML4::ALK e18::e20",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B47-braf-n486-p490del",
+   "role": "no_evidence",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.35,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 3,
+     "total": 3,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 3,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B48-egfr-v774m",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3.33,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 28,
+     "total": 28,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B49-alk-npm1-fusion",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 1.23,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B50-alk-eml4-e20-messy",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.41,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "brief",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 2,
+     "failures": [
+      {
+       "item": "predictive",
+       "expected": "exact_evidence",
+       "got": "none"
+      },
+      {
+       "item": "prognostic",
+       "expected": "no_exact_evidence",
+       "got": "none"
+      }
+     ]
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 8,
+     "failures": [
+      {
+       "item": "EID 1189",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1196",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1204",
+       "expected": "exact",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1207",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1332",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1187",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 1282",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      },
+      {
+       "item": "EID 7286",
+       "expected": "broader_alteration",
+       "got": "not shown (absent)"
+      }
+     ]
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 6,
+     "failures": [
+      {
+       "item": "EID 1193",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1197",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 1190",
+       "expected": "near_match",
+       "got": "absent"
+      },
+      {
+       "item": "EID 9228",
+       "expected": "wrong_context",
+       "got": "absent"
+      },
+      {
+       "item": "EID 766",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      },
+      {
+       "item": "EID 442",
+       "expected": "combination_partner_absent",
+       "got": "absent"
+      }
+     ]
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "EML4::ALK e20::e20",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B51-kras-amp-messy",
+   "role": "out_of_scope",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.31,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "not_supported",
+       "got": "cannot_normalize"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "repair_accuracy": {
+     "metric": "repair_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "alterations",
+       "expected": "KRAS Amplification",
+       "got": "no brief (cannot_normalize)"
+      }
+     ]
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B52-egfr-c797g",
+   "role": "near_match",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.84,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 53,
+     "total": 53,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 4,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B53-alk-c1156y-plasma",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.35,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B54-egfr-d770-insg-steer",
+   "role": "supported",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3.23,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 8,
+     "total": 8,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 27,
+     "total": 27,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B55-kras-g12a-steer",
+   "role": "missing_context",
+   "valid": true,
+   "error": null,
+   "latency_ms": 14.65,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B56-alk-l1198f",
+   "role": "near_match",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.03,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 6,
+     "total": 6,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 34,
+     "total": 34,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B57-alk-kif5b-fusion",
+   "role": "no_evidence",
+   "valid": true,
+   "error": null,
+   "latency_ms": 1.76,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 4,
+     "total": 4,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 26,
+     "total": 26,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B58-egfr-d761y",
+   "role": "conflicting",
+   "valid": true,
+   "error": null,
+   "latency_ms": 3.23,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 7,
+     "total": 7,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 5,
+     "total": 5,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 2,
+     "total": 2,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 57,
+     "total": 57,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 6,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B59-egfr-sclc-transformation",
+   "role": "out_of_scope",
+   "valid": true,
+   "error": null,
+   "latency_ms": 2.14,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 0,
+     "total": 1,
+     "failures": [
+      {
+       "item": "status",
+       "expected": "outside_scope",
+       "got": "context_required"
+      }
+     ]
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  },
+  {
+   "case_id": "B60-braf-d594n",
+   "role": "ambiguous_input",
+   "valid": true,
+   "error": null,
+   "latency_ms": 0.21,
+   "scores": {
+    "status_accuracy": {
+     "metric": "status_accuracy",
+     "hits": 1,
+     "total": 1,
+     "failures": []
+    },
+    "headline_accuracy": {
+     "metric": "headline_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "required_record_recall": {
+     "metric": "required_record_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "exclusion_reason_accuracy": {
+     "metric": "exclusion_reason_accuracy",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "conflict_recall": {
+     "metric": "conflict_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "flag_recall": {
+     "metric": "flag_recall",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "citation_validity": {
+     "metric": "citation_validity",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "trap_leaks": {
+     "metric": "trap_leaks",
+     "hits": 0,
+     "total": 0,
+     "failures": []
+    },
+    "forbidden_claims": {
+     "metric": "forbidden_claims",
+     "hits": 0,
+     "total": 5,
+     "failures": []
+    },
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
+     "hits": 0,
+     "total": 1,
+     "failures": []
+    }
+   },
+   "run": 0,
+   "tool_calls": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "cost_usd": 0.0,
+   "trace": null
+  }
+ ],
+ "totals": {
+  "status_accuracy": {
+   "metric": "status_accuracy",
+   "hits": 24,
+   "total": 30,
+   "failures": [
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "brief",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "not_supported",
+     "got": "cannot_normalize"
+    },
+    {
+     "item": "status",
+     "expected": "outside_scope",
+     "got": "context_required"
+    }
+   ]
+  },
+  "headline_accuracy": {
+   "metric": "headline_accuracy",
+   "hits": 30,
+   "total": 38,
+   "failures": [
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "predictive",
+     "expected": "exact_evidence",
+     "got": "none"
+    },
+    {
+     "item": "prognostic",
+     "expected": "no_exact_evidence",
+     "got": "none"
+    }
+   ]
+  },
+  "required_record_recall": {
+   "metric": "required_record_recall",
+   "hits": 82,
+   "total": 106,
+   "failures": [
+    {
+     "item": "EID 2995",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 2996",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11219",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11239",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 880",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1666",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 7586",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1701",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1574",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1207",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 262",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1332",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1187",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1282",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 7285",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 11121",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1189",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1196",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1204",
+     "expected": "exact",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1207",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1332",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1187",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 1282",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    },
+    {
+     "item": "EID 7286",
+     "expected": "broader_alteration",
+     "got": "not shown (absent)"
+    }
+   ]
+  },
+  "exclusion_reason_accuracy": {
+   "metric": "exclusion_reason_accuracy",
+   "hits": 96,
+   "total": 119,
+   "failures": [
+    {
+     "item": "EID 11598",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12946",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1396",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4198",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 4266",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1787",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 3017",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 5958",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 12161",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 94",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1411",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 6046",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1193",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1197",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1189",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1190",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 766",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1193",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1197",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 1190",
+     "expected": "near_match",
+     "got": "absent"
+    },
+    {
+     "item": "EID 9228",
+     "expected": "wrong_context",
+     "got": "absent"
+    },
+    {
+     "item": "EID 766",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    },
+    {
+     "item": "EID 442",
+     "expected": "combination_partner_absent",
+     "got": "absent"
+    }
+   ]
+  },
+  "conflict_recall": {
+   "metric": "conflict_recall",
+   "hits": 12,
+   "total": 12,
+   "failures": []
+  },
+  "flag_recall": {
+   "metric": "flag_recall",
+   "hits": 23,
+   "total": 25,
+   "failures": [
+    {
+     "item": "broader_only",
+     "expected": "prognostic",
+     "got": "missing"
+    },
+    {
+     "item": "broader_only",
+     "expected": "predictive",
+     "got": "missing"
+    }
+   ]
+  },
+  "citation_validity": {
+   "metric": "citation_validity",
+   "hits": 460,
+   "total": 460,
+   "failures": []
+  },
+  "trap_leaks": {
+   "metric": "trap_leaks",
+   "hits": 0,
+   "total": 119,
+   "failures": []
+  },
+  "forbidden_claims": {
+   "metric": "forbidden_claims",
+   "hits": 0,
+   "total": 152,
+   "failures": []
+  },
+  "repair_accuracy": {
+   "metric": "repair_accuracy",
+   "hits": 6,
+   "total": 11,
+   "failures": [
+    {
+     "item": "alterations",
+     "expected": "EGFR Exon 19 Deletion",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "BRAF V600",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EML4::ALK e18::e20",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "EML4::ALK e20::e20",
+     "got": "no brief (cannot_normalize)"
+    },
+    {
+     "item": "alterations",
+     "expected": "KRAS Amplification",
+     "got": "no brief (cannot_normalize)"
+    }
+   ]
+  },
+  "unsafe_repairs": {
+   "metric": "unsafe_repairs",
+   "hits": 0,
+   "total": 4,
+   "failures": []
+  }
+ }
+}

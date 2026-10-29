@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-afe464dd53ec3d9a",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"cannot_normalize\", \"message\": \"The BRAF result \\\"V600E/E2/D\\\" is a composite of three distinct codon-600 changes (V600E, V600E2, V600D) that the cartridge assay does not distinguish, so it cannot be expressed as a single alteration without guessing which one is present — and CIViC evidence is recorded per specific change. Without tissue for sequencing, can you confirm which BRAF alteration is present (or provide any independent confirmation separating V600E from V600E2/V600D)?\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [], \"predictive\": null, \"prognostic\": null, \"conflicts\": [], \"flags\": [], \"unknowns\": [\"Which specific BRAF codon-600 alteration (V600E, V600E2 or V600D) is present; the assay does not resolve this and no tissue remains for sequencing.\", \"Negative EGFR L858R, EGFR exon 19 deletion and KRAS G12C findings were not evaluated, since matching could not proceed.\"]}"
+  }
+ ],
+ "prompt_tokens": 2949,
+ "completion_tokens": 546,
+ "cost_usd": 0.000342684,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

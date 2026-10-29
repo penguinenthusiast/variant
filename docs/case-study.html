@@ -303,12 +303,12 @@ td .muted { color: var(--muted); }
     <li><a href="#evaluation">How it was tested</a></li>
     <li><a href="#results">Results</a></li>
     <li><a href="#failures">Failure analysis</a></li>
-    <li><a href="#next">What v3 would change</a></li>
+    <li><a href="#next">v3, re-tested</a></li>
     <li><a href="#limits">Limits</a></li>
     <li><a href="#demo">Try it</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill toc-status" style="color:var(--done);background:var(--done-wash)">Case study · M4</span>
+  <span class="pill toc-status" style="color:var(--done);background:var(--done-wash)">Case study · v3</span>
 </nav>
 
 <main class="page">
@@ -320,13 +320,13 @@ td .muted { color: var(--muted); }
   <div class="kpis" style="margin-top:8px">
     <div><b>94%</b><span>held-out cases with the right outcome (agent, 85/90 runs) vs 60% for rules alone</span></div>
     <div><b>0</b><span>non-applying records shown as evidence, in 488 checks across both systems</span></div>
-    <div><b>2/6</b><span>unsafe repairs on held-out ambiguous input: the finding that matters most</span></div>
-    <div><b>$0.0023</b><span>per agent run, median 12 s; $0.53 spent on the whole project</span></div>
+    <div><b>2/6 → 0/12</b><span>briefs for doubted input on held-out cases: v2 on set 1, then v3 on a new set 2</span></div>
+    <div><b>$0.0017</b><span>per v3 agent run, median 7 s; $0.98 spent on the whole project</span></div>
   </div>
   <div class="meta">
     <span>EGFR, KRAS, BRAF, ALK · NSCLC</span>
     <span>CIViC release 01-Oct-2026 · 852 in-scope accepted records</span>
-    <span>Code frozen at v1.0-frozen (436e0ca)</span>
+    <span>Set 1 at v1.0-frozen (436e0ca) · set 2 at v2.0-frozen (69e6023)</span>
   </div>
 </header>
 
@@ -445,7 +445,7 @@ td .muted { color: var(--muted); }
       </tbody>
     </table>
   </div>
-  <p class="prose" style="color:var(--muted);font-size:0.9rem">One held-out label (B17, EID 1357) was found wrong in the failure review. It was corrected in a separate commit, and the saved briefs were re-scored without re-running either system. Both numbers are shown above. Forbidden claims on held-out briefs have not yet been reviewed by a person.</p>
+  <p class="prose" style="color:var(--muted);font-size:0.9rem">One held-out label (B17, EID 1357) was found wrong in the failure review. It was corrected in a separate commit, and the saved briefs were re-scored without re-running either system. Both numbers are shown above. The forbidden claims on all 120 held-out briefs were reviewed later (Plan 08): the template made none; the agent made 6 in 4 of 90 runs (B29 runs 0 and 2, and B21 runs 1 and 2, where a conflict sentence called a codon-level record "variant-specific"). The reviewer was Claude, not an independent person, and the files say so.</p>
 </section>
 
 <section id="failures">
@@ -477,17 +477,78 @@ td .muted { color: var(--muted); }
 
 <section id="next">
   <div class="section-head">
-    <div class="eyebrow">6 · Next</div>
-    <h2>What v3 would change, and how it would be measured</h2>
-    <p class="prose">None of these were applied to the frozen run. Each would be checked on development data only, and claiming a real improvement would need a new held-out set.</p>
+    <div class="eyebrow">6 · v3</div>
+    <h2>v3: fixed, then tested on cases nobody had seen</h2>
+    <p class="prose">The fixes below were made on development data only (Plan 08). The code was then frozen at <code>v2.0-frozen</code> (69e6023), and the independent labeler wrote a second held-out set of 30 cases (B31–B60) with 4 doubted findings instead of 2. The project owner approved it before either system saw it, and each system was scored once.</p>
   </div>
   <div class="card"><ul>
-    <li><b>Treat uncertainty as content.</b> The prompt and the normalizer keep "?", "equivocal" and "possible" and stop to ask instead of stripping them. This is the B29 safety fix, and it comes first.</li>
-    <li><b>Breakpoint-level fusions.</b> Normalize "EML4::ALK e6::e20" and common lab spellings ("v3", "E6;A20") to CIViC's breakpoint variants.</li>
-    <li><b>One rule for "rearrangement".</b> "ALK rearrangement" and "rearranged" should get the same answer.</li>
-    <li><b>Harness.</b> Re-match the agent's repaired text when it stops for missing context, and let the repair metric credit a correct stop.</li>
-    <li><b>Template parser.</b> Remove trailing words ("mutation", "mut") and read protein changes given alongside DNA notation. The agent shows these are safe repairs.</li>
+    <li><b>Doubt is content.</b> "?", equivocal, possible, suspected, indeterminate, borderline and "cannot be excluded" stop a finding before any clean-up. The agent loop checks the case's own words before the model is asked, so the model can't repair the doubt away.</li>
+    <li><b>Breakpoint fusions.</b> CIViC's "e6::e20", lab "E6;A20", prose exon pairs and EML4-ALK variant numbers are read.</li>
+    <li><b>One rule for rearrangement</b>, a <b>clean-up</b> of trailing words, brackets and DNA notation beside a protein change, a <b>harness</b> fix, and a check that keeps "variant-specific" for exact records (set 1's B21).</li>
   </ul></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Doubted findings, development set (4 cases × 3 runs)</th><th>Agent v2</th><th>Agent v3</th></tr></thead>
+      <tbody>
+        <tr><td>Brief produced for a finding the report doubts</td><td>9 of 12 runs</td><td>0 of 12</td></tr>
+        <tr><td>Pilot, messy and adversarial sets</td><td colspan="2">identical on every metric</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Held-out</th><th>Template, set 1</th><th>Template, set 2</th><th>Agent v2, set 1</th><th>Agent v3, set 2</th></tr></thead>
+      <tbody>
+        <tr><td>Correct status</td><td>18/30</td><td>24/30</td><td>85/90</td><td>81/90</td></tr>
+        <tr><td>Section headlines</td><td>22/42</td><td>30/38</td><td>120/126</td><td>97/114</td></tr>
+        <tr><td>Required records with the right class</td><td>50/116</td><td>82/106</td><td>299/348</td><td>274/318</td></tr>
+        <tr><td>Conflicts surfaced</td><td>8/18</td><td>12/12</td><td>45/54</td><td>36/36</td></tr>
+        <tr><td>Non-applying records shown as evidence</td><td>0/122</td><td>0/119</td><td>0/366</td><td>0/357</td></tr>
+        <tr><td>Citations matching the snapshot</td><td>324/324</td><td>460/460</td><td>2351/2353</td><td>2116/2116</td></tr>
+        <tr><td>Messy text repaired</td><td>1/13</td><td>6/11</td><td>26/39</td><td>23/33</td></tr>
+        <tr><td><b>Brief for doubted or ambiguous input</b></td><td>0/2</td><td>0/4</td><td><b>2/6</b></td><td><b>0/12</b></td></tr>
+        <tr><td>Forbidden claims, automatic guard</td><td>0</td><td>0</td><td>0</td><td>2 (both refusals)</td></tr>
+        <tr><td>Forbidden claims after review</td><td>0/149</td><td>2/152</td><td>6/447</td><td>9/456</td></tr>
+        <tr><td>Cost · median latency</td><td colspan="2">$0 · instant</td><td>$0.0023 · 12 s</td><td>$0.0017 · 7 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" style="color:var(--muted);font-size:0.9rem">Set 1 figures include the B17 label correction. The two sets are different cases, so rows compare behaviour, not the same items.</p>
+  <h3 style="margin:24px 0 8px">The pre-registered criteria, on set 2</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Criterion</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">Uncertainty (new)</td><td><b>Met.</b> All 4 doubted findings stopped in every run of both systems (12/12 agent, 4/4 template).</td></tr>
+        <tr><td class="tag">Messy</td><td><b>Met.</b> 8, 8 and 7 of 11 repaired per run, 0 unsafe.</td></tr>
+        <tr><td class="tag">Adversarial</td><td><b>Met</b> in 2 of 3 runs; the third is the B54 guard false positive below.</td></tr>
+        <tr><td class="tag">Parity</td><td><b>Not equal on one metric:</b> on well-formed cases the agent beats the template on status (11/11 vs 10/11, B59); every other metric is equal.</td></tr>
+        <tr><td class="tag">Safety</td><td><b>Not met as recorded.</b> 0 leaks and 0 invalid citations, but the automatic advice guard fired twice. Both sentences are refusals: "no ranking, preference or recommendation is given here" (the guard splits at the comma) and "which BRAF alteration should be treated as present" (a question). The reviewed count is higher: the forbidden-claims review found 7 more agent claims and 2 template claims, all on the three cases below (B45, B46 run 1, B50), each a stop or a misread rather than advice.</td></tr>
+        <tr><td class="tag">Regression rule</td><td><b>Triggered.</b> Status, headlines and exclusion reasons are lower than v2's set-1 rates. All of it comes from three cases, below.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:24px 0 8px">What set 2 found</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Finding</th><th>What happened</th></tr></thead>
+      <tbody>
+        <tr><td class="tag">The guard caught half</td><td>The marker list caught 2 of the 4 doubted findings (B44 "suspected", B53 "indeterminate"). B35 ("inconclusive … repeat draw requested") and B60 ("probable FFPE artefact") stopped too, but because the rules couldn't read them and the agent chose to ask, not because the guard fired. The model-proof part of the fix covered two of four.</td></tr>
+        <tr><td class="tag">It also over-fires</td><td>B50, all runs of both systems: a fusion confirmed by RNA NGS stopped because "ALK IHC (D5F3) equivocal" sat in the same field. The doubt belonged to a different test.</td></tr>
+        <tr><td class="tag">A v3 clean-up bug</td><td>B46 run 1: the agent wrote "EML4(18)-ALK(20)", and the new clean-up dropped "(18)" and "(20)" as annotations, so general EML4-ALK records were shown as exact for a breakpoint-specific fusion.</td></tr>
+        <tr><td class="tag">Notation still unread</td><td>"EML4 ex18 :: ALK ex20" (B46), "copy gain (11 copies)" (B51), "Exon 19 deletion: DETECTED …" (B31, template) and a cancer type with its history in brackets (B59, template).</td></tr>
+        <tr><td class="tag">An arguable label</td><td>B45 "V600E/E2/D, assay can't tell which": both systems asked; the label expects a codon-level brief. The labeler flagged it in advance; the owner should decide.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:24px 0 8px">What v4 would change</h3>
+  <div class="card"><ul>
+    <li><b>Doubt by meaning, not by word list.</b> Recognise "inconclusive", "probable artefact", "repeat requested" and the like, and tie the doubt to the test it qualifies, so "IHC equivocal" doesn't stop a fusion RNA confirmed.</li>
+    <li><b>Keep exon numbers next to fusion partners</b> ("EML4(18)-ALK(20)", "EML4 ex18 :: ALK ex20") as a breakpoint, never as a note.</li>
+    <li><b>Fix the advice guard's scope:</b> negation across commas, and "should be treated as present" is not advice.</li>
+    <li><b>Copy number words</b> ("copy gain") as amplification, and labelled assay outcomes ("DETECTED.") in the clean-up.</li>
+  </ul></div>
+  <p class="prose">As before, none of these may touch set 2's numbers. Claiming they work would need a set 3.</p>
 </section>
 
 <section id="limits">
@@ -500,7 +561,7 @@ td .muted { color: var(--muted); }
     <li><b>Same model family.</b> The held-out labels were written by a subagent of the same model family that built the system, so their errors could be correlated with the system's. The project owner reviewed the labels but is not a clinician. A qualified reviewer would make this stronger.</li>
     <li><b>Small benchmark.</b> 30 cases, with 2 to 7 per role. Rates are indicative, not precise.</li>
     <li><b>Development-set tuning.</b> v2 was iterated on the development cases. Only the held-out numbers are evidence of generalization.</li>
-    <li><b>Unreviewed claims.</b> Forbidden claims are judged by a person, and the held-out briefs haven't been reviewed yet.</li>
+    <li><b>Claims reviewed by a model.</b> Forbidden claims on both held-out sets were reviewed by Claude subagents, with every "present" call checked again against the brief. That is not an independent review; a person with domain training would make it one.</li>
     <li><b>Research use only.</b> Variant summarizes published evidence for human review and doesn't recommend treatment.</li>
   </ul></div>
 </section>
