@@ -12,6 +12,7 @@ from fake_llm import OracleClient
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient  # noqa: E402
 
+from variant.cases import CaseFile  # noqa: E402
 from variant.workbench.app import create_app  # noqa: E402
 
 ROOT = PILOT.parents[1]
@@ -221,3 +222,35 @@ def test_failed_tool_calls_read_as_sentences():
     ]
     (step,) = trace_steps(trace)
     assert not step.ok and "§" not in step.detail and step.detail.startswith("“c.2303G>T")
+
+
+def test_agent_jobs_survive_a_new_app_instance(api, tmp_path):
+    run = api.post("/api/cases", json={**CASE, "system": "agent"}).json()
+    job = wait_for(api, run["job_id"])
+    again = TestClient(
+        create_app(tmp_path / "wb.sqlite", SNAPSHOT, REFERENCE, client_factory=OracleClient)
+    )
+    assert again.get(f"/api/jobs/{run['job_id']}").json() == job
+
+
+def test_a_restart_closes_jobs_it_interrupted(tmp_path):
+    from variant.workbench.store import INTERRUPTED, Store
+
+    store = Store(tmp_path / "s.sqlite")
+    case = CaseFile.model_validate(
+        {
+            "schema_version": 1,
+            "id": "W001-x",
+            "question": "q",
+            "context": {"cancer": None, "stage": None, "specimen": None, "prior_therapies": []},
+            "alterations": [{"gene": "KRAS", "reported": "G12D"}],
+            "negative_findings": [],
+        }
+    )
+    store.add_case(case)
+    store.add_job("j1", case.id, "agent")
+    store.add_job_step("j1", "Reading the alteration: G12D")
+    reopened = Store(tmp_path / "s.sqlite")
+    job = reopened.job("j1")
+    assert job["state"] == "failed" and job["error"] == INTERRUPTED
+    assert job["steps"] == ["Reading the alteration: G12D"]

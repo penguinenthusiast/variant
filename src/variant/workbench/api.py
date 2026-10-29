@@ -113,8 +113,6 @@ def build_router(
     agent_ready: bool,
 ) -> APIRouter:
     api = APIRouter(prefix="/api")
-    jobs: dict[str, Job] = {}
-    lock = threading.Lock()
 
     def pending() -> int:
         return sum(1 for r in store.runs() if r.review_state == "pending")
@@ -127,8 +125,8 @@ def build_router(
             )
         if system == "template":
             return Created(case_id=case.id, run_id=run_system(case, system))
-        job = Job(job_id=uuid.uuid4().hex[:12], case_id=case.id, state="running", steps=[])
-        jobs[job.job_id] = job
+        job_id = uuid.uuid4().hex[:12]
+        store.add_job(job_id, case.id, system)
 
         def on_step(name: str, arguments: str) -> None:
             label = STEP_LABEL.get(name, name)
@@ -136,25 +134,20 @@ def build_router(
                 args = json.loads(arguments or "{}")
             except json.JSONDecodeError:
                 args = {}
+            alts = args.get("alterations")
             detail = args.get("text") or (
-                ", ".join(a.get("text", "") for a in args.get("alterations", []))
-                if isinstance(args.get("alterations"), list)
-                else ""
+                ", ".join(a.get("text", "") for a in alts) if isinstance(alts, list) else ""
             )
-            with lock:
-                job.steps.append(f"{label}" + (f": {detail}" if detail else ""))
+            store.add_job_step(job_id, label + (f": {detail}" if detail else ""))
 
         def work() -> None:
             try:
-                run_id = run_system(case, system, on_step=on_step)
-                with lock:
-                    job.run_id, job.state = run_id, "done"
+                store.finish_job(job_id, run_system(case, system, on_step=on_step))
             except Exception as exc:  # reported to the page, not swallowed
-                with lock:
-                    job.state, job.error = "failed", str(exc)
+                store.fail_job(job_id, str(exc))
 
         threading.Thread(target=work, daemon=True).start()
-        return Created(case_id=case.id, job_id=job.job_id)
+        return Created(case_id=case.id, job_id=job_id)
 
     @api.get("/meta")
     def meta() -> Meta:
@@ -238,11 +231,10 @@ def build_router(
 
     @api.get("/jobs/{job_id}")
     def get_job(job_id: str) -> Job:
-        job = jobs.get(job_id)
+        job = store.job(job_id)
         if job is None:
             raise HTTPException(404, detail="No such job")
-        with lock:
-            return job.model_copy(deep=True)
+        return Job(**job)
 
     def row(r) -> RunRow:
         return RunRow(

@@ -1,14 +1,16 @@
 """SQLite store for the review workbench (Plan 06, D5).
 
-Three tables: cases as entered, runs (one brief each), and an audit log. The audit log is
+Four tables: cases as entered, runs (one brief each), an audit log and agent jobs. The audit log is
 append-only: triggers refuse UPDATE and DELETE, so every review decision stays on record. A run's
 review state is read from its latest audit event, never stored separately, so it can't drift from
-the log.
+the log. Jobs are stored so an agent run in progress survives a page reload, and a restart closes
+any job it interrupted instead of leaving a page polling forever (Plan 08).
 """
 
 import json
 import re
 import sqlite3
+import threading
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -44,7 +46,20 @@ CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit
 BEGIN SELECT RAISE(ABORT, 'the audit log is append-only'); END;
 CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit
 BEGIN SELECT RAISE(ABORT, 'the audit log is append-only'); END;
+CREATE TABLE IF NOT EXISTS jobs (
+    id TEXT PRIMARY KEY,
+    case_id TEXT NOT NULL REFERENCES cases(id),
+    system TEXT NOT NULL,
+    state TEXT NOT NULL CHECK (state IN ('running', 'done', 'failed')),
+    steps TEXT NOT NULL DEFAULT '[]',
+    run_id INTEGER REFERENCES runs(id),
+    error TEXT,
+    created TEXT NOT NULL,
+    updated TEXT NOT NULL
+);
 """
+
+INTERRUPTED = "The workbench restarted while this agent run was in progress. Run it again."
 
 REVIEW_STATES = {"created": "pending", "approved": "approved", "rejected": "rejected"}
 
@@ -88,6 +103,13 @@ class Store:
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        # Agent jobs write from a worker thread and requests from another: one writer at a time.
+        self.lock = threading.RLock()
+        with self.lock, self.db:
+            self.db.execute(
+                "UPDATE jobs SET state = 'failed', error = ?, updated = ? WHERE state = 'running'",
+                (INTERRUPTED, _now()),
+            )
 
     # Cases
 
@@ -96,7 +118,7 @@ class Store:
         return f"W{count + 1:03d}-{slug(hint)}"
 
     def add_case(self, case: CaseFile) -> None:
-        with self.db:
+        with self.lock, self.db:
             self.db.execute(
                 "INSERT INTO cases (id, created, body) VALUES (?, ?, ?)",
                 (case.id, _now(), case.model_dump_json()),
@@ -115,7 +137,7 @@ class Store:
     def add_run(
         self, brief: Brief, system: str, cost_usd: float = 0.0, trace: list[dict] | None = None
     ) -> int:
-        with self.db:
+        with self.lock, self.db:
             cur = self.db.execute(
                 "INSERT INTO runs (case_id, system, created, status, cost_usd, brief, trace) "
                 "VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -163,6 +185,55 @@ class Store:
             trace=json.loads(row["trace"]) if row["trace"] else None,
         )
 
+    # Agent jobs
+
+    def add_job(self, job_id: str, case_id: str, system: str) -> None:
+        with self.lock, self.db:
+            self.db.execute(
+                "INSERT INTO jobs (id, case_id, system, state, created, updated) "
+                "VALUES (?, ?, ?, 'running', ?, ?)",
+                (job_id, case_id, system, _now(), _now()),
+            )
+
+    def add_job_step(self, job_id: str, step: str) -> None:
+        with self.lock, self.db:
+            row = self.db.execute("SELECT steps FROM jobs WHERE id = ?", (job_id,)).fetchone()
+            steps = json.loads(row["steps"]) + [step]
+            self.db.execute(
+                "UPDATE jobs SET steps = ?, updated = ? WHERE id = ?",
+                (json.dumps(steps), _now(), job_id),
+            )
+
+    def finish_job(self, job_id: str, run_id: int) -> None:
+        with self.lock, self.db:
+            self.db.execute(
+                "UPDATE jobs SET state = 'done', run_id = ?, updated = ? WHERE id = ?",
+                (run_id, _now(), job_id),
+            )
+
+    def fail_job(self, job_id: str, error: str) -> None:
+        with self.lock, self.db:
+            self.db.execute(
+                "UPDATE jobs SET state = 'failed', error = ?, updated = ? WHERE id = ?",
+                (error, _now(), job_id),
+            )
+
+    def job(self, job_id: str) -> dict | None:
+        row = self.db.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()
+        if row is None:
+            return None
+        return {
+            "job_id": row["id"],
+            "case_id": row["case_id"],
+            "state": row["state"],
+            "steps": json.loads(row["steps"]),
+            "run_id": row["run_id"],
+            "error": row["error"],
+        }
+
+    def running_jobs(self) -> int:
+        return self.db.execute("SELECT COUNT(*) FROM jobs WHERE state = 'running'").fetchone()[0]
+
     # Reviews and the audit log
 
     def review(self, run_id: int, decision: str, reviewer: str, note: str) -> None:
@@ -174,7 +245,7 @@ class Store:
             raise ReviewNoteMissing("Add a note saying why.")
         if self.run(run_id) is None:
             raise KeyError(run_id)
-        with self.db:
+        with self.lock, self.db:
             self._log(run_id, decision, reviewer.strip(), note.strip())
 
     def history(self, run_id: int) -> list[AuditEvent]:
