@@ -131,3 +131,20 @@ def test_library_lists_latest_run_per_case(api):
     api.post("/api/cases", json=CASE)
     rows = api.get("/api/cases").json()
     assert len(rows) == 1 and rows[0]["title"] == "KRAS G12D in Lung Adenocarcinoma"
+
+
+def test_react_routes_fall_back_to_the_app(tmp_path):
+    web = tmp_path / "dist"
+    (web / "assets").mkdir(parents=True)
+    (web / "index.html").write_text("<div id=root></div>")
+    client = TestClient(create_app(tmp_path / "w.sqlite", SNAPSHOT, REFERENCE, web=web))
+    for path in ("/", "/cases/new", "/briefs/3"):
+        assert client.get(path).text == "<div id=root></div>"
+    assert client.get("/api/nope").status_code == 404
+
+
+def test_unbuilt_app_explains_how_to_build(tmp_path):
+    client = TestClient(
+        create_app(tmp_path / "w.sqlite", SNAPSHOT, REFERENCE, web=tmp_path / "none")
+    )
+    assert "npm run build" in client.get("/").text

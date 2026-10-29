@@ -1,0 +1,2258 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Variant workbench",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/meta": {
+   "get": {
+    "summary": "Meta",
+    "operationId": "meta_api_meta_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Meta"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/home": {
+   "get": {
+    "summary": "Get Home",
+    "operationId": "get_home_api_home_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Home"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/read": {
+   "post": {
+    "summary": "Read",
+    "operationId": "read_api_read_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReadIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Reading"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/preview": {
+   "post": {
+    "summary": "Get Preview",
+    "operationId": "get_preview_api_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Preview"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cases": {
+   "post": {
+    "summary": "Create Case",
+    "operationId": "create_case_api_cases_post",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaseIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Created"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "Library",
+    "operationId": "library_api_cases_get",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunRow"
+         },
+         "title": "Response Library Api Cases Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cases/{case_id}/runs": {
+   "post": {
+    "summary": "Rerun",
+    "operationId": "rerun_api_cases__case_id__runs_post",
+    "parameters": [
+     {
+      "name": "case_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Case Id"
+      }
+     },
+     {
+      "name": "system",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "template",
+        "agent"
+       ],
+       "type": "string",
+       "default": "template",
+       "title": "System"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Created"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/queue": {
+   "get": {
+    "summary": "Queue",
+    "operationId": "queue_api_queue_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RunRow"
+         },
+         "type": "array",
+         "title": "Response Queue Api Queue Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/briefs/{run_id}": {
+   "get": {
+    "summary": "Brief",
+    "operationId": "brief_api_briefs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BriefView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/briefs/{run_id}/review": {
+   "post": {
+    "summary": "Review",
+    "operationId": "review_api_briefs__run_id__review_post",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BriefView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/briefs/{run_id}/export": {
+   "get": {
+    "summary": "Export",
+    "operationId": "export_api_briefs__run_id__export_get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Export Api Briefs  Run Id  Export Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AlterationOut": {
+    "properties": {
+     "gene": {
+      "type": "string",
+      "title": "Gene"
+     },
+     "reported": {
+      "type": "string",
+      "title": "Reported"
+     },
+     "canonical": {
+      "type": "string",
+      "title": "Canonical"
+     },
+     "civic_variant_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Civic Variant Id"
+     },
+     "containing": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Containing"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "gene",
+     "reported",
+     "canonical",
+     "civic_variant_id",
+     "containing"
+    ],
+    "title": "AlterationOut"
+   },
+   "Body_create_case_cases_post": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "cancer": {
+      "type": "string",
+      "title": "Cancer",
+      "default": ""
+     },
+     "stage": {
+      "type": "string",
+      "title": "Stage",
+      "default": ""
+     },
+     "specimen": {
+      "type": "string",
+      "title": "Specimen",
+      "default": ""
+     },
+     "alterations": {
+      "type": "string",
+      "title": "Alterations",
+      "default": ""
+     },
+     "negatives": {
+      "type": "string",
+      "title": "Negatives",
+      "default": ""
+     },
+     "prior": {
+      "type": "string",
+      "title": "Prior",
+      "default": ""
+     },
+     "system": {
+      "type": "string",
+      "title": "System",
+      "default": "template"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "Body_create_case_cases_post"
+   },
+   "Body_rerun_cases__case_id__runs_post": {
+    "properties": {
+     "system": {
+      "type": "string",
+      "title": "System",
+      "default": "template"
+     }
+    },
+    "type": "object",
+    "title": "Body_rerun_cases__case_id__runs_post"
+   },
+   "Body_review_briefs__run_id__review_post": {
+    "properties": {
+     "decision": {
+      "type": "string",
+      "title": "Decision"
+     },
+     "reviewer": {
+      "type": "string",
+      "title": "Reviewer",
+      "default": ""
+     },
+     "note": {
+      "type": "string",
+      "title": "Note",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "decision"
+    ],
+    "title": "Body_review_briefs__run_id__review_post"
+   },
+   "Brief": {
+    "properties": {
+     "schema_version": {
+      "type": "integer",
+      "title": "Schema Version",
+      "default": 1
+     },
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "system": {
+      "type": "string",
+      "title": "System"
+     },
+     "status": {
+      "$ref": "#/components/schemas/Status"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "summary": {
+      "$ref": "#/components/schemas/CaseSummary"
+     },
+     "predictive": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SectionHeadline"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "prognostic": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SectionHeadline"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "therapy_rows": {
+      "items": {
+       "$ref": "#/components/schemas/TherapyRow"
+      },
+      "type": "array",
+      "title": "Therapy Rows"
+     },
+     "outcome_rows": {
+      "items": {
+       "$ref": "#/components/schemas/EvidenceEntry"
+      },
+      "type": "array",
+      "title": "Outcome Rows"
+     },
+     "conflicts": {
+      "items": {
+       "$ref": "#/components/schemas/ConflictStatement"
+      },
+      "type": "array",
+      "title": "Conflicts"
+     },
+     "not_applicable": {
+      "items": {
+       "$ref": "#/components/schemas/NotApplicableGroup"
+      },
+      "type": "array",
+      "title": "Not Applicable"
+     },
+     "unknowns": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Unknowns"
+     },
+     "flags": {
+      "items": {
+       "$ref": "#/components/schemas/FlagOut"
+      },
+      "type": "array",
+      "title": "Flags"
+     },
+     "records": {
+      "items": {
+       "$ref": "#/components/schemas/RecordOutcome"
+      },
+      "type": "array",
+      "title": "Records"
+     },
+     "text": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Text"
+     },
+     "provenance": {
+      "$ref": "#/components/schemas/Provenance"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "case_id",
+     "system",
+     "status",
+     "title",
+     "summary",
+     "provenance"
+    ],
+    "title": "Brief"
+   },
+   "BriefView": {
+    "properties": {
+     "run_id": {
+      "type": "integer",
+      "title": "Run Id"
+     },
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "system": {
+      "type": "string",
+      "title": "System"
+     },
+     "review_state": {
+      "type": "string",
+      "title": "Review State"
+     },
+     "brief": {
+      "$ref": "#/components/schemas/Brief"
+     },
+     "evidence_map": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EvidenceMap"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "question_fact": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Question Fact"
+     },
+     "audit": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewEvent"
+      },
+      "type": "array",
+      "title": "Audit"
+     },
+     "trace": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trace"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "case_id",
+     "system",
+     "review_state",
+     "brief",
+     "evidence_map",
+     "question_fact",
+     "audit",
+     "trace"
+    ],
+    "title": "BriefView"
+   },
+   "CancerReading": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "same",
+       "broad",
+       "other",
+       "unrecognised",
+       "unknown"
+      ],
+      "title": "Kind"
+     },
+     "level": {
+      "type": "integer",
+      "title": "Level"
+     },
+     "disease": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Disease"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "level",
+     "disease",
+     "message"
+    ],
+    "title": "CancerReading"
+   },
+   "CaseIn": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "gene": {
+      "type": "string",
+      "title": "Gene"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "cancer": {
+      "type": "string",
+      "title": "Cancer",
+      "default": ""
+     },
+     "stage": {
+      "type": "string",
+      "title": "Stage",
+      "default": ""
+     },
+     "specimen": {
+      "type": "string",
+      "title": "Specimen",
+      "default": ""
+     },
+     "negatives": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Negatives",
+      "default": []
+     },
+     "prior": {
+      "items": {
+       "$ref": "#/components/schemas/Therapy"
+      },
+      "type": "array",
+      "title": "Prior",
+      "default": []
+     },
+     "system": {
+      "type": "string",
+      "enum": [
+       "template",
+       "agent"
+      ],
+      "title": "System",
+      "default": "template"
+     }
+    },
+    "type": "object",
+    "required": [
+     "question",
+     "gene",
+     "text"
+    ],
+    "title": "CaseIn"
+   },
+   "CaseSummary": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "cancer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cancer"
+     },
+     "disease": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Disease"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "specimen": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Specimen"
+     },
+     "alterations": {
+      "items": {
+       "$ref": "#/components/schemas/AlterationOut"
+      },
+      "type": "array",
+      "title": "Alterations"
+     },
+     "progressed_therapies": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Progressed Therapies"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "question",
+     "cancer",
+     "disease",
+     "stage",
+     "specimen",
+     "alterations",
+     "progressed_therapies"
+    ],
+    "title": "CaseSummary"
+   },
+   "Chip": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "tone": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "broader",
+       "conflict",
+       "na",
+       "context"
+      ],
+      "title": "Tone"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count",
+      "default": 1
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "tone"
+    ],
+    "title": "Chip"
+   },
+   "ConflictKind": {
+    "type": "string",
+    "enum": [
+     "same_profile",
+     "cross_level"
+    ],
+    "title": "ConflictKind"
+   },
+   "ConflictStatement": {
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/ConflictKind"
+     },
+     "therapy": {
+      "type": "string",
+      "title": "Therapy"
+     },
+     "eids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Eids"
+     },
+     "sentence": {
+      "type": "string",
+      "title": "Sentence"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "kind",
+     "therapy",
+     "eids",
+     "sentence"
+    ],
+    "title": "ConflictStatement"
+   },
+   "Created": {
+    "properties": {
+     "run_id": {
+      "type": "integer",
+      "title": "Run Id"
+     },
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "case_id"
+    ],
+    "title": "Created"
+   },
+   "Direction": {
+    "type": "string",
+    "enum": [
+     "SUPPORTS",
+     "DOES_NOT_SUPPORT",
+     "NA"
+    ],
+    "title": "Direction"
+   },
+   "EvidenceEntry": {
+    "properties": {
+     "eid": {
+      "type": "integer",
+      "title": "Eid"
+     },
+     "match_class": {
+      "$ref": "#/components/schemas/MatchClass"
+     },
+     "evidence_type": {
+      "$ref": "#/components/schemas/EvidenceType"
+     },
+     "significance": {
+      "$ref": "#/components/schemas/Significance"
+     },
+     "direction": {
+      "$ref": "#/components/schemas/Direction"
+     },
+     "level": {
+      "$ref": "#/components/schemas/Level"
+     },
+     "rating": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rating"
+     },
+     "disease": {
+      "type": "string",
+      "title": "Disease"
+     },
+     "profile": {
+      "type": "string",
+      "title": "Profile"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "eid",
+     "match_class",
+     "evidence_type",
+     "significance",
+     "direction",
+     "level",
+     "rating",
+     "disease",
+     "profile"
+    ],
+    "title": "EvidenceEntry",
+    "description": "One record shown as evidence, with the fields a reader needs and the evaluator checks."
+   },
+   "EvidenceMap": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "lanes": {
+      "items": {
+       "$ref": "#/components/schemas/Lane"
+      },
+      "type": "array",
+      "title": "Lanes"
+     },
+     "explanations": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/Explanation"
+      },
+      "type": "object",
+      "title": "Explanations"
+     },
+     "default_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Default Key"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "lanes",
+     "explanations",
+     "default_key"
+    ],
+    "title": "EvidenceMap"
+   },
+   "EvidenceType": {
+    "type": "string",
+    "enum": [
+     "PREDICTIVE",
+     "PROGNOSTIC"
+    ],
+    "title": "EvidenceType"
+   },
+   "ExcludeReason": {
+    "type": "string",
+    "enum": [
+     "near_match",
+     "wrong_context",
+     "combination_partner_absent",
+     "context_missing",
+     "negation_unverified"
+    ],
+    "title": "ExcludeReason",
+    "description": "Why a record must stay out of the main evidence (scope \u00a76, case-format.md \u00a73)."
+   },
+   "Explanation": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "verdict": {
+      "type": "string",
+      "title": "Verdict"
+     },
+     "tone": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "broader",
+       "conflict",
+       "na",
+       "context"
+      ],
+      "title": "Tone"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "col_a": {
+      "type": "string",
+      "title": "Col A"
+     },
+     "col_b": {
+      "type": "string",
+      "title": "Col B"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/Row"
+      },
+      "type": "array",
+      "title": "Rows"
+     },
+     "facts": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Facts"
+     },
+     "why": {
+      "type": "string",
+      "title": "Why"
+     },
+     "eids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Eids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "verdict",
+     "tone",
+     "title",
+     "col_a",
+     "col_b",
+     "rows",
+     "facts",
+     "why",
+     "eids"
+    ],
+    "title": "Explanation"
+   },
+   "Finding": {
+    "properties": {
+     "gene": {
+      "type": "string",
+      "title": "Gene"
+     },
+     "reported": {
+      "type": "string",
+      "title": "Reported"
+     }
+    },
+    "type": "object",
+    "required": [
+     "gene",
+     "reported"
+    ],
+    "title": "Finding"
+   },
+   "Flag": {
+    "type": "string",
+    "enum": [
+     "missing_context",
+     "prior_therapy_progressed",
+     "fusion_partner_unknown",
+     "broader_only"
+    ],
+    "title": "Flag"
+   },
+   "FlagOut": {
+    "properties": {
+     "flag": {
+      "$ref": "#/components/schemas/Flag"
+     },
+     "detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Detail"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "flag"
+    ],
+    "title": "FlagOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Headline": {
+    "type": "string",
+    "enum": [
+     "exact_evidence",
+     "no_exact_evidence"
+    ],
+    "title": "Headline"
+   },
+   "Home": {
+    "properties": {
+     "scene": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Scene"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "results": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Results"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "scene",
+     "results"
+    ],
+    "title": "Home"
+   },
+   "Lane": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "broader",
+       "set_aside"
+      ],
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "chips": {
+      "items": {
+       "$ref": "#/components/schemas/Chip"
+      },
+      "type": "array",
+      "title": "Chips"
+     },
+     "groups": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Groups"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "count",
+     "chips",
+     "groups"
+    ],
+    "title": "Lane"
+   },
+   "Level": {
+    "type": "string",
+    "enum": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ],
+    "title": "Level"
+   },
+   "MatchClass": {
+    "type": "string",
+    "enum": [
+     "exact",
+     "broader_alteration",
+     "broader_context"
+    ],
+    "title": "MatchClass",
+    "description": "Classes a record may have when it appears in the main evidence (scope \u00a76)."
+   },
+   "Meta": {
+    "properties": {
+     "snapshot": {
+      "type": "string",
+      "title": "Snapshot"
+     },
+     "agent": {
+      "type": "boolean",
+      "title": "Agent"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "pending": {
+      "type": "integer",
+      "title": "Pending"
+     }
+    },
+    "type": "object",
+    "required": [
+     "snapshot",
+     "agent",
+     "model",
+     "pending"
+    ],
+    "title": "Meta"
+   },
+   "NotApplicableGroup": {
+    "properties": {
+     "reason": {
+      "$ref": "#/components/schemas/ExcludeReason"
+     },
+     "profile": {
+      "type": "string",
+      "title": "Profile"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "eids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Eids"
+     },
+     "in_case_context": {
+      "type": "boolean",
+      "title": "In Case Context"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "reason",
+     "profile",
+     "count",
+     "eids",
+     "in_case_context"
+    ],
+    "title": "NotApplicableGroup"
+   },
+   "Preview": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "exact": {
+      "type": "integer",
+      "title": "Exact"
+     },
+     "broader": {
+      "type": "integer",
+      "title": "Broader"
+     },
+     "set_aside": {
+      "type": "integer",
+      "title": "Set Aside"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "message",
+     "exact",
+     "broader",
+     "set_aside"
+    ],
+    "title": "Preview"
+   },
+   "PreviewIn": {
+    "properties": {
+     "gene": {
+      "type": "string",
+      "title": "Gene"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text",
+      "default": ""
+     },
+     "cancer": {
+      "type": "string",
+      "title": "Cancer",
+      "default": ""
+     },
+     "negatives": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Negatives",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "gene"
+    ],
+    "title": "PreviewIn"
+   },
+   "Provenance": {
+    "properties": {
+     "snapshot": {
+      "type": "string",
+      "title": "Snapshot"
+     },
+     "release": {
+      "type": "string",
+      "title": "Release"
+     },
+     "evidence_sha256": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Evidence Sha256"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "snapshot",
+     "release",
+     "evidence_sha256"
+    ],
+    "title": "Provenance"
+   },
+   "ReadIn": {
+    "properties": {
+     "gene": {
+      "type": "string",
+      "title": "Gene"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text",
+      "default": ""
+     },
+     "cancer": {
+      "type": "string",
+      "title": "Cancer",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "gene"
+    ],
+    "title": "ReadIn"
+   },
+   "Reading": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "agent",
+       "mismatch",
+       "unread",
+       "unsupported",
+       "scope",
+       "empty"
+      ],
+      "title": "Status"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "gene": {
+      "type": "string",
+      "title": "Gene"
+     },
+     "canonical": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Canonical"
+     },
+     "containing": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Containing",
+      "default": []
+     },
+     "ref": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pos"
+     },
+     "alt": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alt"
+     },
+     "ref_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ref Name"
+     },
+     "alt_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Alt Name"
+     },
+     "reference_at_pos": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference At Pos"
+     },
+     "window": {
+      "items": {
+       "$ref": "#/components/schemas/Residue"
+      },
+      "type": "array",
+      "title": "Window",
+      "default": []
+     },
+     "cancer": {
+      "$ref": "#/components/schemas/CancerReading"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "message",
+     "gene",
+     "cancer"
+    ],
+    "title": "Reading"
+   },
+   "RecordOutcome": {
+    "properties": {
+     "eid": {
+      "type": "integer",
+      "title": "Eid"
+     },
+     "outcome": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MatchClass"
+       },
+       {
+        "$ref": "#/components/schemas/ExcludeReason"
+       }
+      ],
+      "title": "Outcome"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "eid",
+     "outcome",
+     "reason"
+    ],
+    "title": "RecordOutcome"
+   },
+   "Residue": {
+    "properties": {
+     "n": {
+      "type": "integer",
+      "title": "N"
+     },
+     "aa": {
+      "type": "string",
+      "title": "Aa"
+     },
+     "at": {
+      "type": "boolean",
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "n",
+     "aa",
+     "at"
+    ],
+    "title": "Residue"
+   },
+   "Results": {
+    "properties": {
+     "agent_status": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Agent Status"
+     },
+     "template_status": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Template Status"
+     },
+     "traps": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Traps"
+     },
+     "unsafe_repairs": {
+      "prefixItems": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Unsafe Repairs"
+     },
+     "cost_per_run": {
+      "type": "number",
+      "title": "Cost Per Run"
+     },
+     "median_seconds": {
+      "type": "number",
+      "title": "Median Seconds"
+     }
+    },
+    "type": "object",
+    "required": [
+     "agent_status",
+     "template_status",
+     "traps",
+     "unsafe_repairs",
+     "cost_per_run",
+     "median_seconds"
+    ],
+    "title": "Results"
+   },
+   "ReviewEvent": {
+    "properties": {
+     "at": {
+      "type": "string",
+      "title": "At"
+     },
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "at",
+     "action",
+     "actor",
+     "note"
+    ],
+    "title": "ReviewEvent"
+   },
+   "ReviewIn": {
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "approved",
+       "rejected"
+      ],
+      "title": "Decision"
+     },
+     "reviewer": {
+      "type": "string",
+      "title": "Reviewer"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "decision",
+     "reviewer",
+     "note"
+    ],
+    "title": "ReviewIn"
+   },
+   "Row": {
+    "properties": {
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "a": {
+      "type": "string",
+      "title": "A"
+     },
+     "b": {
+      "type": "string",
+      "title": "B"
+     },
+     "mark": {
+      "type": "string",
+      "enum": [
+       "=",
+       "\u2248",
+       "\u2260",
+       "\u00b7"
+      ],
+      "title": "Mark"
+     }
+    },
+    "type": "object",
+    "required": [
+     "label",
+     "a",
+     "b",
+     "mark"
+    ],
+    "title": "Row"
+   },
+   "RunRow": {
+    "properties": {
+     "run_id": {
+      "type": "integer",
+      "title": "Run Id"
+     },
+     "case_id": {
+      "type": "string",
+      "title": "Case Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "system": {
+      "type": "string",
+      "title": "System"
+     },
+     "review_state": {
+      "type": "string",
+      "title": "Review State"
+     },
+     "created": {
+      "type": "string",
+      "title": "Created"
+     },
+     "cost_usd": {
+      "type": "number",
+      "title": "Cost Usd"
+     }
+    },
+    "type": "object",
+    "required": [
+     "run_id",
+     "case_id",
+     "title",
+     "status",
+     "system",
+     "review_state",
+     "created",
+     "cost_usd"
+    ],
+    "title": "RunRow"
+   },
+   "Scene": {
+    "properties": {
+     "typed": {
+      "type": "string",
+      "title": "Typed"
+     },
+     "canonical": {
+      "type": "string",
+      "title": "Canonical"
+     },
+     "window": {
+      "items": {
+       "$ref": "#/components/schemas/Residue"
+      },
+      "type": "array",
+      "title": "Window"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Counts"
+     },
+     "exact": {
+      "items": {
+       "$ref": "#/components/schemas/SceneChip"
+      },
+      "type": "array",
+      "title": "Exact"
+     },
+     "conflict": {
+      "items": {
+       "$ref": "#/components/schemas/SceneChip"
+      },
+      "type": "array",
+      "title": "Conflict"
+     },
+     "spotlight": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SceneChip"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "spotlight_explanation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Explanation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "conflict_explanation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Explanation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "typed",
+     "canonical",
+     "window",
+     "counts",
+     "exact",
+     "conflict",
+     "spotlight",
+     "spotlight_explanation",
+     "conflict_explanation"
+    ],
+    "title": "Scene"
+   },
+   "SceneChip": {
+    "properties": {
+     "eid": {
+      "type": "integer",
+      "title": "Eid"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     }
+    },
+    "type": "object",
+    "required": [
+     "eid",
+     "label"
+    ],
+    "title": "SceneChip"
+   },
+   "SectionHeadline": {
+    "properties": {
+     "headline": {
+      "$ref": "#/components/schemas/Headline"
+     },
+     "sentence": {
+      "type": "string",
+      "title": "Sentence"
+     },
+     "eids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Eids"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "headline",
+     "sentence",
+     "eids"
+    ],
+    "title": "SectionHeadline"
+   },
+   "Significance": {
+    "type": "string",
+    "enum": [
+     "SENSITIVITYRESPONSE",
+     "REDUCED_SENSITIVITY",
+     "RESISTANCE",
+     "ADVERSE_RESPONSE",
+     "BETTER_OUTCOME",
+     "POOR_OUTCOME",
+     "NA"
+    ],
+    "title": "Significance"
+   },
+   "Status": {
+    "type": "string",
+    "enum": [
+     "brief",
+     "context_required",
+     "outside_scope",
+     "not_supported",
+     "cannot_normalize"
+    ],
+    "title": "Status"
+   },
+   "Therapy": {
+    "properties": {
+     "therapy": {
+      "type": "string",
+      "title": "Therapy"
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "progressed",
+       "responding",
+       "stopped",
+       "unknown"
+      ],
+      "title": "Outcome",
+      "default": "unknown"
+     }
+    },
+    "type": "object",
+    "required": [
+     "therapy"
+    ],
+    "title": "Therapy"
+   },
+   "TherapyRow": {
+    "properties": {
+     "therapies": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Therapies"
+     },
+     "best_level": {
+      "$ref": "#/components/schemas/Level"
+     },
+     "exact": {
+      "items": {
+       "$ref": "#/components/schemas/EvidenceEntry"
+      },
+      "type": "array",
+      "title": "Exact"
+     },
+     "broader": {
+      "items": {
+       "$ref": "#/components/schemas/EvidenceEntry"
+      },
+      "type": "array",
+      "title": "Broader"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Notes"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "therapies",
+     "best_level",
+     "exact",
+     "broader"
+    ],
+    "title": "TherapyRow"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

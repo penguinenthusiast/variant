@@ -21,7 +21,6 @@ eda = [
 ]
 workbench = [
     "fastapi>=0.115",
-    "jinja2>=3.1",
     "python-multipart>=0.0.9",
     "uvicorn>=0.30",
 ]
@@ -34,7 +33,6 @@ build-backend = "uv_build"
 dev = [
     "fastapi>=0.115",
     "httpx>=0.27",
-    "jinja2>=3.1",
     "pandas>=2.2",
     "pytest>=9.1.1",
     "python-multipart>=0.0.9",

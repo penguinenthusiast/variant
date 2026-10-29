@@ -1,0 +1,38 @@
+/* Specimen tokens (canvas iteration 2). Contrast ratios were checked on the token sheet. */
+:root {
+  --paper: #f4efe6; --slide: #ede6d9; --surface: #ffffff; --sunk: #fbf9f5;
+  --ink: #1e1b2e; --ink-2: #3a3648; --muted: #5e5a6b; --faint: #8f88a0;
+  --line: #d8cfbf; --line-soft: #ede6d9; --field: #c9bfae;
+  --primary: #4a3b8c; --primary-ink: #ffffff; --signal: #a8436a;
+  --exact-bg: #4a3b8c; --exact-fg: #ffffff; --exact-wash: #f1eefa;
+  --broad-bg: #e3ddf2; --broad-fg: #3b2f70; --broad-line: #9d8fdb; --broad-wash: #f7f5fc; --broad-dot: #7e6fc9;
+  --conflict-bg: #f6dce5; --conflict-fg: #8c2f52; --conflict-line: #a8436a;
+  --context-bg: #f3e3c4; --context-fg: #6e4a0e;
+  --aside-bg: #e6e1d8; --aside-fg: #4f4a42; --aside-line: #b9ae9b; --aside-wash: #f8f5ef; --aside-dot: #c9bfae; --aside-dot-on: #7a6f5c;
+  --ok-bg: #e4f0e9; --ok-fg: #235c40;
+  --shadow: 0 24px 60px rgba(30, 27, 46, 0.08);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --quick: 120ms; --standard: 240ms; --slow: 480ms;
+  --pad: 24px; --gap: 24px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15131d; --slide: #1c1a26; --surface: #1f1c29; --sunk: #191722;
+    --ink: #eee9f4; --ink-2: #d9d3e4; --muted: #b3acc2; --faint: #8f88a0;
+    --line: #3a3648; --line-soft: #2a2733; --field: #4a4559;
+    --primary: #b2a5f0; --primary-ink: #15131d; --signal: #ee9dbd;
+    --exact-bg: #b2a5f0; --exact-fg: #15131d; --exact-wash: #24203a;
+    --broad-bg: #2e2848; --broad-fg: #cfc6f7; --broad-line: #6f62b8; --broad-wash: #211e30; --broad-dot: #8f82d8;
+    --conflict-bg: #43222f; --conflict-fg: #f2b3ca; --conflict-line: #ee9dbd;
+    --context-bg: #3d2f14; --context-fg: #ebcb8b;
+    --aside-bg: #2a2733; --aside-fg: #bdb7c9; --aside-line: #55506a; --aside-wash: #1d1b25; --aside-dot: #4a4559; --aside-dot-on: #a89fbc;
+    --ok-bg: #1c3328; --ok-fg: #8fd3ad;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+@media (max-width: 760px) { :root { --pad: 16px; } }

@@ -1,0 +1,36 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
+import { api } from "../api/client";
+import "./Nav.css";
+
+export default function Nav() {
+  const { pathname } = useLocation();
+  const [pending, setPending] = useState<number | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const overlay = pathname === "/";
+
+  useEffect(() => {
+    api.meta().then((m) => setPending(m.pending)).catch(() => setPending(null));
+  }, [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  return (
+    <header className={`nav ${overlay ? "overlay" : ""} ${scrolled || !overlay ? "solid" : ""}`}>
+      <nav className="wrap nav-row" aria-label="Main">
+        <Link to="/" className="brand serif">Variant</Link>
+        {overlay && <a className="nav-sec" href="#how">How it works</a>}
+        {overlay && <a className="nav-sec" href="#cases">What it catches</a>}
+        <NavLink className="nav-sec" to="/cases" end>Library</NavLink>
+        <NavLink className="nav-sec" to="/queue">
+          Review queue {pending ? <span className="badge">{pending}</span> : null}
+        </NavLink>
+        <Link to="/cases/new" className="btn nav-cta">Enter a case</Link>
+      </nav>
+    </header>
+  );
+}
