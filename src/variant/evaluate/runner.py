@@ -16,6 +16,7 @@ from pydantic import Field, ValidationError
 from variant.brief.build import build_brief
 from variant.brief.model import Brief, CaseSummary, Provenance
 from variant.cases import CaseFile
+from variant.evaluate.freeze import check_frozen
 from variant.evaluate.metrics import (
     HIGHER_IS_BETTER,
     LOWER_IS_BETTER,
@@ -68,6 +69,7 @@ class Scorecard(ScoreModel):
     split: str
     snapshot: str
     reviewed: bool  # whether a person has marked every label-specific forbidden claim
+    code_version: str | None = None  # '<tag>@<commit>' for held-out runs (Plan 06, D3)
     cost_usd: float = 0.0
     cases: list[CaseScore]
     totals: dict[str, MetricScore] = Field(default_factory=dict)
@@ -176,6 +178,7 @@ def run(
 ) -> tuple[Scorecard, dict[str, Brief]]:
     sets = load_case_sets(case_sets)
     spec = sets[set_name]
+    code_version = check_frozen(case_sets.parent.parent) if spec["split"] == "held_out" else None
     report = validate_dir(_root(case_sets, spec))
     if not report.ok:
         raise ValueError("case set does not validate: " + "; ".join(map(str, report.problems)))
@@ -250,6 +253,7 @@ def run(
         split=spec["split"],
         snapshot=snapshot.name,
         reviewed=reviewed,
+        code_version=code_version,
         cost_usd=round(sum(c.cost_usd for c in cases), 6),
         cases=cases,
     )

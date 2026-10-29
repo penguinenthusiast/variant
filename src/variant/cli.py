@@ -299,17 +299,23 @@ def _evaluate(system: str, case_set: str, release: date, runs: int = 3) -> int:
         from variant.agent.loop import AGENT_VERSION
 
         traces = RUNS / "traces" / _safe(f"{system}@{AGENT_VERSION}")
-    card, briefs = run(
-        system,
-        case_set,
-        _snapshot_dir(release),
-        REFERENCE,
-        CASE_SETS,
-        reviews,
-        runs=runs,
-        client=client,
-        traces=traces,
-    )
+    from variant.evaluate.freeze import FreezeError
+
+    try:
+        card, briefs = run(
+            system,
+            case_set,
+            _snapshot_dir(release),
+            REFERENCE,
+            CASE_SETS,
+            reviews,
+            runs=runs,
+            client=client,
+            traces=traces,
+        )
+    except FreezeError as exc:
+        print(f"refusing a held-out run: {exc}")
+        return 1
     stem = f"eval-{_safe(card.system)}-{case_set}-{release.isoformat()}"
     Path("reports").mkdir(exist_ok=True)
     (Path("reports") / f"{stem}.json").write_text(

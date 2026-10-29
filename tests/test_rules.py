@@ -120,6 +120,11 @@ def test_missing_context_role_requires_context_required_status(pilot_copy, edit)
     assert "disagree" in only_problem(pilot_copy, path).message
 
 
+def test_out_of_scope_role_requires_a_scope_stop(pilot_copy, edit):
+    path = edit("labels", P01, lambda d: d.update(role="out_of_scope"))
+    assert "out_of_scope" in only_problem(pilot_copy, path).message
+
+
 def test_context_required_needs_the_missing_context_flag(pilot_copy, edit):
     path = edit("labels", P03, lambda d: d.update(required_flags=[]))
     assert "needs missing_context" in only_problem(pilot_copy, path).message

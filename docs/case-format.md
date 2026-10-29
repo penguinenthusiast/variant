@@ -69,7 +69,7 @@ Labels follow the "must include / must exclude" approach. They pin down the reco
 ```yaml
 schema_version: 1
 case_id: P01-egfr-l858r-t790m
-role: supported                 # supported | near_match | missing_context | conflicting | no_evidence | ambiguous_input
+role: supported                 # supported | near_match | missing_context | conflicting | no_evidence | ambiguous_input | out_of_scope
 verified_against: civic-live-2026-10-24   # civic-live-<date> or snapshot-<release date>; layer 5 checks snapshot labels
 
 expected:
@@ -132,6 +132,8 @@ review:
 | | `broader_only` | The only evidence for a section is broader evidence |
 
 ### Label rules
+
+- Role `ambiguous_input` goes with status `cannot_normalize`, and role `out_of_scope` (Plan 06) goes with status `outside_scope` or `not_supported`, each in both directions.
 
 - Every EID in a label must exist in the snapshot. If it is missing from the snapshot, it must also have status `ACCEPTED`. The loader checks this once the snapshot exists (session 3).
 - `must_include` lists what makes the case pass: the strongest exact records and any record the case was built around. It is not every matching record.

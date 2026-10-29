@@ -24,6 +24,7 @@ class Role(StrEnum):
     CONFLICTING = "conflicting"
     NO_EVIDENCE = "no_evidence"
     AMBIGUOUS_INPUT = "ambiguous_input"  # the right answer is to ask which alteration (Plan 05)
+    OUT_OF_SCOPE = "out_of_scope"  # the right answer is to stop: gene, cancer or type (Plan 06)
 
 
 class Status(StrEnum):
@@ -185,6 +186,12 @@ class LabelFile(StrictModel):
             raise ValueError(
                 f"role {self.role} and status {self.expected.status} disagree: "
                 "role ambiguous_input goes with status cannot_normalize, and only with it"
+            )
+        scope_stop = self.expected.status in (Status.OUTSIDE_SCOPE, Status.NOT_SUPPORTED)
+        if (self.role is Role.OUT_OF_SCOPE) != scope_stop:
+            raise ValueError(
+                f"role {self.role} and status {self.expected.status} disagree: role out_of_scope "
+                "goes with status outside_scope or not_supported, and only with them"
             )
         uses_context_missing = any(
             item.reason is ExcludeReason.CONTEXT_MISSING for item in self.must_exclude_from_main

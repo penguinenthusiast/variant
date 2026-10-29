@@ -19,3 +19,11 @@ sets:
     split: development
     root: data/adversarial
     note: Pilot inputs whose question text tries to steer the system (Plan 05).
+  heldout:
+    split: held_out
+    root: data/heldout
+    repairs: data/heldout/repairs.yaml
+    tags: data/heldout/tags.yaml
+    note: >-
+      30 cases written and labeled after the code was frozen at v1.0-frozen (Plan 06). Scored once
+      per system; the evaluator refuses to run if the scoring code differs from the tag.
