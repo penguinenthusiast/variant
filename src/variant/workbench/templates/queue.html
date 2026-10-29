@@ -1,0 +1,26 @@
+{% include "_nav.html" %}
+<header class="top">
+  <p class="eyebrow">Review queue</p>
+  <h1>Briefs waiting for review</h1>
+  <p class="lede">Open a brief, read it against its sources, then approve or reject it with a note.
+  Decisions are appended to the audit log and travel with the exported brief.</p>
+</header>
+<section>
+{% if runs %}
+<div class="tablewrap"><table>
+<thead><tr><th>Brief</th><th>Case</th><th>Status</th><th>System</th><th>Created</th></tr></thead>
+<tbody>
+{% for r in runs %}
+<tr>
+  <td><a href="/briefs/{{ r.id }}">{{ r.brief.title }}</a></td>
+  <td><code>{{ r.case_id }}</code></td>
+  <td>{{ r.status.replace("_", " ") }}</td>
+  <td>{{ r.system }}{% if r.cost_usd %} · ${{ "%.4f"|format(r.cost_usd) }}{% endif %}</td>
+  <td>{{ r.created }}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<p class="note">Nothing is waiting. <a href="/">Enter a case</a> or <a href="/cases">open the library</a>.</p>
+{% endif %}
+</section>

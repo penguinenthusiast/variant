@@ -18,3 +18,7 @@ wheels/
 # Tool caches
 .pytest_cache/
 .ruff_cache/
+
+# Workbench database (local review state)
+runs/workbench.sqlite
+runs/workbench-demo.sqlite

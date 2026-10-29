@@ -1,0 +1,41 @@
+{% include "_nav.html" %}
+<!-- end nav -->
+{% if tools %}
+<section>
+  <h2>How the agent got here</h2>
+  <p class="note">Every tool call in this run, in order. Rephrasings of the case text show up as
+  repeated normalize calls.</p>
+  <ol style="margin:0;padding-left:1.4em;display:grid;gap:6px">
+  {% for t in tools %}
+    <li><code>{{ t.name }}</code> <code>{{ t.arguments }}</code><br>
+      <span class="muted" style="font-size:0.85rem">{{ dumps(t.result) }}</span></li>
+  {% endfor %}
+  </ol>
+</section>
+{% endif %}
+<section id="review">
+  <h2>Review · <span class="wb-state {{ run.review_state }}">{{ run.review_state }}</span></h2>
+  {% if error %}<div class="wb-errors" role="alert">{{ error }}</div>{% endif %}
+  <form class="wb-form" method="post" action="/briefs/{{ run.id }}/review">
+    <div class="grid2">
+      <label>Reviewer <input type="text" name="reviewer" required placeholder="your name"></label>
+      <fieldset class="wb-radio" style="border:0;padding:0;margin:0;align-self:end">
+        <label style="all:unset"><input type="radio" name="decision" value="approved" checked> Approve</label>
+        <label style="all:unset"><input type="radio" name="decision" value="rejected"> Reject</label>
+      </fieldset>
+    </div>
+    <label>Note · required
+      <textarea name="note" required placeholder="What you checked, or what's wrong"></textarea>
+    </label>
+    <button class="wb-btn" type="submit">Record decision</button>
+  </form>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>Event</th><th>By</th><th>Note</th></tr></thead>
+    <tbody>{% for e in history %}<tr><td>{{ e.at }}</td><td>{{ e.action }}</td><td>{{ e.actor }}</td><td>{{ e.note or "" }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="note">The audit log is append-only. <a href="/briefs/{{ run.id }}.json">Export this brief as JSON</a>, with its review attached.</p>
+  <form method="post" action="/cases/{{ run.case_id }}/runs" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="wb-btn ghost" name="system" value="template">Run the template again</button>
+    {% if agent %}<button class="wb-btn ghost" name="system" value="agent">Run the agent on this case</button>{% endif %}
+  </form>
+</section>

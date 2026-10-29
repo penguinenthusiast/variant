@@ -11,7 +11,10 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 NonEmptyStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 GeneSymbol = Annotated[str, StringConstraints(pattern=r"^[A-Z][A-Z0-9-]*$")]
-CaseId = Annotated[str, StringConstraints(pattern=r"^[PB]\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$")]
+# P = pilot, B = benchmark, W = entered in the workbench (Plan 06)
+CaseId = Annotated[
+    str, StringConstraints(pattern=r"^(?:[PB]\d{2}|W\d{3,})-[a-z0-9]+(?:-[a-z0-9]+)*$")
+]
 
 # Text that would reveal the answer key if it appeared in a case
 # (case-format.md §2, "Never in a case file").

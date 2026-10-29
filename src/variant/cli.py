@@ -10,6 +10,7 @@ variant match-check [ROOT] --snapshot DATE   compare matcher output with every l
 variant brief CASE.yaml --snapshot DATE      write the evidence brief (JSON + HTML)
 variant evaluate --set dev --snapshot DATE   score a system on a case set; exits 1 on a regression
 variant failures --snapshot DATE             check the held-out failure review and write its report
+variant workbench --snapshot DATE            start the local review workbench on 127.0.0.1:8000
 variant review-sheet --set dev               write the forbidden-claims checklist
 variant agent smoke --model ID --snapshot DATE         check one model on one case (paid)
 variant agent run CASE.yaml --model ID --snapshot DATE run one case and write its trace (paid)
@@ -111,6 +112,11 @@ def main(argv: list[str] | None = None) -> int:
     failures.add_argument("--set", dest="case_set", default="heldout")
     failures.add_argument("--snapshot", type=_release_date, required=True)
 
+    bench = commands.add_parser("workbench", help="start the local review workbench")
+    bench.add_argument("--snapshot", type=_release_date, required=True)
+    bench.add_argument("--db", type=Path, default=RUNS / "workbench.sqlite")
+    bench.add_argument("--port", type=int, default=8000)
+
     sheet = commands.add_parser("review-sheet", help="write the forbidden-claims checklist")
     sheet.add_argument("--system", default="template")
     sheet.add_argument("--set", dest="case_set", default="dev")
@@ -124,6 +130,8 @@ def main(argv: list[str] | None = None) -> int:
         return _agent(args.action, args.case, args.model, args.snapshot)
     if args.command == "compare":
         return _compare(args.snapshot)
+    if args.command == "workbench":
+        return _workbench(args.snapshot, args.db, args.port)
     if args.command == "failures":
         return _failures(args.case_set, args.snapshot)
     if args.command == "review-sheet":
@@ -415,6 +423,29 @@ def _compare(release: date) -> int:
 
         trace.with_suffix(".html").write_text(render_trace(trace), encoding="utf-8")
     print(f"wrote {out} ({len(cards)} scorecards)")
+    return 0
+
+
+def _workbench(release: date, db: Path, port: int) -> int:
+    try:
+        import uvicorn
+
+        from variant.workbench.app import create_app
+    except ImportError:
+        print("the workbench needs its extra: uv run --extra workbench variant workbench ...")
+        return 1
+    from variant.agent.client import MissingKey
+
+    try:
+        _llm_client()
+        client_factory = _llm_client
+    except MissingKey:
+        print("no OpenRouter key: the agent is off; run with --env-file .env to enable it")
+        client_factory = None
+    db.parent.mkdir(parents=True, exist_ok=True)
+    app = create_app(db, _snapshot_dir(release), REFERENCE, client_factory)
+    print(f"Variant workbench on http://127.0.0.1:{port} (local only; Ctrl+C to stop)", flush=True)
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
     return 0
 
 

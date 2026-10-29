@@ -18,7 +18,7 @@ variant/data/pilot/
 - All files are YAML, validated by Pydantic models. A file that fails validation stops the run.
 - Author notes go in YAML `#` comments. Comments never reach Variant.
 
-**IDs:** `P` = pilot, `B` = benchmark, then a two-digit number and a short slug, e.g. `P03-braf-v600e-no-tumor`. IDs are never reused.
+**IDs:** `P` = pilot, `B` = benchmark (two digits), `W` = entered in the review workbench (three or more digits), then the number and a short slug, e.g. `P03-braf-v600e-no-tumor`. IDs are never reused.
 
 ## 2. Case file (input)
 

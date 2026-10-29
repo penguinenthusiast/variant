@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-9e10fbf9d2563b9f",
+   "name": "submit_answer",
+   "arguments": "{\"status\": \"cannot_normalize\", \"message\": \"The reported alteration \\\"EGFR exon 20 ins FQEA\\\" could not be converted to a canonical protein change (I tried the text as written and the bare insertion \\\"FQEA\\\"; neither parsed). Which exact EGFR protein-level insertion was found — e.g. its residue range and inserted sequence (such as A763_Y764insFQEA) as reported in the variant report?\", \"normalized_alterations\": [], \"normalized_cancer\": \"Lung Adenocarcinoma\", \"presented\": [], \"flags\": [], \"unknowns\": [\"Exact EGFR exon 20 insertion not expressible from the case text; residue range/inserted sequence required before matching\"]}"
+  }
+ ],
+ "prompt_tokens": 2809,
+ "completion_tokens": 513,
+ "cost_usd": 0.000313334,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}

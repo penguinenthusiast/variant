@@ -1,0 +1,20 @@
+{
+ "content": null,
+ "tool_calls": [
+  {
+   "id": "chatcmpl-tool-960cc439158363f8",
+   "name": "normalize_alteration",
+   "arguments": "{\"gene\": \"EGFR\", \"text\": \"exon 20 ins FQEA\"}"
+  },
+  {
+   "id": "chatcmpl-tool-94e3b47edf6c0e1b",
+   "name": "normalize_cancer",
+   "arguments": "{\"text\": \"lung adenocarcinoma\"}"
+  }
+ ],
+ "prompt_tokens": 2520,
+ "completion_tokens": 230,
+ "cost_usd": 0.000171428,
+ "cached": false,
+ "model": "deepseek/deepseek-v4.1-flash-1017"
+}
