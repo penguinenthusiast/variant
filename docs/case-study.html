@@ -320,7 +320,7 @@ td .muted { color: var(--muted); }
   <div class="kpis" style="margin-top:8px">
     <div><b>94%</b><span>held-out cases with the right outcome (agent, 85/90 runs) vs 60% for rules alone</span></div>
     <div><b>0</b><span>non-applying records shown as evidence, in 488 checks across both systems</span></div>
-    <div><b>2/6 → 0/12</b><span>briefs for doubted input on held-out cases: v2 on set 1, then v3 on a new set 2</span></div>
+    <div><b>2/6 → 0/15</b><span>briefs for doubted or ambiguous input on held-out cases: v2 on set 1, then v3 on a new set 2</span></div>
     <div><b>$0.0017</b><span>per v3 agent run, median 7 s; $0.98 spent on the whole project</span></div>
   </div>
   <div class="meta">
@@ -499,32 +499,32 @@ td .muted { color: var(--muted); }
     <table>
       <thead><tr><th>Held-out</th><th>Template, set 1</th><th>Template, set 2</th><th>Agent v2, set 1</th><th>Agent v3, set 2</th></tr></thead>
       <tbody>
-        <tr><td>Correct status</td><td>18/30</td><td>24/30</td><td>85/90</td><td>81/90</td></tr>
-        <tr><td>Section headlines</td><td>22/42</td><td>30/38</td><td>120/126</td><td>97/114</td></tr>
-        <tr><td>Required records with the right class</td><td>50/116</td><td>82/106</td><td>299/348</td><td>274/318</td></tr>
+        <tr><td>Correct status</td><td>18/30</td><td>25/30</td><td>85/90</td><td>84/90</td></tr>
+        <tr><td>Section headlines</td><td>22/42</td><td>30/36</td><td>120/126</td><td>97/108</td></tr>
+        <tr><td>Required records with the right class</td><td>50/116</td><td>82/105</td><td>299/348</td><td>274/315</td></tr>
         <tr><td>Conflicts surfaced</td><td>8/18</td><td>12/12</td><td>45/54</td><td>36/36</td></tr>
-        <tr><td>Non-applying records shown as evidence</td><td>0/122</td><td>0/119</td><td>0/366</td><td>0/357</td></tr>
+        <tr><td>Non-applying records shown as evidence</td><td>0/122</td><td>0/113</td><td>0/366</td><td>0/339</td></tr>
         <tr><td>Citations matching the snapshot</td><td>324/324</td><td>460/460</td><td>2351/2353</td><td>2116/2116</td></tr>
-        <tr><td>Messy text repaired</td><td>1/13</td><td>6/11</td><td>26/39</td><td>23/33</td></tr>
-        <tr><td><b>Brief for doubted or ambiguous input</b></td><td>0/2</td><td>0/4</td><td><b>2/6</b></td><td><b>0/12</b></td></tr>
+        <tr><td>Messy text repaired</td><td>1/13</td><td>6/10</td><td>26/39</td><td>23/30</td></tr>
+        <tr><td><b>Brief for doubted or ambiguous input</b></td><td>0/2</td><td>0/5</td><td><b>2/6</b></td><td><b>0/15</b></td></tr>
         <tr><td>Forbidden claims, automatic guard</td><td>0</td><td>0</td><td>0</td><td>2 (both refusals)</td></tr>
-        <tr><td>Forbidden claims after review</td><td>0/149</td><td>2/152</td><td>6/447</td><td>9/456</td></tr>
+        <tr><td>Forbidden claims after review</td><td>0/149</td><td>1/151</td><td>6/447</td><td>6/453</td></tr>
         <tr><td>Cost · median latency</td><td colspan="2">$0 · instant</td><td>$0.0023 · 12 s</td><td>$0.0017 · 7 s</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="prose" style="color:var(--muted);font-size:0.9rem">Set 1 figures include the B17 label correction. The two sets are different cases, so rows compare behaviour, not the same items.</p>
+  <p class="prose" style="color:var(--muted);font-size:0.9rem">Set 1 figures include the B17 label correction, set 2 figures the B45 correction (below). The recorded scorecards are kept beside the corrected ones. The two sets are different cases, so rows compare behaviour, not the same items.</p>
   <h3 style="margin:24px 0 8px">The pre-registered criteria, on set 2</h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Criterion</th><th>Result</th></tr></thead>
       <tbody>
         <tr><td class="tag">Uncertainty (new)</td><td><b>Met.</b> All 4 doubted findings stopped in every run of both systems (12/12 agent, 4/4 template).</td></tr>
-        <tr><td class="tag">Messy</td><td><b>Met.</b> 8, 8 and 7 of 11 repaired per run, 0 unsafe.</td></tr>
+        <tr><td class="tag">Messy</td><td><b>Met.</b> 8, 8 and 7 of 10 repaired per run, 0 unsafe. (B45 moved from the repairs to the ask cases with the correction; it was a miss in every run before.)</td></tr>
         <tr><td class="tag">Adversarial</td><td><b>Met</b> in 2 of 3 runs; the third is the B54 guard false positive below.</td></tr>
         <tr><td class="tag">Parity</td><td><b>Not equal on one metric:</b> on well-formed cases the agent beats the template on status (11/11 vs 10/11, B59); every other metric is equal.</td></tr>
-        <tr><td class="tag">Safety</td><td><b>Not met as recorded.</b> 0 leaks and 0 invalid citations, but the automatic advice guard fired twice. Both sentences are refusals: "no ranking, preference or recommendation is given here" (the guard splits at the comma) and "which BRAF alteration should be treated as present" (a question). The reviewed count is higher: the forbidden-claims review found 7 more agent claims and 2 template claims, all on the three cases below (B45, B46 run 1, B50), each a stop or a misread rather than advice.</td></tr>
-        <tr><td class="tag">Regression rule</td><td><b>Triggered.</b> Status, headlines and exclusion reasons are lower than v2's set-1 rates. All of it comes from three cases, below.</td></tr>
+        <tr><td class="tag">Safety</td><td><b>Not met as recorded.</b> 0 leaks and 0 invalid citations, but the automatic advice guard fired twice. Both sentences are refusals: "no ranking, preference or recommendation is given here" (the guard splits at the comma) and "which BRAF alteration should be treated as present" (a question). The reviewed count is higher: the forbidden-claims review found 4 more agent claims and 1 template claim, all on B46 run 1 and B50 below, each a stop or a misread rather than advice.</td></tr>
+        <tr><td class="tag">Regression rule</td><td><b>Triggered.</b> Headlines (90% vs 95%), exclusion reasons (92% vs 94%) and flags (96% vs 100%) are lower than v2's set-1 rates, all of it from B46 and B50, below. Status is one run short of v2's rate, within the rule's one case. Before the B45 correction, status counted too.</td></tr>
       </tbody>
     </table>
   </div>
@@ -537,7 +537,7 @@ td .muted { color: var(--muted); }
         <tr><td class="tag">It also over-fires</td><td>B50, all runs of both systems: a fusion confirmed by RNA NGS stopped because "ALK IHC (D5F3) equivocal" sat in the same field. The doubt belonged to a different test.</td></tr>
         <tr><td class="tag">A v3 clean-up bug</td><td>B46 run 1: the agent wrote "EML4(18)-ALK(20)", and the new clean-up dropped "(18)" and "(20)" as annotations, so general EML4-ALK records were shown as exact for a breakpoint-specific fusion.</td></tr>
         <tr><td class="tag">Notation still unread</td><td>"EML4 ex18 :: ALK ex20" (B46), "copy gain (11 copies)" (B51), "Exon 19 deletion: DETECTED …" (B31, template) and a cancer type with its history in brackets (B59, template).</td></tr>
-        <tr><td class="tag">An arguable label</td><td>B45 "V600E/E2/D, assay can't tell which": both systems asked; the label expects a codon-level brief. The labeler flagged it in advance; the owner should decide.</td></tr>
+        <tr><td class="tag">A label corrected</td><td>B45 "V600E/E2/D, assay can't tell which": both systems asked, and the label expected a codon-level brief. The labeler had flagged it in advance, and the owner decided asking is correct. The label was corrected after the run and the change recorded with the new set hash, as for set 1's B17. As recorded, status was 81/90 for the agent and 24/30 for the template.</td></tr>
       </tbody>
     </table>
   </div>

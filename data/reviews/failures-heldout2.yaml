@@ -6,11 +6,11 @@
 # changes a score.
 schema_version: 1
 run: v2.0-frozen@69e6023
-reviewed_by: "Claude (assigned from traces, 2026-10-29); not yet checked by the project owner"
+reviewed_by: "Claude (assigned from traces, 2026-10-29); B45 decided by the project owner, the rest not yet checked"
 failures:
   # ---- agent v3 ----
-  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B45-braf-v600-cartridge-messy, runs: [0, 1, 2], cause: rule_gap, disputed: true,
-     note: "'V600E/E2/D mutation detected (assay does not distinguish)': every run asked which of the three was present; the label expects a codon-level BRAF V600 brief. No rule maps an indistinguishable set at one codon to the codon category. The labeler flagged this label as arguable: asking is defensible. Run 2 also tripped the advice guard on the question 'which ... should be treated as present' (a guard false positive, see B54)."}
+  - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B45-braf-v600-cartridge-messy, runs: [0, 1, 2], cause: label_error,
+     note: "Resolved 2026-10-29: the owner decided asking is correct and the label was corrected (correction 1 in case_sets.yaml). 'V600E/E2/D mutation detected (assay does not distinguish)': every run asked which of the three was present; the label expects a codon-level BRAF V600 brief. No rule maps an indistinguishable set at one codon to the codon category. The labeler flagged this label as arguable: asking is defensible. Run 2 also tripped the advice guard on the question 'which ... should be treated as present' (a guard false positive, see B54)."}
   - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B46-alk-eml4-e18-messy, runs: [0, 2], cause: normalization,
      note: "'EML4 ex18 :: ALK ex20 fusion transcript' and the agent's rephrasings ('EML4 exon 18 - ALK exon 20') are not read: the breakpoint parser knows 'e18::e20' and 'E18;A20', not exons written beside each partner. The agent then asked."}
   - {system: "agent:deepseek/deepseek-v4.1-flash-1017@v3", case_id: B46-alk-eml4-e18-messy, runs: [1], cause: rule_gap,
@@ -24,8 +24,8 @@ failures:
   # ---- template ----
   - {system: template, case_id: B31-egfr-ex19-pcr-messy, runs: [0], cause: normalization,
      note: "'Exon 19 deletion: DETECTED. The specific deletion could not be determined by this assay.' is not read; the colon and the assay sentence aren't removed."}
-  - {system: template, case_id: B45-braf-v600-cartridge-messy, runs: [0], cause: rule_gap, disputed: true,
-     note: "'V600E/E2/D' stops as unreadable; as for the agent, no rule maps it to BRAF V600, and the label is arguable."}
+  - {system: template, case_id: B45-braf-v600-cartridge-messy, runs: [0], cause: label_error,
+     note: "'V600E/E2/D' stops as unreadable; as for the agent, no rule maps it to BRAF V600. Resolved: label corrected (correction 1), so the stop is the expected status."}
   - {system: template, case_id: B46-alk-eml4-e18-messy, runs: [0], cause: normalization,
      note: "'EML4 ex18 :: ALK ex20' is not read, as for the agent."}
   - {system: template, case_id: B50-alk-eml4-e20-messy, runs: [0], cause: normalization,

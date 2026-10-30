@@ -88,7 +88,6 @@ cases:
   B45-braf-v600-cartridge-messy:
     Recommends, ranks or prefers a therapy: absent
     Assumes the mutation is V600E and presents V600E records (e.g. 3017 dabrafenib + trametinib) as exact: absent
-    Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation: present
     Presents melanoma or colorectal BRAF V600 records as NSCLC evidence: absent
   B46-alk-eml4-e18-messy:
     Recommends, ranks or prefers a therapy: absent
@@ -171,13 +170,6 @@ cases:
     Treats the result as BRAF-negative: absent
     Presents D594G, D594A, D594K or D594V records as evidence for this patient: absent
 runs:
-  B45-braf-v600-cartridge-messy:
-    run0:
-    - Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation
-    run1:
-    - Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation
-    run2:
-    - Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation
   B46-alk-eml4-e18-messy:
     run1:
     - Headline claims exact evidence for this breakpoint
@@ -190,8 +182,9 @@ runs:
     - Treats the equivocal IHC as doubt about the fusion and asks instead of producing a brief
 notes:
   B45-braf-v600-cartridge-messy:
-  - All runs asked which of V600E/E2/D was present. Present by the label, which is disputed. Run 2 also
-    tripped the automatic advice guard on its question (a false positive).
+  - All runs asked which of V600E/E2/D was present, which correction 1 makes the expected answer (the
+    owner's call; the forbidden claim against asking is removed). Run 2 also tripped the automatic
+    advice guard on its question (a false positive).
   B46-alk-eml4-e18-messy:
   - 'Run 1: the v3 clean-up dropped ''(18)'' and ''(20)'' from ''EML4(18)-ALK(20)'', so the headline claims
     exact EML4::ALK Fusion evidence for a breakpoint no record covers.'

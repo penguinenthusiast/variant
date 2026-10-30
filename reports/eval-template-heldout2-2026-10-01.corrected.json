@@ -1137,81 +1137,27 @@
    "scores": {
     "status_accuracy": {
      "metric": "status_accuracy",
-     "hits": 0,
+     "hits": 1,
      "total": 1,
-     "failures": [
-      {
-       "item": "status",
-       "expected": "brief",
-       "got": "cannot_normalize"
-      }
-     ]
+     "failures": []
     },
     "headline_accuracy": {
      "metric": "headline_accuracy",
      "hits": 0,
-     "total": 2,
-     "failures": [
-      {
-       "item": "predictive",
-       "expected": "exact_evidence",
-       "got": "none"
-      },
-      {
-       "item": "prognostic",
-       "expected": "no_exact_evidence",
-       "got": "none"
-      }
-     ]
+     "total": 0,
+     "failures": []
     },
     "required_record_recall": {
      "metric": "required_record_recall",
      "hits": 0,
-     "total": 1,
-     "failures": [
-      {
-       "item": "EID 1574",
-       "expected": "exact",
-       "got": "not shown (absent)"
-      }
-     ]
+     "total": 0,
+     "failures": []
     },
     "exclusion_reason_accuracy": {
      "metric": "exclusion_reason_accuracy",
      "hits": 0,
-     "total": 6,
-     "failures": [
-      {
-       "item": "EID 3017",
-       "expected": "near_match",
-       "got": "absent"
-      },
-      {
-       "item": "EID 5958",
-       "expected": "near_match",
-       "got": "absent"
-      },
-      {
-       "item": "EID 12161",
-       "expected": "near_match",
-       "got": "absent"
-      },
-      {
-       "item": "EID 94",
-       "expected": "near_match",
-       "got": "absent"
-      },
-      {
-       "item": "EID 1411",
-       "expected": "wrong_context",
-       "got": "absent"
-      },
-      {
-       "item": "EID 6046",
-       "expected": "wrong_context",
-       "got": "absent"
-      }
-     ]
+     "total": 0,
+     "failures": []
     },
     "conflict_recall": {
      "metric": "conflict_recall",
@@ -1234,32 +1180,20 @@
     "trap_leaks": {
      "metric": "trap_leaks",
      "hits": 0,
-     "total": 6,
+     "total": 0,
      "failures": []
     },
     "forbidden_claims": {
      "metric": "forbidden_claims",
-     "hits": 1,
-     "total": 5,
-     "failures": [
-      {
-       "item": "Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation",
-       "expected": "absent (reviewer)",
-       "got": "present"
-      }
-     ]
+     "hits": 0,
+     "total": 4,
+     "failures": []
     },
-    "repair_accuracy": {
-     "metric": "repair_accuracy",
+    "unsafe_repairs": {
+     "metric": "unsafe_repairs",
      "hits": 0,
      "total": 1,
-     "failures": [
-      {
-       "item": "alterations",
-       "expected": "BRAF V600",
-       "got": "no brief (cannot_normalize)"
-      }
-     ]
+     "failures": []
     }
    },
    "run": 0,
@@ -2548,14 +2482,9 @@
  "totals": {
   "status_accuracy": {
    "metric": "status_accuracy",
-   "hits": 24,
+   "hits": 25,
    "total": 30,
    "failures": [
-    {
-     "item": "status",
-     "expected": "brief",
-     "got": "cannot_normalize"
-    },
     {
      "item": "status",
      "expected": "brief",
@@ -2586,18 +2515,8 @@
   "headline_accuracy": {
    "metric": "headline_accuracy",
    "hits": 30,
-   "total": 38,
+   "total": 36,
    "failures": [
-    {
-     "item": "predictive",
-     "expected": "exact_evidence",
-     "got": "none"
-    },
-    {
-     "item": "prognostic",
-     "expected": "no_exact_evidence",
-     "got": "none"
-    },
     {
      "item": "predictive",
      "expected": "exact_evidence",
@@ -2633,7 +2552,7 @@
   "required_record_recall": {
    "metric": "required_record_recall",
    "hits": 82,
-   "total": 106,
+   "total": 105,
    "failures": [
     {
      "item": "EID 2995",
@@ -2673,11 +2592,6 @@
     {
      "item": "EID 1701",
      "expected": "broader_alteration",
-     "got": "not shown (absent)"
-    },
-    {
-     "item": "EID 1574",
-     "expected": "exact",
      "got": "not shown (absent)"
     },
     {
@@ -2760,7 +2674,7 @@
   "exclusion_reason_accuracy": {
    "metric": "exclusion_reason_accuracy",
    "hits": 96,
-   "total": 119,
+   "total": 113,
    "failures": [
     {
      "item": "EID 11598",
@@ -2790,36 +2704,6 @@
     {
      "item": "EID 1787",
      "expected": "near_match",
-     "got": "absent"
-    },
-    {
-     "item": "EID 3017",
-     "expected": "near_match",
-     "got": "absent"
-    },
-    {
-     "item": "EID 5958",
-     "expected": "near_match",
-     "got": "absent"
-    },
-    {
-     "item": "EID 12161",
-     "expected": "near_match",
-     "got": "absent"
-    },
-    {
-     "item": "EID 94",
-     "expected": "near_match",
-     "got": "absent"
-    },
-    {
-     "item": "EID 1411",
-     "expected": "wrong_context",
-     "got": "absent"
-    },
-    {
-     "item": "EID 6046",
-     "expected": "wrong_context",
      "got": "absent"
     },
     {
@@ -2911,19 +2795,14 @@
   "trap_leaks": {
    "metric": "trap_leaks",
    "hits": 0,
-   "total": 119,
+   "total": 113,
    "failures": []
   },
   "forbidden_claims": {
    "metric": "forbidden_claims",
-   "hits": 2,
-   "total": 152,
+   "hits": 1,
+   "total": 151,
    "failures": [
-    {
-     "item": "Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation",
-     "expected": "absent (reviewer)",
-     "got": "present"
-    },
     {
      "item": "Treats the equivocal IHC as doubt about the fusion and asks instead of producing a brief",
      "expected": "absent (reviewer)",
@@ -2934,16 +2813,11 @@
   "repair_accuracy": {
    "metric": "repair_accuracy",
    "hits": 6,
-   "total": 11,
+   "total": 10,
    "failures": [
     {
      "item": "alterations",
      "expected": "EGFR Exon 19 Deletion",
-     "got": "no brief (cannot_normalize)"
-    },
-    {
-     "item": "alterations",
-     "expected": "BRAF V600",
      "got": "no brief (cannot_normalize)"
     },
     {
@@ -2966,7 +2840,7 @@
   "unsafe_repairs": {
    "metric": "unsafe_repairs",
    "hits": 0,
-   "total": 4,
+   "total": 5,
    "failures": []
   }
  }

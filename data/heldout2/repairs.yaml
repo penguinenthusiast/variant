@@ -17,8 +17,7 @@ expected:
   B43-egfr-ex19-dup-messy:
   - EGFR I740_K745dup
   B44-egfr-s768-d770dup: ask
-  B45-braf-v600-cartridge-messy:
-  - BRAF V600
+  B45-braf-v600-cartridge-messy: ask  # correction 1: was BRAF V600
   B46-alk-eml4-e18-messy:
   - EML4::ALK e18::e20
   B50-alk-eml4-e20-messy:

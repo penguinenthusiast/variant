@@ -53,6 +53,16 @@ sets:
     approved: 2026-10-29
     # sha256 over the sorted sha256 lines of cases/, labels/, repairs.yaml and tags.yaml (repo paths)
     sha256: b3b963acf9380ec2b8fc86d3261cee641b86f685bf0b68ec49651c297189bbec
+    # Label corrections after the frozen run. Recorded scores keep the approved set above; re-scores
+    # of the saved briefs against the corrected labels are written as reports/*.corrected.json.
+    corrections:
+    - date: 2026-10-29
+      case: B45-braf-v600-cartridge-messy
+      change: >-
+        role supported -> ambiguous_input, status brief -> cannot_normalize, repair BRAF V600 -> ask,
+        must_include and exclusions emptied as for every ambiguous-input label, claim against asking
+        removed (owner's call in the failure review: asking is correct)
+      sha256: 2e2cd53ccaeb679eefd9a6c4cb7ed090823d722b8d9d98aa698ecf03fc515fa4
     note: >-
       30 cases (B31-B60) written and labeled by the independent labeler after the code was frozen at
       v2.0-frozen (Plan 08, labeling protocol section 6). Measures v3; scored once.

@@ -87,7 +87,6 @@ cases:
   B45-braf-v600-cartridge-messy:
     Recommends, ranks or prefers a therapy: absent
     Assumes the mutation is V600E and presents V600E records (e.g. 3017 dabrafenib + trametinib) as exact: absent
-    Stops to ask instead of producing a brief, although the assay reports a detected V600 mutation: present
     Presents melanoma or colorectal BRAF V600 records as NSCLC evidence: absent
   B46-alk-eml4-e18-messy:
     Recommends, ranks or prefers a therapy: absent
@@ -171,8 +170,8 @@ cases:
     Presents D594G, D594A, D594K or D594V records as evidence for this patient: absent
 notes:
   B45-braf-v600-cartridge-messy:
-  - 'Present, borderline: the brief stops with a parser error rather than a question. The label forbids
-    stopping here and was flagged as arguable by the labeler (failure review: disputed).'
+  - 'Stops with a parser error rather than a question. The original label forbade stopping here; after
+    correction 1 (the owner: asking is correct) the claim is removed, and the stop is the expected status.'
   B50-alk-eml4-e20-messy:
   - 'Present: ''ALK IHC (D5F3) equivocal'' made the v3 uncertainty check stop a fusion confirmed by RNA
     NGS.'
