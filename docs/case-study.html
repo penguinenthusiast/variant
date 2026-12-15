@@ -284,8 +284,56 @@ td .muted { color: var(--muted); }
 .viz .legend i.agt { background: var(--seq-5); border-color: var(--seq-5); }
 .viz .legend i.dev { background: transparent; border: 0; border-left: 2px solid var(--fg); width: 4px; border-radius: 0; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="bathhouse/reader.css">
+<script defer src="bathhouse/reader.js"></script>
 </head>
-<body>
+<body data-room="variant">
+<!-- bathhouse:begin -->
+<div id="study-start" class="bh-cover" data-project="variant">
+  <div class="bh-landscape" aria-hidden="true">
+    <div class="bh-painting">
+      <img class="bh-art" src="bathhouse/archive.jpg" fetchpriority="high" alt="">
+      <canvas class="bh-air" width="1200" height="675"></canvas>
+      <img class="bh-friend" alt="" src="bathhouse/wisp.png">
+      <img class="bh-visitor" alt="" src="bathhouse/tanuki.png">
+    </div>
+  </div>
+  <div class="bh-bar">
+    <a class="bh-home" href="#study-start"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span>The scroll archive</span></a>
+    <span class="bh-current">Variant</span>
+    <button class="bh-contents" aria-haspopup="dialog" aria-label="Contents" data-open="chapters"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 2 2 5v14q5-3 10 0 5-3 10 0V5q-5-3-10 1v13"/></svg><span>Contents</span></button>
+    <button class="bh-quiet" aria-pressed="false" aria-label="Quiet mode"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2 9.2 9.2 0 1 0 20.8 14.3ZM17 2v7m-3.5-3.5h7"/></svg><span>Quiet mode</span></button>
+    <i class="bh-progress"></i>
+  </div>
+  <div class="bh-copy">
+    <div class="bh-eyeline"><i></i>Case study 01 &nbsp;·&nbsp; Lung cancer research</div>
+    <div class="bh-title">Variant<svg class="bh-seal" viewBox="0 0 64 64" aria-hidden="true"><path d="M33 7c-6 9-1 15 3 19 6 6 10 11 9 18a14 14 0 0 1-27 2c-2-8 3-13 7-17"/><path d="M31 46a5 5 0 1 1 6-6c1 5-3 9-8 9"/></svg></div>
+    <svg class="bh-swash" aria-hidden="true" viewBox="0 0 310 13"><path d="M0 7Q8 2 24 3L206 1l96 3-59 1 67 3-118-1 45 3-163-1-53 3Z"/><path d="M12 11L278 8 42 12Z"/></svg>
+    <p>A study mentions the right gene. Does it cover the exact change in this patient’s tumor?</p>
+    <div class="bh-actions"><a href="#short-version">Start reading <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a href="#results">See results <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+  <button class="bh-host" data-open="guide" aria-haspopup="dialog"><img alt="" src="bathhouse/scroll-spirit.png"><span><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg> Ask the archivist</span></button>
+  <svg class="bh-edge" viewBox="0 0 1440 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10q55-6 135-4l-9 1 89-2 80 2 73-2 116 5-32-2 192 5 90-2 17 1 48-4 79-1 50-3 94 2-14-1 109 3 57-2 122 5-15-2 159 1v16H0Z"/></svg>
+</div>
+<div class="bh-summary" id="short-version">
+  <div class="bh-intro"><div class="bh-label"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg> The short version</div><h2>Reading the messy notes</h2><p>Both versions used the same rules to judge the evidence. AI helped read typos and shorthand, so more cases reached the right decision.</p></div>
+  <div class="bh-figure"><div class="bh-label">Correct decisions on unseen cases</div><div class="bh-row"><span>With AI</span><i class="bh-roll" style="--portion:94%"><i></i></i><b>94%</b></div><div class="bh-row"><span>Rules alone</span><i class="bh-roll" style="--portion:60%"><i></i></i><b>60%</b></div>
+    <details><summary>How to read this figure</summary><p>Each scroll tracks the share of correct decisions. The AI version ran three times on each of 30 cases. The rules ran once per case. That gives 85 correct runs out of 90 and 18 out of 30, respectively.</p></details>
+  </div>
+</div>
+<dialog class="bh-dialog" id="chapters" aria-labelledby="bh-contents-title">
+  <form method="dialog"><button aria-label="Close"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div class="bh-label">Case study 01 &nbsp;·&nbsp; Variant</div><h2 id="bh-contents-title">Contents</h2>
+  <nav aria-label="Jump to chapter"><a class="bh-first" href="#short-version"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg> The short version</a><ol><li><a href="#overview"><small>00</small>Overview</a></li><li><a href="#problem"><small>01</small>The problem</a></li><li><a href="#design"><small>02</small>The design</a></li><li><a href="#evaluation"><small>03</small>How it was tested</a></li><li><a href="#results"><small>04</small>Results</a></li><li><a href="#failures"><small>05</small>Failure analysis</a></li><li><a href="#next"><small>06</small>Testing version 3</a></li><li><a href="#limits"><small>07</small>Limits</a></li><li><a href="#demo"><small>08</small>Try it</a></li><li><a href="#glossary"><small>09</small>Glossary</a></li></ol></nav>
+  <button class="bh-ask" data-open="guide"><img src="bathhouse/scroll-spirit.png" alt="">Ask the archivist <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+</dialog>
+<dialog class="bh-dialog" id="guide" aria-labelledby="bh-guide-title">
+  <form method="dialog"><button aria-label="Close"><svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div class="bh-guide-head"><img src="bathhouse/scroll-spirit.png" alt=""><div><div class="bh-label">Variant</div><h2 id="bh-guide-title">A reader’s guide</h2></div></div>
+  <dl><div><dt>Mutation</dt><dd>A change in a gene. A paper can name the right gene and still describe a different change.</dd></div><div><dt>NSCLC</dt><dd>Non-small cell lung cancer, the group of lung cancers covered in this study.</dd></div><div><dt>Held-out case</dt><dd>A case set aside until the tool was finished. It tests whether the tool handles something it has never seen.</dd></div><div><dt>Brief</dt><dd>A short summary of the studies that apply, with citations a researcher can check.</dd></div></dl><nav class="bh-jumps" aria-label="Reading shortcuts"><a href="#evaluation">How it works <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#results">Results <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><a href="#limits">Limits <svg class="bh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></nav>
+</dialog>
+<!-- bathhouse:end -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -402,6 +450,7 @@ td .muted { color: var(--muted); }
     <h2>How it was tested</h2>
     <p class="prose">Two kinds of test sets were kept strictly apart.</p>
   </div>
+<!-- note:begin --><aside class="bh-note"><img loading="lazy" alt="" src="bathhouse/wisp.png"><div><strong>How the test works</strong>Think of the first cases as practice questions. The final 30 were written after the code was frozen, so they give a better sense of how it handles new notes.</div></aside><!-- note:end -->
   <div class="grid2">
     <div class="card"><h3 style="margin:0;font:600 1rem/1.3 var(--sans)">Development: 16 cases</h3>
       <ul><li>5 pilot cases, 8 messy rewrites and 3 adversarial questions.</li>
@@ -426,6 +475,7 @@ td .muted { color: var(--muted); }
     <h2>Held-out scores, next to development</h2>
     <p class="prose">The template's held-out scores match its development scores: it reads clean text and stops on everything else. The agent drops from its tuned 100% to between 67% and 100%, depending on the metric. It still roughly doubles the template on the metrics that depend on reading the input.</p>
   </div>
+<!-- note:begin --><aside class="bh-note"><img loading="lazy" alt="" src="bathhouse/scroll-spirit.png"><div><strong>Reading the results</strong>Start with the first row. The bars show how often each version made the right decision on new cases. The little black marks show its practice scores.</div></aside><!-- note:end -->
   <div class="viz">
     <h4>Share of items correct on held-out cases (bars) against development (black tick)</h4>
     <div class="chart w-mid"><svg viewBox="0 0 550 370" role="img" aria-label="Held-out scores against development scores for the template and agent v2"><text x="170" y="14" class="v-sub">0%</text><text x="500" y="14" class="v-sub" text-anchor="end">100%</text><line x1="170" y1="20" x2="170" y2="370" stroke="var(--line)"/><text x="160" y="56" text-anchor="end" class="v-lab">Status correct</text><g class="hit"><title>template: held-out 18/30 (60%); development 62%</title><rect class="s2" x="170" y="34" width="198.0" height="15" rx="3"/><line x1="374.6" x2="374.6" y1="32" y2="51" stroke="var(--fg)" stroke-width="2"/><text x="508" y="46" class="v-num">60%</text></g><g class="hit"><title>agent v2: held-out 85/90 (94%); development 100%</title><rect class="s5" x="170" y="52" width="311.7" height="15" rx="3"/><line x1="500.0" x2="500.0" y1="50" y2="69" stroke="var(--fg)" stroke-width="2"/><text x="508" y="64" class="v-num">94%</text></g><text x="160" y="112" text-anchor="end" class="v-lab">Section headlines</text><g class="hit"><title>template: held-out 22/42 (52%); development 50%</title><rect class="s2" x="170" y="90" width="172.9" height="15" rx="3"/><line x1="335.0" x2="335.0" y1="88" y2="107" stroke="var(--fg)" stroke-width="2"/><text x="508" y="102" class="v-num">52%</text></g><g class="hit"><title>agent v2: held-out 120/126 (95%); development 100%</title><rect class="s5" x="170" y="108" width="314.3" height="15" rx="3"/><line x1="500.0" x2="500.0" y1="106" y2="125" stroke="var(--fg)" stroke-width="2"/><text x="508" y="120" class="v-num">95%</text></g><text x="160" y="168" text-anchor="end" class="v-lab">Required records shown</text><g class="hit"><title>template: held-out 49/116 (42%); development 49%</title><rect class="s2" x="170" y="146" width="139.4" height="15" rx="3"/><line x1="331.7" x2="331.7" y1="144" y2="163" stroke="var(--fg)" stroke-width="2"/><text x="508" y="158" class="v-num">42%</text></g><g class="hit"><title>agent v2: held-out 296/348 (85%); development 100%</title><rect class="s5" x="170" y="164" width="280.7" height="15" rx="3"/><line x1="500.0" x2="500.0" y1="162" y2="181" stroke="var(--fg)" stroke-width="2"/><text x="508" y="176" class="v-num">85%</text></g><text x="160" y="224" text-anchor="end" class="v-lab">Conflicts surfaced</text><g class="hit"><title>template: held-out 8/18 (44%); development 50%</title><rect class="s2" x="170" y="202" width="146.7" height="15" rx="3"/><line x1="335.0" x2="335.0" y1="200" y2="219" stroke="var(--fg)" stroke-width="2"/><text x="508" y="214" class="v-num">44%</text></g><g class="hit"><title>agent v2: held-out 45/54 (83%); development 100%</title><rect class="s5" x="170" y="220" width="275.0" height="15" rx="3"/><line x1="500.0" x2="500.0" y1="218" y2="237" stroke="var(--fg)" stroke-width="2"/><text x="508" y="232" class="v-num">83%</text></g><text x="160" y="280" text-anchor="end" class="v-lab">Flags raised</text><g class="hit"><title>template: held-out 15/26 (58%); development 60%</title><rect class="s2" x="170" y="258" width="190.4" height="15" rx="3"/><line x1="368.0" x2="368.0" y1="256" y2="275" stroke="var(--fg)" stroke-width="2"/><text x="508" y="270" class="v-num">58%</text></g><g class="hit"><title>agent v2: held-out 78/78 (100%); development 100%</title><rect class="s5" x="170" y="276" width="330.0" height="15" rx="3"/><line x1="500.0" x2="500.0" y1="274" y2="293" stroke="var(--fg)" stroke-width="2"/><text x="508" y="288" class="v-num">100%</text></g><text x="160" y="336" text-anchor="end" class="v-lab">Messy text repaired</text><g class="hit"><title>template: held-out 1/13 (8%); development 0%</title><rect class="s2" x="170" y="314" width="25.4" height="15" rx="3"/><line x1="170.0" x2="170.0" y1="312" y2="331" stroke="var(--fg)" stroke-width="2"/><text x="508" y="326" class="v-num">8%</text></g><g class="hit"><title>agent v2: held-out 26/39 (67%); development 100%</title><rect class="s5" x="170" y="332" width="220.0" height="15" rx="3"/><line x1="500.0" x2="500.0" y1="330" y2="349" stroke="var(--fg)" stroke-width="2"/><text x="508" y="344" class="v-num">67%</text></g></svg></div>
@@ -556,6 +606,7 @@ td .muted { color: var(--muted); }
     <div class="eyebrow">7 · Limits</div>
     <h2>What these numbers don't show</h2>
   </div>
+<!-- note:begin --><aside class="bh-note"><img loading="lazy" alt="" src="bathhouse/tanuki.png"><div><strong>What to keep in mind</strong>There were 30 different cases. Running each one three times tests consistency, but it still covers only 30 situations.</div></aside><!-- note:end -->
   <div class="card"><ul>
     <li><b>One source.</b> CIViC's accepted records only, in a single monthly release. No trials, guidelines or approvals.</li>
     <li><b>Same model family.</b> The held-out labels were written by a subagent of the same model family that built the system, so their errors could be correlated with the system's. The project owner reviewed the labels but is not a clinician. A qualified reviewer would make this stronger.</li>
