@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -326,7 +327,7 @@ svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill wait toc-status">Awaiting approval</span>
+  <span class="pill approved toc-status">Built · M4, set 1 scored</span>
 </nav>
 
 <main class="page">
@@ -336,7 +337,7 @@ svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray
   <h1>Held-out benchmark, review workbench and case study</h1>
   <p class="lede">The last milestone turns a working prototype into something you can defend in an interview. A <b>held-out benchmark</b> of 30 new cases is written and labeled before any system sees it, then scored once with the code frozen. A small <b>review workbench</b> lets a researcher enter a case, run the template or the agent, and record a review. A <b>case study</b> tells the whole story with real numbers, including what didn't work.</p>
   <div class="meta">
-    <span class="pill wait">Awaiting your approval</span>
+    <span class="pill approved">Built · M4, set 1 scored</span>
     <span>Revision 1 · 29 Oct 2026</span>
     <span>Covers milestone 4</span>
   </div>

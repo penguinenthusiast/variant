@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -328,7 +329,7 @@ svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill wait toc-status">Awaiting approval</span>
+  <span class="pill approved toc-status">Built · M2 complete</span>
 </nav>
 
 <main class="page">
@@ -338,7 +339,7 @@ svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray
   <h1>Template evidence brief and evaluator</h1>
   <p class="lede">This plan finishes milestone 2. It turns the matcher's structured result into the <b>evidence brief</b> a researcher actually reads: a fixed template with no AI, so it is fully reproducible. It also builds the <b>evaluator</b> that scores any brief against its answer key. This template is the yardstick the M3 agent must beat, and the evaluator is the ruler both are measured with.</p>
   <div class="meta">
-    <span class="pill wait">Awaiting your approval</span>
+    <span class="pill approved">Built · M2 complete</span>
     <span>Revision 1 · 28 Oct 2026</span>
     <span>Covers milestone 2 · step 3 of 3</span>
   </div>

@@ -27,3 +27,8 @@ runs/verify.sqlite
 # Playwright output
 web/test-results/
 web/playwright-report/
+
+# Rendered views of the agent traces (Plan 01 of the publishing step, D8).
+# The .jsonl traces beside them are committed and are the source of truth; these HTML
+# views regenerate from them, so ninety of them in a push would be noise.
+runs/traces/**/*.html

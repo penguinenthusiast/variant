@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -313,7 +314,7 @@ td .muted { color: var(--muted); }
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill wait toc-status">Awaiting approval</span>
+  <span class="pill approved toc-status">Built · M2 step 1</span>
 </nav>
 
 <main class="page">
@@ -323,7 +324,7 @@ td .muted { color: var(--muted); }
   <h1>CIViC snapshot and exploratory analysis</h1>
   <p class="lede">This plan freezes one dated copy of the CIViC evidence, turns it into a clean table of the 4-gene, NSCLC-relevant records, and profiles that table before any matching code exists. It also switches on validation layer 5: every record ID in the pilot labels gets checked against the frozen copy, not against the live website.</p>
   <div class="meta">
-    <span class="pill wait">Awaiting your approval</span>
+    <span class="pill approved">Built · M2 step 1</span>
     <span>Revision 2 · 25 Oct 2026</span>
     <span>Covers milestone 2 · step 1 of 3</span>
   </div>

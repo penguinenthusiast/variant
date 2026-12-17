@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -315,7 +316,7 @@ td .muted { color: var(--muted); }
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill toc-status" style="color:var(--done);background:var(--done-wash)">Approved</span>
+  <span class="pill approved toc-status">Built · v3 scored on set 2</span>
 </nav>
 
 <main class="page">
@@ -325,7 +326,7 @@ td .muted { color: var(--muted); }
   <h1>v3: fix the safety failure, test it on new cases, and harden the workbench</h1>
   <p class="lede">The held-out run left one safety failure: on case B29 the agent removed the "?" from "ALK rearranged? (FISH equivocal)" and presented ALK fusion evidence for a finding the report did not confirm. This plan fixes that so it can't depend on the model's judgment. It also makes the four other v3 changes listed in the case study and one found by the held-out review, and measures them the only fair way: on a <a class="term" href="#g-heldout">held-out set</a> written after the code is frozen. Alongside that, it finishes the held-out review, builds the two approved canvas pages into the React app, and hardens the workbench for use beyond one laptop.</p>
   <div class="meta">
-    <span class="pill" style="color:var(--done);background:var(--done-wash)">Approved 29 Oct 2026</span>
+    <span class="pill approved">Built · v3 scored on set 2</span>
     <span>Revision 1 · 29 Oct 2026</span>
     <span>Items 1, 2, 4 and 6 from the improvement list</span>
   </div>

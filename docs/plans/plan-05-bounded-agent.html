@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -316,7 +317,7 @@ svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill wait toc-status">Awaiting approval</span>
+  <span class="pill approved toc-status">Built · M3 complete</span>
 </nav>
 
 <main class="page">
@@ -326,7 +327,7 @@ svg .n.stop rect { fill: var(--warn-wash); stroke: var(--warn); stroke-dasharray
   <h1>The bounded agent</h1>
   <p class="lede">This plan adds the "agent" in "evidence agent". An LLM, reached through OpenRouter, reads the researcher's case as written, calls Variant's own tools to normalize and match it, and submits a structured answer. That answer is assembled into the same Brief the template produces and scored by the same evaluator. The question this plan answers with data: <b>where does an agent beat the rules, what does it cost, and does it stay safe while doing it?</b></p>
   <div class="meta">
-    <span class="pill wait">Awaiting your approval</span>
+    <span class="pill approved">Built · M3 complete</span>
     <span>Revision 1 · 28 Oct 2026</span>
     <span>Covers milestone 3</span>
   </div>

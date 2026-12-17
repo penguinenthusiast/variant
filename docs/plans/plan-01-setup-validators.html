@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -250,7 +251,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill wait toc-status">Awaiting approval</span>
+  <span class="pill approved toc-status">Built · M1 complete</span>
 </nav>
 
 <main class="page">
@@ -260,7 +261,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h1>Project setup and case validators</h1>
   <p class="lede">This plan turns the five hand-written pilot cases into checked data. It sets up the Python project, defines typed models for case and label files, and adds tests that fail loudly when a file breaks a rule. It also maps where every later part of Variant fits, so you can see how this step connects to the whole system.</p>
   <div class="meta">
-    <span class="pill wait">Awaiting your approval</span>
+    <span class="pill approved">Built · M1 complete</span>
     <span>Revision 2 · 24 Oct 2026</span>
     <span>Covers milestone 1 · Define the research cases</span>
   </div>

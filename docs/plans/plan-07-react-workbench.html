@@ -98,6 +98,7 @@ header.top { display: grid; gap: 18px; border-bottom: 1px solid var(--line); pad
 .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 0.75rem/1 var(--mono); letter-spacing: 0.04em;
   padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .pill.wait { color: var(--warn); background: var(--warn-wash); }
+.pill.approved { color: var(--done); background: var(--done-wash); }
 .pill.later { color: var(--muted); border-style: dashed; }
 
 /* Reading guide */
@@ -314,7 +315,7 @@ td .muted { color: var(--muted); }
     <li><a href="#boundaries">Not in this plan</a></li>
     <li><a href="#glossary">Glossary</a></li>
   </ol>
-  <span class="pill toc-status" style="color:var(--done);background:var(--done-wash)">Approved</span>
+  <span class="pill approved toc-status">Built · workbench shipped</span>
 </nav>
 
 <main class="page">
@@ -324,7 +325,7 @@ td .muted { color: var(--muted); }
   <h1>Rebuild the workbench in React, on a Python API</h1>
   <p class="lede">Iteration 2 of the design is approved on the canvas: a home page with a scroll-driven <a class="term" href="#g-scene">sorting scene</a>, an intake that reads the case live, and a brief that shows where every record went and why. This plan rebuilds the workbench as a <b>React</b> app for the interface, on a <b>FastAPI</b> backend that keeps everything that touches the model: normalizer, matcher, agent, evaluator and a new explanation module. Every number, comparison and reason still comes from Python, never from a hand-written table.</p>
   <div class="meta">
-    <span class="pill" style="color:var(--done);background:var(--done-wash)">Approved 29 Oct 2026</span>
+    <span class="pill approved">Built · workbench shipped</span>
     <span>Revision 2 · 29 Oct 2026 · React frontend</span>
     <span>Follows milestone 4</span>
   </div>
